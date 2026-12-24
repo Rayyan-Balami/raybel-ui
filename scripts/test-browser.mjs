@@ -169,6 +169,33 @@ test("heatmap: keys read cells, the legend pins a level", async () => {
   await done();
 });
 
+test("lightbox: a cropped picture is enlarged as it looks", async () => {
+  const { page, demos, done } = await open("lightbox");
+  const picture = demos.locator("img.rounded-md").first();
+  await picture.scrollIntoViewIfNeeded();
+  await demos.locator("img.rounded-md[data-loaded]").first().waitFor();
+  await picture.evaluate((el) => {
+    el.style.width = "400px";
+    el.style.objectFit = "cover";
+  });
+  const box = await picture.boundingBox();
+  await picture.click();
+  await page.waitForFunction((own) => {
+    const frame = [...document.querySelectorAll("rb-lightbox-frame")].find(
+      (el) => el.firstElementChild,
+    );
+    if (!frame) return false;
+    const { width, height } = frame.getBoundingClientRect();
+    const fit = getComputedStyle(frame.firstElementChild).objectFit;
+    return (
+      fit === "cover" &&
+      width > 500 &&
+      Math.abs(width / height / own - 1) < 0.02
+    );
+  }, box.width / box.height);
+  await done();
+});
+
 test("lightbox: a dialog that moves through its items", async () => {
   const { page, demos, done } = await open("lightbox");
   const group = demos

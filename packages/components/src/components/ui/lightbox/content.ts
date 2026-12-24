@@ -36,8 +36,6 @@ export function copyOf(el: HTMLElement) {
   ]) {
     // A dragged image would start the browser's own drag-and-drop, which ends our drag.
     node.draggable = false;
-    // Images and videos fill their box without stretching.
-    if (node.matches("img, video")) node.style.objectFit = "contain";
     // An Image fades in once its script sees it load. A copy has no script: show it at once.
     if (node.matches('[data-slot="image"]')) {
       const image = node as HTMLImageElement;
