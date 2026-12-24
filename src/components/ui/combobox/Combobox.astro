@@ -1,0 +1,247 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Field name sent with the form. */
+	name?: string;
+	/** Value of the ComboboxItem chosen when the page loads. */
+	defaultValue?: string;
+	/** Turns the combobox off: it cannot be focused or opened and is not sent with the form. */
+	disabled?: boolean;
+	/** A value must be chosen before the form can be sent. */
+	required?: boolean;
+	/** Focusable and sent with the form, but cannot be changed. */
+	readOnly?: boolean;
+	/** Id of a form elsewhere on the page that this combobox belongs to. */
+	form?: string;
+	/** Highlight the first match while typing so Enter can choose it. */
+	autoHighlight?: boolean | "always" | "selected";
+	/** Choose more than one value. */
+	multiple?: boolean;
+	/** UI-SDK `container`. */
+	container?: string;
+	/** UI-SDK `value`. */
+	value?: string;
+	/** UI-SDK `query`. */
+	query?: string;
+	/** UI-SDK `default-query`. */
+	defaultQuery?: string;
+	/** UI-SDK `open`. */
+	open?: boolean;
+	/** UI-SDK `default-open`. */
+	defaultOpen?: boolean;
+	/** UI-SDK `max-selected`. */
+	maxSelected?: number;
+	/** UI-SDK `pending-announcement`. */
+	pendingAnnouncement?: string;
+	/** UI-SDK `filter`. */
+	filter?: false | "startsWith" | "contains";
+	/** UI-SDK `keep-query`. */
+	keepQuery?: boolean;
+	/** UI-SDK `allow-custom-value`. */
+	allowCustomValue?: boolean;
+	/** UI-SDK `status`. */
+	status?: "error" | "idle" | "loading";
+	/**
+	 * UI-SDK `modal`. Defaults to `false` so an outside press can open another
+	 * popup on the same click (SDK default for Menu/Select is `"pointer"`).
+	 */
+	modal?: boolean | "pointer";
+	/** UI-SDK `presentation`. */
+	presentation?: "popover" | "sheet" | "auto";
+	/** UI-SDK `loop`. */
+	loop?: boolean | string | number;
+	/** UI-SDK `dismissible`. */
+	dismissible?: boolean | string | number;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	name,
+	defaultValue,
+	disabled = false,
+	required = false,
+	readOnly = false,
+	form,
+	autoHighlight,
+	multiple = false,
+	modal = false,
+	class: className,
+	defaultQuery,
+	open,
+	defaultOpen,
+	maxSelected,
+	pendingAnnouncement,
+	filter,
+	keepQuery,
+	allowCustomValue,
+	loop,
+	dismissible,
+	debug,
+	...rest
+} = Astro.props;
+const autoHighlightAttr =
+	autoHighlight === true
+		? ""
+		: autoHighlight === false
+			? undefined
+			: autoHighlight;
+---
+
+<ui-combobox
+	name={name}
+	default-value={defaultValue}
+	disabled={disabled || undefined}
+	required={required || undefined}
+	read-only={readOnly || undefined}
+	form={form}
+	auto-highlight={autoHighlightAttr}
+	multiple={multiple || undefined}
+	class={cn("flex w-full flex-col gap-2", className)}
+	default-query={defaultQuery}
+	open={open === false ? "false" : open}
+	default-open={defaultOpen === false ? "false" : defaultOpen}
+	max-selected={maxSelected}
+	pending-announcement={pendingAnnouncement}
+	filter={filter === false ? "false" : filter}
+	keep-query={keepQuery === false ? "false" : keepQuery}
+	allow-custom-value={allowCustomValue === false ? "false" : allowCustomValue}
+	loop={loop === false ? "false" : loop}
+	dismissible={dismissible === false ? "false" : dismissible}
+	debug={debug}
+	modal={modal === false ? "false" : modal}
+	{...rest}
+>
+	<slot />
+</ui-combobox>
+
+<script>
+import "@ui-sdk/web/combobox";
+
+/** True when the event target is a button that opens another popup (combobox, select, menu, …). */
+function isOtherPopupTrigger(target: EventTarget | null) {
+	if (!(target instanceof Element)) return false;
+	return Boolean(
+		target.closest(
+			"ui-combobox-trigger button, ui-select-trigger button, ui-menu-trigger button, ui-popover-trigger button, ui-date-picker-trigger button",
+		),
+	);
+}
+
+type ComboboxRoot = HTMLElement & {
+	value?: string | null;
+	query?: string;
+	itemToLabel?: (value: string) => string;
+};
+
+const labelOf = (root: HTMLElement, value: string) => {
+	const item = [...root.querySelectorAll<HTMLElement>("ui-combobox-item")].find(
+		(el) => el.getAttribute("value") === value,
+	);
+	return item?.getAttribute("label") || item?.textContent?.trim() || value;
+};
+
+const triggerButton = (root: HTMLElement) =>
+	root.querySelector<HTMLButtonElement>(
+		":scope > ui-combobox-trigger button, :scope > div ui-combobox-trigger button",
+	);
+
+const wireTriggerLabel = (root: ComboboxRoot, button: HTMLButtonElement) => {
+	const label = button.querySelector<HTMLElement>("[data-combobox-label]");
+	if (!label) return;
+	const placeholder = label.textContent?.trim() ?? "";
+	const paint = (value: string | null | undefined = root.value) => {
+		label.textContent = value ? labelOf(root, value) : placeholder;
+		label.toggleAttribute("data-placeholder", !value);
+	};
+	paint();
+	root.addEventListener("valuechange", (event) => {
+		paint((event as CustomEvent<{ value: string | null }>).detail.value);
+	});
+};
+
+for (const root of document.querySelectorAll<ComboboxRoot>("ui-combobox")) {
+	root.itemToLabel = (value) => labelOf(root, value);
+	const content = root.querySelector<HTMLElement>("ui-combobox-content");
+	if (!content) continue;
+
+	const popupInput = root.querySelector(
+		"ui-combobox-content ui-combobox-input",
+	);
+	const fieldInput = root.querySelector<HTMLElement>(
+		":scope > ui-combobox-input, :scope > div ui-combobox-input, :scope > ui-input-group ui-combobox-input",
+	);
+
+	// The SDK scrolls a highlighted row fully into view, for the mouse too, so hovering a
+	// half-visible row drags the list. Put it back; the arrow keys still scroll.
+	const list = root.querySelector<HTMLElement>("ui-combobox-list");
+	if (list) {
+		let top = 0;
+		const keep = () => {
+			top = list.scrollTop;
+		};
+		list.addEventListener("pointermove", keep, true);
+		list.addEventListener("pointermove", () => {
+			list.scrollTop = top;
+		});
+	}
+
+	if (fieldInput) {
+		// Inside an InputGroup the popup lines up with the whole group, not the bare input.
+		const field =
+			fieldInput.closest<HTMLElement>("ui-input-group") ?? fieldInput;
+		field.id ||= `combobox-field-${Math.random().toString(36).slice(2, 10)}`;
+		content.setAttribute("anchor", `#${CSS.escape(field.id)}`);
+		continue;
+	}
+
+	const button = triggerButton(root);
+	if (!button) continue;
+	button.id ||= `combobox-trigger-${Math.random().toString(36).slice(2, 10)}`;
+	content.setAttribute("anchor", `#${CSS.escape(button.id)}`);
+	wireTriggerLabel(root, button);
+
+	let skipTriggerRefocus = false;
+
+	const maybeRefocusTrigger = () => {
+		if (skipTriggerRefocus) {
+			skipTriggerRefocus = false;
+			return;
+		}
+		button.focus();
+	};
+
+	type OpenChangeDetail = {
+		value: boolean;
+		reason?: string;
+		event?: Event;
+	};
+
+	root.addEventListener("openchange", (event) => {
+		const detail = (event as CustomEvent<OpenChangeDetail>).detail;
+		if (detail.value) {
+			if (!popupInput) return;
+			root.query = "";
+			queueMicrotask(() =>
+				root
+					.querySelector<HTMLInputElement>("ui-combobox-content input")
+					?.focus(),
+			);
+			return;
+		}
+		if (
+			detail.reason === "outside-press" &&
+			isOtherPopupTrigger(detail.event?.target ?? null)
+		) {
+			skipTriggerRefocus = true;
+		}
+	});
+
+	root.addEventListener("openchangecomplete", (event) => {
+		if (!(event as CustomEvent<{ value: boolean }>).detail.value)
+			maybeRefocusTrigger();
+	});
+}
+</script>

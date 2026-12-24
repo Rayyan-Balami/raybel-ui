@@ -1,0 +1,74 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { listPanelClass, popupClass } from "@/components/ui/popover/variants";
+import { cn } from "@/lib/ui/utils";
+import { comboboxContentInputSlotClass } from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Side of the field the list opens on. Defaults to "bottom". */
+	side?:
+		| "top"
+		| "bottom"
+		| "left"
+		| "right"
+		| "start"
+		| "end"
+		| "inline-start"
+		| "inline-end";
+	/** Alignment along that side. Defaults to "start". */
+	align?: "start" | "center" | "end";
+	/** Gap between the field and the list, in pixels. */
+	sideOffset?: number;
+	/** UI-SDK `align-offset`. */
+	alignOffset?: number;
+	/** UI-SDK `collision-padding`. */
+	collisionPadding?: number;
+	/** UI-SDK `arrow-padding`. */
+	arrowPadding?: number;
+	/** UI-SDK `container`. */
+	container?: string;
+	/** UI-SDK `anchor`. */
+	anchor?: string;
+	/** UI-SDK `keep-mounted`. */
+	keepMounted?: boolean;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	side = "bottom",
+	align = "start",
+	sideOffset,
+	class: className,
+	alignOffset,
+	collisionPadding,
+	arrowPadding,
+	keepMounted,
+	asChild,
+	...rest
+} = Astro.props;
+---
+
+<ui-combobox-content
+	hidden
+	side={side}
+	align={align}
+	side-offset={sideOffset}
+	class={cn(
+		"z-50 flex origin-(--transform-origin) rounded-md flex-col overflow-hidden ",
+		popupClass,
+		listPanelClass,
+		comboboxContentInputSlotClass,
+		className,
+	)}
+	align-offset={alignOffset}
+	collision-padding={collisionPadding}
+	arrow-padding={arrowPadding}
+	keep-mounted={keepMounted === false ? "false" : keepMounted}
+	as-child={asChild}
+	{...rest}
+>
+	<slot />
+</ui-combobox-content>

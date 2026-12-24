@@ -1,0 +1,52 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type {
+	ButtonSize,
+	ButtonVariant,
+} from "@/components/ui/button/variants";
+import { buttonVariants } from "@/components/ui/button/variants";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"button"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Visual style. Defaults to "secondary". */
+	variant?: ButtonVariant;
+	/** Height and padding. Defaults to "default". */
+	size?: ButtonSize;
+	/** Keys that toggle the popover, like "mod+i". */
+	shortcut?: string;
+	/** UI-SDK `disabled`. */
+	disabled?: boolean;
+	/** UI-SDK `focusable-when-disabled`. */
+	focusableWhenDisabled?: boolean;
+};
+
+const {
+	variant = "secondary",
+	size,
+	shortcut,
+	class: className,
+	type = "button",
+	disabled = false,
+	focusableWhenDisabled,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-popover-trigger
+	for={htmlFor}
+	shortcut={shortcut}
+	disabled={disabled || undefined}
+	class="contents"
+	focusable-when-disabled={focusableWhenDisabled || undefined}
+>
+	<button
+		type={type}
+		class={cn(buttonVariants({ variant, size }), className)}
+		{...rest}
+	>
+		<slot />
+	</button>
+</ui-popover-trigger>

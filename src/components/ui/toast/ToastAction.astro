@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"button"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Close the toast when the action is pressed. Defaults to true. */
+	dismiss?: boolean;
+};
+
+const {
+	class: className,
+	type = "button",
+	dismiss,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+const dismissAttr = dismiss === undefined ? undefined : dismiss ? "" : "false";
+---
+
+<ui-toast-action for={htmlFor} class="contents" dismiss={dismissAttr}>
+	<button type={type} class={className} {...rest}>
+		<slot />
+	</button>
+</ui-toast-action>

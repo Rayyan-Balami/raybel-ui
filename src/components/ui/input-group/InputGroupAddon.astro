@@ -1,0 +1,43 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import { type InputGroupAlign, inputGroupAddonAlignClass } from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Where the addon sits around the control. Defaults to "inline-start". */
+	align?: InputGroupAlign;
+};
+
+const { align = "inline-start", class: className, ...rest } = Astro.props;
+---
+
+{/* Clicking the addon focuses the control, unless the click landed on a button. */}
+{/* biome-ignore lint/a11y/useSemanticElements: Addons group icons, text, and buttons beside the control. A fieldset would break that inline layout. */}
+<div
+	data-slot="input-group-addon"
+	data-align={align}
+	role="group"
+	class={cn(
+		"flex h-auto shrink-0 cursor-text items-center justify-center gap-1 py-1.5 font-medium text-muted-foreground select-none",
+		"[&>kbd]:rounded-sm [&>svg]:pointer-events-none",
+		inputGroupAddonAlignClass[align],
+		className,
+	)}
+	{...rest}
+>
+	<slot />
+</div>
+
+<script>
+document.addEventListener("click", (event) => {
+	const target = event.target;
+	if (!(target instanceof Element) || target.closest("button")) return;
+	const addon = target.closest('[data-slot="input-group-addon"]');
+	if (!addon) return;
+	const popup = target.closest("[popover]");
+	if (popup && addon.contains(popup)) return;
+	const group = addon.closest("ui-input-group");
+	const control = group?.querySelector("input, textarea");
+	if (control instanceof HTMLElement) control.focus();
+});
+</script>

@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type {
+	ButtonSize,
+	ButtonVariant,
+} from "@/components/ui/button/variants";
+import { buttonVariants } from "@/components/ui/button/variants";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"button"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Visual style. Defaults to "ghost". */
+	variant?: ButtonVariant;
+	/** Height and padding. Defaults to "sm". */
+	size?: ButtonSize;
+};
+
+const {
+	variant = "ghost",
+	size = "sm",
+	class: className,
+	type = "button",
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-popover-close for={htmlFor} class="contents">
+	<button
+		type={type}
+		class={cn(buttonVariants({ variant, size }), className)}
+		{...rest}
+	>
+		<slot />
+	</button>
+</ui-popover-close>

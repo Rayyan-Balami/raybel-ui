@@ -1,0 +1,62 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import {
+	type FieldSize,
+	fieldControlClass,
+	fieldFocusClass,
+	fieldSizeClass,
+} from "@/components/ui/field/variants";
+import { cn } from "@/lib/ui/utils";
+
+type Props = Omit<HTMLAttributes<"input">, "class" | "readonly" | "size"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Text in the field when the page loads. */
+	defaultValue?: string;
+	/** Current text for a controlled field. */
+	value?: string;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+	/** Focusable and sent with the form, but cannot be changed. */
+	readOnly?: boolean;
+	/** Height and padding of the field. Defaults to "default". */
+	size?: FieldSize;
+	/** Classes for the outer input. Every other attribute goes on the native control. */
+	class?: string;
+};
+
+const {
+	defaultValue,
+	value,
+	debug = false,
+	readOnly = false,
+	size = "default",
+	class: className,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-input
+	for={htmlFor}
+	default-value={defaultValue}
+	value={value}
+	debug={debug || undefined}
+	class="contents"
+>
+	<input
+		readonly={readOnly}
+		value={value ?? defaultValue}
+		class={cn(
+			fieldControlClass,
+			fieldFocusClass,
+			fieldSizeClass[size],
+			className,
+		)}
+		{...rest}
+	>
+</ui-input>
+
+<script>
+import "@ui-sdk/web/input";
+</script>

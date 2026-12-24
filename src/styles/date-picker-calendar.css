@@ -1,0 +1,145 @@
+/* ui-calendar-day in a date picker. Hooks match @ui-sdk/web calendar docs. */
+
+ui-date-picker ui-calendar-grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0.25rem;
+}
+
+ui-date-picker ui-calendar-weekday {
+  display: table-cell;
+  width: 2.25rem;
+  height: 2rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted-foreground);
+  text-align: center;
+  vertical-align: middle;
+}
+
+ui-date-picker ui-calendar-day {
+  display: table-cell;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+ui-date-picker ui-calendar-day:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+/* web.css makes today bold and underlined: the line is thickened to suit the number. */
+ui-date-picker ui-calendar-day[data-today] {
+  text-decoration-thickness: 1.5px;
+}
+
+ui-date-picker ui-calendar-day[data-range-middle],
+ui-date-picker
+  ui-calendar-day[data-preview]:not([data-range-start]):not([data-range-end]) {
+  border-radius: 0;
+  background: var(--accent);
+  box-shadow: none;
+  color: var(--secondary-foreground);
+}
+
+ui-date-picker
+  ui-calendar-day:is(
+    [data-selected]:not([data-range-middle]),
+    [data-range-start],
+    [data-range-end]
+  ) {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+ui-date-picker ui-calendar-day[data-outside],
+ui-date-picker ui-calendar-day[data-disabled],
+ui-date-picker ui-calendar-day[data-unavailable] {
+  color: var(--muted-foreground);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+ui-date-picker
+  ui-calendar-day:hover:not(
+    [data-disabled],
+    [data-selected],
+    [data-range-start],
+    [data-range-end]
+  ) {
+  background: var(--accent);
+  color: var(--secondary-foreground);
+}
+
+ui-date-picker
+  ui-calendar-day:is(
+    [data-selected]:not([data-range-middle]),
+    [data-range-start],
+    [data-range-end]
+  ):hover {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+ui-date-picker ui-calendar-day[data-range-middle]:hover,
+ui-date-picker
+  ui-calendar-day[data-preview]:not([data-range-start]):not(
+    [data-range-end]
+  ):hover {
+  background: var(--accent);
+  color: var(--secondary-foreground);
+}
+
+/* Range track rounding: week row edges, and beside start/end caps. */
+ui-date-picker
+  ui-calendar-week
+  > ui-calendar-day:is(
+    [data-range-middle],
+    [data-preview]:not([data-range-start]):not([data-range-end])
+  ):first-child {
+  border-start-start-radius: 0.375rem;
+  border-end-start-radius: 0.375rem;
+}
+
+ui-date-picker
+  ui-calendar-week
+  > ui-calendar-day:is(
+    [data-range-middle],
+    [data-preview]:not([data-range-start]):not([data-range-end])
+  ):last-child {
+  border-start-end-radius: 0.375rem;
+  border-end-end-radius: 0.375rem;
+}
+
+ui-date-picker
+  ui-calendar-week
+  > ui-calendar-day[data-range-start]
+  + ui-calendar-day:is(
+    [data-range-middle],
+    [data-preview]:not([data-range-start]):not([data-range-end])
+  ) {
+  border-start-start-radius: 0.375rem;
+  border-end-start-radius: 0.375rem;
+}
+
+ui-date-picker
+  ui-calendar-week
+  > ui-calendar-day:is(
+    [data-range-middle],
+    [data-preview]:not([data-range-start]):not([data-range-end])
+  ):has(+ ui-calendar-day[data-range-end]) {
+  border-start-end-radius: 0.375rem;
+  border-end-end-radius: 0.375rem;
+}
+
+/* web.css lays weeks out with flex, which collapses the blank cells before the 1st. */
+ui-date-picker :is(ui-calendar-weekdays, ui-calendar-week) {
+  display: table-row;
+}

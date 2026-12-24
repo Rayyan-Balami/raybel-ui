@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"img"> & {
+	/** Image URL. The image fades in once it has loaded. */
+	src: string;
+	/** What the image shows, or "" when it is decoration. */
+	alt: string;
+};
+
+const { alt, class: className, ...rest } = Astro.props;
+---
+
+{/* Laid out but transparent until it loads, so a lazy image still starts loading. Without scripting it is shown at once. A broken image stays transparent. */}
+<rb-image>
+	<img
+		data-ui="image"
+		alt={alt}
+		class={cn(
+			"opacity-0 transition-opacity duration-(--duration-fade) ease-[var(--ease-in)]",
+			"data-loaded:opacity-100 noscript:opacity-100 motion-reduce:transition-none",
+			className,
+		)}
+		{...rest}
+	>
+</rb-image>
+
+<script>
+import "./image";
+</script>

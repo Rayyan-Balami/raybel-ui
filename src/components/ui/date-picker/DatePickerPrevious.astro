@@ -1,0 +1,34 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { buttonVariants } from "@/components/ui/button/variants";
+import Icon from "@/components/ui/icon/Icon.astro";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"button"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+};
+
+const {
+	class: className,
+	type = "button",
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-calendar-previous for={htmlFor} class="contents">
+	<button
+		type={type}
+		aria-label="Previous month"
+		class={cn(
+			buttonVariants({ variant: "ghostStrong", size: "icon-sm" }),
+			className,
+		)}
+		{...rest}
+	>
+		<slot>
+			<Icon name="caret-left" />
+		</slot>
+	</button>
+</ui-calendar-previous>

@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+};
+
+const { class: className, for: htmlFor, ...rest } = Astro.props;
+---
+
+<ui-calendar-weekdays for={htmlFor} class={className} {...rest}>
+	<slot />
+</ui-calendar-weekdays>

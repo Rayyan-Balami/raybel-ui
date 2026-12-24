@@ -1,0 +1,44 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"button"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Minimum query length before the create row shows. */
+	minLength?: number;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	class: className,
+	type = "button",
+	for: htmlFor,
+	minLength,
+	asChild = false,
+	...rest
+} = Astro.props;
+---
+
+<ui-combobox-create
+	for={htmlFor}
+	as-child={asChild || undefined}
+	class="contents"
+	min-length={minLength}
+>
+	{asChild ? (
+		<slot />
+	) : (
+		<button
+			type={type}
+			class={cn(
+				"flex w-full cursor-pointer items-center rounded-sm px-2.5 py-1.5 text-sm",
+				className,
+			)}
+			{...rest}
+		>
+			<slot />
+		</button>
+	)}
+</ui-combobox-create>

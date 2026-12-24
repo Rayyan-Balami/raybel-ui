@@ -1,0 +1,86 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { listPanelClass, popupClass } from "@/components/ui/popover/variants";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Side of the trigger the list opens on. Defaults to "bottom". */
+	side?:
+		| "top"
+		| "bottom"
+		| "left"
+		| "right"
+		| "start"
+		| "end"
+		| "inline-start"
+		| "inline-end";
+	/** Alignment along that side. Defaults to "start". */
+	align?: "start" | "center" | "end";
+	/** Gap between the trigger and the list, in pixels. */
+	sideOffset?: number;
+	/** UI-SDK `align-offset`. */
+	alignOffset?: number;
+	/** UI-SDK `collision-padding`. */
+	collisionPadding?: number;
+	/** UI-SDK `arrow-padding`. */
+	arrowPadding?: number;
+	/** UI-SDK `container`. */
+	container?: string;
+	/** UI-SDK `anchor`. */
+	anchor?: string;
+	/** UI-SDK `align-item-with-trigger`. */
+	alignItemWithTrigger?: boolean;
+	/** UI-SDK `initial-focus`. */
+	initialFocus?: "none" | string | "auto" | "content";
+	/** UI-SDK `final-focus`. */
+	finalFocus?: "none" | string | "trigger";
+	/** UI-SDK `keep-mounted`. */
+	keepMounted?: boolean;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	side = "bottom",
+	align = "start",
+	sideOffset,
+	class: className,
+	alignOffset,
+	collisionPadding,
+	arrowPadding,
+	alignItemWithTrigger,
+	initialFocus,
+	finalFocus,
+	keepMounted,
+	asChild,
+	...rest
+} = Astro.props;
+---
+
+<ui-select-content
+	hidden
+	side={side}
+	align={align}
+	side-offset={sideOffset}
+	class={cn(
+		"z-50 flex origin-(--transform-origin) rounded-md flex-col overflow-hidden ",
+		popupClass,
+		listPanelClass,
+		className,
+	)}
+	align-offset={alignOffset}
+	collision-padding={collisionPadding}
+	arrow-padding={arrowPadding}
+	align-item-with-trigger={alignItemWithTrigger === false
+		? "false"
+		: alignItemWithTrigger}
+	initial-focus={initialFocus}
+	final-focus={finalFocus}
+	keep-mounted={keepMounted === false ? "false" : keepMounted}
+	as-child={asChild}
+	{...rest}
+>
+	<slot />
+</ui-select-content>

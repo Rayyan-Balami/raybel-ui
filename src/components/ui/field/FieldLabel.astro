@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"label"> & {
+	/** Names the field when this part sits outside it. */
+	for?: string;
+	/** Binds the label to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	class: className,
+	asChild = false,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-field-label
+	for={htmlFor}
+	as-child={asChild || undefined}
+	class={className}
+	{...rest}
+>
+	<slot />
+</ui-field-label>
+
+<script>
+import "@ui-sdk/web/field";
+</script>

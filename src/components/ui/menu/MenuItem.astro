@@ -1,0 +1,60 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { listItemVariants } from "@/components/ui/popover/variants";
+import { cn } from "@/lib/ui/utils";
+import { menuItemClass } from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the item to its first child, such as a link. */
+	asChild?: boolean;
+	/** Reported when the item is chosen. Must be unique in the menu. */
+	value: string;
+	/** Shown dimmed and skipped by the keyboard. */
+	disabled?: boolean;
+	/** Destructive actions such as delete. */
+	destructive?: boolean;
+	/** Close the menu when this item is chosen. Plain items close by default. */
+	closeOnSelect?: boolean;
+	/** Keys that choose this item, like "mod+n". */
+	shortcut?: string;
+	/** UI-SDK `label`. */
+	label?: string;
+};
+
+const {
+	value,
+	asChild = false,
+	disabled = false,
+	destructive = false,
+	closeOnSelect,
+	shortcut,
+	label,
+	class: className,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-menu-item
+	for={htmlFor}
+	as-child={asChild || undefined}
+	value={value}
+	label={label}
+	shortcut={shortcut}
+	disabled={disabled || undefined}
+	destructive={destructive || undefined}
+	close-on-select={closeOnSelect === false
+		? "false"
+		: closeOnSelect
+			? ""
+			: undefined}
+	class={listItemVariants({
+		variant: destructive ? "destructive" : "default",
+		class: cn(menuItemClass, className),
+	})}
+	{...rest}
+>
+	<slot />
+</ui-menu-item>

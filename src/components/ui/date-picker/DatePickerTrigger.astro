@@ -1,0 +1,75 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import {
+	type ButtonSize,
+	type ButtonVariant,
+	buttonVariants,
+} from "@/components/ui/button/variants";
+import { type FieldSize, fieldSizeClass } from "@/components/ui/field/variants";
+import Icon from "@/components/ui/icon/Icon.astro";
+import { cn } from "@/lib/ui/utils";
+
+type Props = Omit<HTMLAttributes<"button">, "size"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Button style. Defaults to `outline`. */
+	variant?: ButtonVariant;
+	/**
+	 * Field height (`default`, `sm`, …) for a label trigger, or an icon size (`icon`, `icon-sm`, …) for calendar-only.
+	 * Defaults to `default`.
+	 */
+	size?: FieldSize | ButtonSize;
+};
+
+const iconSizes: ButtonSize[] = ["icon", "icon-xs", "icon-sm", "icon-lg"];
+
+const {
+	variant = "outline",
+	size = "default",
+	class: className,
+	type = "button",
+	for: htmlFor,
+	...rest
+} = Astro.props;
+
+const isIconOnly = iconSizes.includes(size as ButtonSize);
+---
+
+<ui-date-picker-trigger for={htmlFor} class="contents">
+	{isIconOnly ? (
+		<button
+			type={type}
+			class={cn(
+				buttonVariants({ variant, size: size as ButtonSize }),
+				className,
+			)}
+			{...rest}
+		>
+			<Icon name="calendar" />
+		</button>
+	) : (
+		<button
+			type={type}
+			class={cn(
+				buttonVariants({ variant, size: size as FieldSize }),
+				fieldSizeClass[size as FieldSize],
+				"w-full justify-between text-left font-normal",
+				"aria-invalid:border-destructive",
+				className,
+			)}
+			{...rest}
+		>
+			<span
+				data-date-picker-label
+				class="truncate data-placeholder:text-muted-foreground"
+			>
+				<slot />
+			</span>
+			<Icon
+				name="calendar"
+				class="text-muted-foreground"
+				data-icon="inline-end"
+			/>
+		</button>
+	)}
+</ui-date-picker-trigger>

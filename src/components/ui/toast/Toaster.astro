@@ -1,0 +1,120 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "@/components/ui/icon/Icon.astro";
+import Toast from "./Toast.astro";
+import ToastAction from "./ToastAction.astro";
+import ToastClose from "./ToastClose.astro";
+import ToastDescription from "./ToastDescription.astro";
+import ToastProgress from "./ToastProgress.astro";
+import ToastTitle from "./ToastTitle.astro";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Side of the screen the toasts stack on. Defaults to "bottom". */
+	side?: "top" | "bottom";
+	/** Alignment along that side. Defaults to "end". */
+	align?: "start" | "center" | "end";
+	/** Landmark label while toasts are visible. Defaults to "Notifications". */
+	"aria-label"?: string;
+	/** Classes for the toast region viewport. */
+	class?: string;
+	/** UI-SDK `max-visible`. */
+	maxVisible?: number;
+	/** UI-SDK `expanded`. */
+	expanded?: boolean;
+	/** UI-SDK `shortcut`. */
+	shortcut?: string;
+	/** UI-SDK `pending-announcement`. */
+	pendingAnnouncement?: string;
+	/** UI-SDK `pause-on-hover`. */
+	pauseOnHover?: boolean | string | number;
+	/** UI-SDK `pause-on-window-blur`. */
+	pauseOnWindowBlur?: boolean | string | number;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+	/** Shows a bar counting down the time left on each toast. Defaults to false. */
+	progress?: boolean;
+};
+
+const {
+	side = "bottom",
+	align = "end",
+	"aria-label": ariaLabel = "Notifications",
+	class: className,
+	maxVisible,
+	expanded,
+	pendingAnnouncement,
+	pauseOnHover,
+	pauseOnWindowBlur,
+	debug,
+	progress = false,
+	...rest
+} = Astro.props;
+
+const toastIcons = [
+	{
+		type: "default",
+		name: "bell",
+		class: "text-muted-foreground not-in-data-[type=default]:hidden",
+	},
+	{
+		type: "info",
+		name: "info",
+		class: "text-muted-foreground not-in-data-[type=info]:hidden",
+	},
+	{
+		type: "success",
+		name: "check",
+		class: "text-foreground not-in-data-[type=success]:hidden",
+	},
+	{
+		type: "warning",
+		name: "warning",
+		class: "text-foreground not-in-data-[type=warning]:hidden",
+	},
+	{
+		type: "error",
+		name: "warning",
+		class: "text-destructive not-in-data-[type=error]:hidden",
+	},
+	{
+		type: "loading",
+		name: "spinner",
+		class:
+			"animate-spin text-muted-foreground not-in-data-[type=loading]:hidden motion-reduce:animate-none",
+	},
+] as const;
+---
+
+<ui-toast-region
+	side={side}
+	align={align}
+	aria-label={ariaLabel}
+	class={className}
+	max-visible={maxVisible}
+	expanded={expanded === false ? "false" : expanded}
+	pending-announcement={pendingAnnouncement}
+	pause-on-hover={pauseOnHover === false ? "false" : pauseOnHover}
+	pause-on-window-blur={pauseOnWindowBlur === false
+		? "false"
+		: pauseOnWindowBlur}
+	debug={debug}
+	{...rest}
+>
+	<template>
+		<Toast>
+			<span aria-hidden="true" class="flex size-4 shrink-0 [&_svg]:size-4">
+				{toastIcons.map((icon) => <Icon name={icon.name} class={icon.class} />)}
+			</span>
+			<ToastTitle />
+			<ToastDescription />
+			<ToastClose />
+			{/* Drops below the description, so the close button stays beside the title. */}
+			<ToastAction class="order-2" />
+			{progress && <ToastProgress />}
+		</Toast>
+	</template>
+</ui-toast-region>
+
+<script>
+import "@ui-sdk/web/toast";
+</script>

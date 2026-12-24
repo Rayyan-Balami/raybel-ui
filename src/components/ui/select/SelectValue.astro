@@ -1,0 +1,33 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"span"> & {
+	/** Shown while nothing is chosen. */
+	placeholder?: string;
+	/** UI-SDK `max-labels`. */
+	maxLabels?: number;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	placeholder,
+	class: className,
+	maxLabels,
+	asChild,
+	...rest
+} = Astro.props;
+---
+
+<ui-select-value
+	placeholder={placeholder}
+	class={cn("truncate data-placeholder:text-muted-foreground", className)}
+	max-labels={maxLabels}
+	as-child={asChild}
+	{...rest}
+>
+	<slot />
+</ui-select-value>

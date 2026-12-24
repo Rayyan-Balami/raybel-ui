@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Heading element that wraps the trigger. Pick the level that fits the page outline. */
+	as?: "h2" | "h3" | "h4" | "h5" | "h6";
+	/** Names the root when this part sits outside it. */
+	for?: string;
+};
+
+const {
+	as: Heading = "h3",
+	class: className,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-accordion-header for={htmlFor} class={cn("flex", className)} {...rest}>
+	<Heading class="flex flex-1">
+		<slot />
+	</Heading>
+</ui-accordion-header>

@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"legend"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+};
+
+const { class: className, for: htmlFor, ...rest } = Astro.props;
+---
+
+{/* Native legend keeps the fieldset named before scripts run; ui-field-legend binds to it. */}
+<ui-field-legend for={htmlFor} as-child>
+	<legend class={className} {...rest}>
+		<slot />
+	</legend>
+</ui-field-legend>
+
+<script>
+import "@ui-sdk/web/field";
+</script>

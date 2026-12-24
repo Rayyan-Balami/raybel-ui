@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** UI-SDK `open`. */
+	open?: boolean;
+	/** UI-SDK `default-open`. */
+	defaultOpen?: boolean;
+	/** UI-SDK `pending-announcement`. */
+	pendingAnnouncement?: string;
+	/** UI-SDK `delay`. */
+	delay?: number;
+	/** UI-SDK `loop`. */
+	loop?: boolean | string | number;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	class: className,
+	open,
+	defaultOpen,
+	pendingAnnouncement,
+	loop,
+	debug,
+	...rest
+} = Astro.props;
+---
+
+<ui-menu-sub
+	class={cn("contents", className)}
+	open={open === false ? "false" : open}
+	default-open={defaultOpen === false ? "false" : defaultOpen}
+	pending-announcement={pendingAnnouncement}
+	loop={loop === false ? "false" : loop}
+	debug={debug}
+	{...rest}
+>
+	<slot />
+</ui-menu-sub>

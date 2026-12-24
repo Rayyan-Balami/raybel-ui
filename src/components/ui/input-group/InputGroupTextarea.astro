@@ -1,0 +1,57 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = Omit<HTMLAttributes<"textarea">, "readonly"> & {
+	/** Text in the field when the page loads. */
+	defaultValue?: string;
+	/** Current text for a controlled field. */
+	value?: string;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Focusable and sent with the form, but cannot be changed. */
+	readOnly?: boolean;
+	/** UI-SDK `auto-resize`. */
+	autoResize?: boolean | string | number;
+	/** UI-SDK `submit-shortcut`. */
+	submitShortcut?: "enter" | "mod+enter";
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	class: className,
+	defaultValue,
+	value,
+	autoResize,
+	submitShortcut,
+	readOnly = false,
+	debug = false,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-textarea
+	for={htmlFor}
+	default-value={defaultValue}
+	value={value}
+	debug={debug || undefined}
+	auto-resize={autoResize || undefined}
+	submit-shortcut={submitShortcut}
+	class="contents"
+>
+	<textarea
+		readonly={readOnly}
+		class={cn(
+			"w-full flex-1 resize-none rounded-none border-0 bg-transparent text-foreground outline-none",
+			"placeholder:text-muted-foreground disabled:cursor-default",
+			className,
+		)}
+		{...rest}
+	>{value ?? defaultValue}</textarea>
+</ui-textarea>
+
+<script>
+import "@ui-sdk/web/textarea";
+</script>

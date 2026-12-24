@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "@/components/ui/icon/Icon.astro";
+import { inputGroupIconButtonClass } from "@/components/ui/input-group/variants";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"button"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+};
+
+const {
+	class: className,
+	type = "button",
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-date-picker-clear for={htmlFor} class="contents">
+	<button
+		type={type}
+		aria-label="Clear value"
+		class={cn(inputGroupIconButtonClass(), "data-empty:hidden", className)}
+		{...rest}
+	>
+		<slot>
+			<Icon name="close" />
+		</slot>
+	</button>
+</ui-date-picker-clear>

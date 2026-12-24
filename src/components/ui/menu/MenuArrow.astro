@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { popupArrowClass } from "@/components/ui/popover/variants";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	class: className,
+	asChild = false,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-menu-arrow
+	for={htmlFor}
+	as-child={asChild || undefined}
+	class={cn(popupArrowClass, className)}
+	{...rest}
+>
+	<slot />
+</ui-menu-arrow>

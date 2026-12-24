@@ -1,0 +1,136 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { tooltipClass } from "@/components/ui/tooltip/variants";
+import { cn, uid } from "@/lib/ui/utils";
+import { type HeatmapValue, heatmapHeat, heatmapLevel } from "./scale";
+import {
+	type HeatmapSize,
+	heatmapCellClass,
+	heatmapSizeClass,
+} from "./variants";
+
+type Props = Omit<HTMLAttributes<"div">, "role"> & {
+	/** Id of the root element. Defaults to a random id. */
+	id?: string;
+	/** One entry per cell, filling each column from the top. `null` leaves a gap. */
+	values: HeatmapValue[];
+	/** What the chart shows and its headline, such as "Deploys per day, busiest in March". */
+	"aria-label": string;
+	/** Cells in each column. */
+	rows?: number;
+	/** The value drawn at full strength. Defaults to the largest value. */
+	max?: number;
+	/** Colour steps above empty. */
+	levels?: number;
+	/** Size of each cell. Defaults to "default". */
+	size?: HeatmapSize;
+	/** Read one cell at a time: hover, drag a finger across, or focus the grid and use the arrow keys. */
+	interactive?: boolean;
+};
+
+const {
+	id = uid("heatmap"),
+	values,
+	"aria-label": ariaLabel,
+	rows = 7,
+	max,
+	levels = 4,
+	size = "default",
+	interactive = false,
+	class: className,
+	...rest
+} = Astro.props;
+
+const cells = values.map((entry) =>
+	typeof entry === "number" || entry === null ? { value: entry } : entry,
+);
+const top = max ?? Math.max(0, ...cells.map((c) => c.value ?? 0));
+const cols = Math.ceil(cells.length / rows);
+// The width is set, not left to the content, so the negative margin cannot squeeze the columns.
+const grid = cn(
+	"-m-[calc(var(--heatmap-gap)/2)] grid max-w-[calc(100%+var(--heatmap-gap))] auto-cols-[minmax(0,1fr)] grid-flow-col self-start",
+	heatmapSizeClass[size],
+	interactive &&
+		"touch-pan-y rounded-[4px] outline-offset-4 outline-ring select-none focus-visible:outline-2",
+);
+const gridStyle = `width:calc(${cols} * var(--heatmap-track));grid-template-rows:repeat(${rows},auto)`;
+---
+
+<rb-heatmap
+	id={id}
+	data-ui="heatmap"
+	data-rows={rows}
+	data-interactive={String(interactive)}
+	class={cn(
+		"relative inline-flex max-w-full flex-col gap-3 align-top",
+		className,
+	)}
+	{...rest}
+>
+	{interactive ? (
+		<div
+			data-part="grid"
+			role="application"
+			aria-label={ariaLabel}
+			class={grid}
+			style={gridStyle}
+		>
+			{cells.map((c) => {
+				if (c.value === null) return <span data-part="gap" />;
+				const level = heatmapLevel(c.value, top, levels);
+				return (
+					<span
+						data-part="cell"
+						data-level={level}
+						data-value={c.value}
+						data-label={"label" in c ? c.label : undefined}
+						class={heatmapCellClass}
+						style={`--heat:${heatmapHeat(level, levels)}`}
+					/>
+				);
+			})}
+		</div>
+	) : (
+		<div
+			data-part="grid"
+			role="img"
+			aria-label={ariaLabel}
+			class={grid}
+			style={gridStyle}
+		>
+			{cells.map((c) => {
+				if (c.value === null) return <span data-part="gap" />;
+				const level = heatmapLevel(c.value, top, levels);
+				return (
+					<span
+						data-part="cell"
+						data-level={level}
+						title={"label" in c ? c.label : undefined}
+						class={heatmapCellClass}
+						style={`--heat:${heatmapHeat(level, levels)}`}
+					/>
+				);
+			})}
+		</div>
+	)}
+	<slot name="legend" />
+	{interactive && (
+		<>
+			<span
+				data-part="readout"
+				data-state="closed"
+				aria-hidden="true"
+				class={cn(
+					tooltipClass,
+					"pointer-events-none absolute top-0 left-0 tabular-nums",
+					"opacity-0 transition-opacity duration-(--duration-ui) ease-[var(--ease-in)] motion-reduce:transition-none data-[state=open]:opacity-100",
+				)}
+			/>
+			<span data-part="announce" aria-live="polite" class="sr-only" />
+		</>
+	)}
+</rb-heatmap>
+
+<script>
+import "./heatmap";
+</script>

@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"fieldset"> & {
+	/** Disables every field in the set. */
+	disabled?: boolean;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	disabled = false,
+	debug = false,
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<ui-field-set debug={debug || undefined} disabled={disabled || undefined}>
+	<fieldset disabled={disabled} class={className} {...rest}>
+		<slot />
+	</fieldset>
+</ui-field-set>
+
+<script>
+import "@ui-sdk/web/field";
+</script>

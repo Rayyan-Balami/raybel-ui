@@ -1,0 +1,7 @@
+/* Thin overlay scrollbar for lists and panels.
+   The bar sits on top of the content, so it does not reserve a gutter.
+   A custom ::-webkit-scrollbar width would force a classic bar in Chrome. */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}

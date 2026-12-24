@@ -1,0 +1,39 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "@/components/ui/icon/Icon.astro";
+
+type Props = HTMLAttributes<"span"> & {
+	/** Checkbox items show a check. Radio items show a filled dot. */
+	kind?: "check" | "dot";
+	/** UI-SDK `keep-mounted`. */
+	keepMounted?: boolean;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	kind = "check",
+	keepMounted = false,
+	asChild = false,
+	class: className,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-menu-item-indicator
+	for={htmlFor}
+	as-child={asChild || undefined}
+	keep-mounted={keepMounted || undefined}
+	class={className}
+	{...rest}
+>
+	<slot>
+		<Icon
+			name={kind === "dot" ? "dot" : "check"}
+			class={kind === "dot" ? "size-1.75" : undefined}
+		/>
+	</slot>
+</ui-menu-item-indicator>

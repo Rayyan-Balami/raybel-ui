@@ -1,0 +1,28 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+---
+
+<Button
+	id="theme-toggle"
+	variant="outline"
+	size="icon"
+	aria-label="Toggle theme"
+>
+	<Icon name="sun" class="dark:hidden" />
+	<Icon name="moon" class="hidden dark:block" />
+</Button>
+
+<script>
+const root = document.documentElement;
+const key = "theme";
+
+function setTheme(theme: "light" | "dark") {
+	root.classList.toggle("dark", theme === "dark");
+	localStorage.setItem(key, theme);
+}
+
+document.getElementById("theme-toggle")?.addEventListener("click", () => {
+	setTheme(root.classList.contains("dark") ? "light" : "dark");
+});
+</script>

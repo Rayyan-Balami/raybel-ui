@@ -1,0 +1,47 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import { inputGroupControlClass } from "./variants";
+
+type Props = Omit<HTMLAttributes<"input">, "size" | "readonly"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Text in the field when the page loads. */
+	defaultValue?: string;
+	/** Current text for a controlled field. */
+	value?: string;
+	/** Focusable and sent with the form, but cannot be changed. */
+	readOnly?: boolean;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	defaultValue,
+	value,
+	debug = false,
+	readOnly = false,
+	class: className,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-input
+	for={htmlFor}
+	default-value={defaultValue}
+	value={value}
+	debug={debug || undefined}
+	class="contents"
+>
+	<input
+		readonly={readOnly}
+		value={value ?? defaultValue}
+		class={cn(inputGroupControlClass, className)}
+		{...rest}
+	>
+</ui-input>
+
+<script>
+import "@ui-sdk/web/input";
+</script>

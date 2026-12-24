@@ -1,0 +1,34 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"span"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+	/** The value this chip stands for. */
+	value?: string;
+};
+
+const {
+	class: className,
+	asChild = false,
+	for: htmlFor,
+	value,
+	...rest
+} = Astro.props;
+---
+
+<ui-combobox-chip
+	for={htmlFor}
+	as-child={asChild || undefined}
+	class={cn(
+		"inline-flex items-center gap-1 rounded-sm bg-secondary px-1.5 py-0.5 text-xs",
+		className,
+	)}
+	value={value}
+	{...rest}
+>
+	<slot />
+</ui-combobox-chip>

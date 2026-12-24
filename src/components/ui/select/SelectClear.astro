@@ -1,0 +1,40 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "@/components/ui/icon/Icon.astro";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"button"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Keep the clear button in the page while the select is empty. */
+	keepMounted?: boolean;
+};
+
+const {
+	class: className,
+	type = "button",
+	for: htmlFor,
+	keepMounted = false,
+	...rest
+} = Astro.props;
+---
+
+<ui-select-clear
+	for={htmlFor}
+	class="contents"
+	keep-mounted={keepMounted || undefined}
+>
+	<button
+		type={type}
+		aria-label="Clear value"
+		class={cn(
+			"inline-flex size-8 items-center justify-center rounded-sm text-muted-foreground hover:bg-secondary hover:text-foreground",
+			className,
+		)}
+		{...rest}
+	>
+		<slot>
+			<Icon name="close" />
+		</slot>
+	</button>
+</ui-select-clear>

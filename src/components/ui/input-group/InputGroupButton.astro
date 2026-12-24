@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Button from "@/components/ui/button/Button.astro";
+import type {
+	ButtonSize,
+	ButtonVariant,
+} from "@/components/ui/button/variants";
+import { cn } from "@/lib/ui/utils";
+
+type Props = Omit<HTMLAttributes<"button">, "size" | "disabled"> & {
+	/** Visual style. Defaults to "ghost". */
+	variant?: ButtonVariant;
+	/** Height and padding. Defaults to "xs". */
+	size?: ButtonSize;
+	/** Turns the button off. */
+	disabled?: boolean;
+};
+
+const {
+	variant = "ghost",
+	size = "xs",
+	class: className,
+	type = "button",
+	...rest
+} = Astro.props;
+---
+
+<Button
+	{...rest}
+	type={type}
+	variant={variant}
+	size={size}
+	class={cn("rounded-sm", className)}
+>
+	<slot />
+</Button>

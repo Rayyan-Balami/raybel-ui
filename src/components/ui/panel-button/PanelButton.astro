@@ -1,0 +1,22 @@
+---
+import type { ComponentProps } from "astro/types";
+import Button from "@/components/ui/button/Button.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+
+type Props = ComponentProps<typeof Button> & {
+	/** Which edge the panel sits on: the icon shows a panel on that side. Defaults to "left". */
+	side?: "left" | "right";
+};
+
+const {
+	side = "left",
+	size = "icon",
+	"aria-label": ariaLabel = "Toggle panel",
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<Button {...rest} size={size} aria-label={ariaLabel} class={className}>
+	<slot><Icon name={`panel-${side}`} /></slot>
+</Button>

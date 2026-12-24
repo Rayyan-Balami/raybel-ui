@@ -1,0 +1,61 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "@/components/ui/icon/Icon.astro";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Address shown in the title bar. Leave it out for an empty address bar. */
+	url?: string;
+};
+
+const { url, class: className, ...rest } = Astro.props;
+---
+
+{/* A browser window around a screenshot or video. Pure markup: wrap it in a LightboxTrigger to make it open large. data-fluid tells the Lightbox it resizes to its width (its header is in cqw), so the Lightbox lays it out at the enlarged size instead of scaling it, which would thicken every border in it. */}
+<rb-browser-frame
+	data-fluid
+	class={cn(
+		"@container block overflow-hidden rounded-md border border-border bg-card",
+		"[&_img]:block [&_img]:h-auto [&_img]:w-full [&_video]:block [&_video]:h-auto [&_video]:w-full",
+		className,
+	)}
+	{...rest}
+>
+	{/* The header is drawn in cqw (1cqw is 1% of the frame's width) from a 1203px wide window, so it scales with the screenshot instead of keeping a fixed height. Each icon has its own size: the glyphs fill their 24px boxes differently (a plus is 14px across, a shield 22px tall), so equal boxes would look unequal. */}
+	<div
+		data-part="header"
+		aria-hidden="true"
+		class="grid h-[4.3cqw] grid-cols-[1fr_55.4cqw_1fr] items-center border-b border-border px-[1.8cqw] text-muted-foreground"
+	>
+		<div class="flex items-center gap-[2cqw]">
+			<div class="flex gap-[0.7cqw]">
+				<span class="size-[1cqw] rounded-full bg-border-strong"></span>
+				<span class="size-[1cqw] rounded-full bg-border-strong"></span>
+				<span class="size-[1cqw] rounded-full bg-border-strong"></span>
+			</div>
+			<div class="flex items-center gap-[1.8cqw]">
+				<Icon name="panel-left" class="size-[1.5cqw]" />
+				<Icon name="chevron-left" class="size-[1.5cqw]" />
+				<Icon name="chevron-right" class="size-[1.5cqw]" />
+			</div>
+		</div>
+		<div
+			class="relative flex h-[2.5cqw] items-center justify-center gap-[0.5cqw] rounded-sm bg-secondary px-[3cqw] text-[1cqw]"
+		>
+			<Icon name="shield" class="absolute start-[0.8cqw] size-[1.3cqw]" />
+			<Icon name="lock" class="size-[1.2cqw]" />
+			<span class="truncate">{url}</span>
+			<Icon name="refresh" class="absolute end-[0.8cqw] size-[1.2cqw]" />
+		</div>
+		<div class="flex items-center justify-end gap-[1.8cqw]">
+			<Icon name="share" class="size-[1.65cqw]" />
+			<Icon name="plus" class="size-[1.9cqw]" />
+			<Icon name="tabs" class="size-[1.5cqw]" />
+		</div>
+	</div>
+	<slot />
+</rb-browser-frame>
+
+<script>
+import "./browser-frame";
+</script>

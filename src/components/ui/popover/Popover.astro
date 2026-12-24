@@ -1,0 +1,57 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Open when the page loads. */
+	defaultOpen?: boolean;
+	/** Trap focus inside. "trap-focus" traps focus and leaves the page available. */
+	modal?: boolean | "trap-focus";
+	/** Whether Escape, an outside press and Back can close the popover. Defaults to true. */
+	dismissible?: boolean;
+	/** UI-SDK `container`. */
+	container?: string;
+	/** UI-SDK `open`. */
+	open?: boolean;
+	/** UI-SDK `open-on-hover`. */
+	openOnHover?: boolean;
+	/** UI-SDK `delay`. */
+	delay?: number;
+	/** UI-SDK `close-delay`. */
+	closeDelay?: number;
+	/** UI-SDK `presentation`. */
+	presentation?: "popover" | "sheet" | "auto";
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	defaultOpen = false,
+	modal = false,
+	dismissible = true,
+	class: className,
+	open,
+	openOnHover,
+	closeDelay,
+	debug,
+	...rest
+} = Astro.props;
+---
+
+<ui-popover
+	default-open={defaultOpen || undefined}
+	modal={modal === true ? "" : modal || undefined}
+	dismissible={dismissible ? undefined : "false"}
+	class={cn("contents", className)}
+	open={open === false ? "false" : open}
+	open-on-hover={openOnHover === false ? "false" : openOnHover}
+	close-delay={closeDelay}
+	debug={debug}
+	{...rest}
+>
+	<slot />
+</ui-popover>
+
+<script>
+import "@ui-sdk/web/popover";
+</script>

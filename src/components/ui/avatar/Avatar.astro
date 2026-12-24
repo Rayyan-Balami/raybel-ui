@@ -1,0 +1,33 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import { type AvatarSize, avatarClass, avatarSizeClass } from "./variants";
+
+type Props = HTMLAttributes<"span"> & {
+	/** Diameter of the circle. Defaults to "default" (32px). */
+	size?: AvatarSize;
+	/** Logs every loading-status change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	size = "default",
+	debug = false,
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<ui-avatar
+	data-slot="avatar"
+	data-size={size}
+	debug={debug || undefined}
+	class={cn(avatarClass, avatarSizeClass[size], className)}
+	{...rest}
+>
+	<slot />
+</ui-avatar>
+
+<script>
+import "@ui-sdk/web/avatar";
+</script>

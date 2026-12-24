@@ -1,0 +1,52 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Open item values when the page loads. A comma-separated string, matching UI-SDK. */
+	defaultValue?: string;
+	/** Let more than one item stay open at a time. */
+	multiple?: boolean;
+	/** Let the open item be closed again. Only matters when multiple is off. Defaults to true. */
+	collapsible?: boolean;
+	/** Disable every item. */
+	disabled?: boolean;
+	/** UI-SDK `value`. */
+	value?: string;
+	/** UI-SDK `keep-mounted`. */
+	keepMounted?: boolean;
+	/** UI-SDK `hidden-until-found`. */
+	hiddenUntilFound?: boolean;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	defaultValue,
+	multiple = false,
+	collapsible = true,
+	disabled = false,
+	class: className,
+	keepMounted,
+	hiddenUntilFound,
+	debug,
+	...rest
+} = Astro.props;
+---
+
+<ui-accordion
+	default-value={defaultValue}
+	multiple={multiple || undefined}
+	collapsible={collapsible ? undefined : "false"}
+	disabled={disabled || undefined}
+	class={className}
+	keep-mounted={keepMounted === false ? "false" : keepMounted}
+	hidden-until-found={hiddenUntilFound === false ? "false" : hiddenUntilFound}
+	debug={debug}
+	{...rest}
+>
+	<slot />
+</ui-accordion>
+
+<script>
+import "@ui-sdk/web/accordion";
+</script>

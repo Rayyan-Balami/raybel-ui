@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Names the tooltip when this trigger sits outside it. */
+	for?: string;
+};
+
+const { class: className, for: htmlFor, ...rest } = Astro.props;
+---
+
+<ui-tooltip-trigger for={htmlFor} class={cn("contents", className)} {...rest}>
+	<slot />
+</ui-tooltip-trigger>

@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"input"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+};
+
+const { class: className, for: htmlFor, ...rest } = Astro.props;
+---
+
+<ui-select-input for={htmlFor} class="contents">
+	<input
+		class={cn(
+			"w-full bg-transparent px-2.5 py-1.5 text-sm outline-none placeholder:text-muted-foreground",
+			className,
+		)}
+		{...rest}
+	>
+</ui-select-input>

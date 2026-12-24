@@ -1,0 +1,38 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { type KbdSize, kbdVariants } from "./variants";
+
+type Props = HTMLAttributes<"kbd"> & {
+	/** Height and text size. Defaults to "default". */
+	size?: KbdSize;
+	/** What a screen reader says instead of the symbol, such as "Command" for ⌘. */
+	"aria-label"?: string;
+};
+
+const {
+	size = "default",
+	"aria-label": ariaLabel,
+	class: className,
+	...rest
+} = Astro.props;
+const classes = kbdVariants({ size, class: className });
+---
+
+<rb-kbd>
+	<kbd class={classes} {...rest}>
+		{ariaLabel ? (
+			<>
+				<span aria-hidden="true">
+					<slot />
+				</span>
+				<span class="sr-only">{ariaLabel}</span>
+			</>
+		) : (
+			<slot />
+		)}
+	</kbd>
+</rb-kbd>
+
+<script>
+import "./kbd";
+</script>

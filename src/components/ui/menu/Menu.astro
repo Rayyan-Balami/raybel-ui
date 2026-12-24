@@ -1,0 +1,64 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** UI-SDK `container`. */
+	container?: string;
+	/** UI-SDK `open`. */
+	open?: boolean;
+	/** UI-SDK `default-open`. */
+	defaultOpen?: boolean;
+	/** UI-SDK `pending-announcement`. */
+	pendingAnnouncement?: string;
+	/** UI-SDK `delay`. */
+	delay?: number;
+	/** UI-SDK `presentation`. */
+	presentation?: "popover" | "sheet" | "auto";
+	/**
+	 * UI-SDK `modal`. Defaults to `false` (SDK default is `"pointer"`) so an
+	 * outside press can open another popup on the same click.
+	 */
+	modal?: boolean | "pointer";
+	/** UI-SDK `item-shortcuts`. */
+	itemShortcuts?: boolean | string | number;
+	/** UI-SDK `loop`. */
+	loop?: boolean | string | number;
+	/** UI-SDK `dismissible`. */
+	dismissible?: boolean | string | number;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	modal = false,
+	class: className,
+	open,
+	defaultOpen,
+	pendingAnnouncement,
+	itemShortcuts,
+	loop,
+	dismissible,
+	debug,
+	...rest
+} = Astro.props;
+---
+
+<ui-menu
+	class={cn("contents", className)}
+	open={open === false ? "false" : open}
+	default-open={defaultOpen === false ? "false" : defaultOpen}
+	pending-announcement={pendingAnnouncement}
+	item-shortcuts={itemShortcuts === false ? "false" : itemShortcuts}
+	loop={loop === false ? "false" : loop}
+	dismissible={dismissible === false ? "false" : dismissible}
+	debug={debug}
+	modal={modal === false ? "false" : modal}
+	{...rest}
+>
+	<slot />
+</ui-menu>
+
+<script>
+import "@ui-sdk/web/menu";
+</script>

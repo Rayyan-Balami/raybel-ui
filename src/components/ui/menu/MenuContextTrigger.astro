@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Stops the context menu from opening. */
+	disabled?: boolean;
+	/** Binds the trigger to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	class: className,
+	disabled = false,
+	asChild = false,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-menu-context-trigger
+	for={htmlFor}
+	disabled={disabled || undefined}
+	as-child={asChild || undefined}
+	class={className}
+	{...rest}
+>
+	<slot />
+</ui-menu-context-trigger>

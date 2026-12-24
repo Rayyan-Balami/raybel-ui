@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import { type IconName, icons } from "./registry";
+
+type Props = HTMLAttributes<"svg"> & {
+	/** Which icon to draw, by its name in registry.ts. */
+	name: IconName;
+	/** What a screen reader says. Leave it out for decorative icons, which are hidden from screen readers. */
+	"aria-label"?: string;
+};
+
+const {
+	name,
+	"aria-label": ariaLabel,
+	class: className,
+	...rest
+} = Astro.props;
+// Every registry icon is a 24 × 24 SVG: keep only what is inside its <svg> tag.
+const body = icons[name].replace(/^<svg[^>]*>|<\/svg>\s*$/g, "");
+---
+
+<svg
+	viewBox="0 0 24 24"
+	fill="currentColor"
+	role={ariaLabel ? "img" : undefined}
+	aria-label={ariaLabel}
+	aria-hidden={ariaLabel ? undefined : "true"}
+	class={cn("size-4 shrink-0", className)}
+	{...rest}
+	set:html={body}
+/>
