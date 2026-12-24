@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "components/ui/breadcrumb/Breadcrumb.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"nav\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* The landmark is a native nav inside the element, and takes the attributes. */}\n<rb-breadcrumb data-slot=\"breadcrumb\" class=\"block\">\n\t<nav aria-label=\"Breadcrumb\" class={cn(className)} {...rest}>\n\t\t<slot />\n\t</nav>\n</rb-breadcrumb>\n\n<script>\nimport \"./breadcrumb\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"nav\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* The landmark is a native nav inside the element, and takes the attributes. */}\n<rb-breadcrumb data-slot=\"breadcrumb\" class=\"contents\">\n\t<nav aria-label=\"Breadcrumb\" class={cn(className)} {...rest}>\n\t\t<slot />\n\t</nav>\n</rb-breadcrumb>\n\n<script>\nimport \"./breadcrumb\";\n</script>\n"
     },
     {
       "path": "components/ui/breadcrumb/BreadcrumbEllipsis.astro",
