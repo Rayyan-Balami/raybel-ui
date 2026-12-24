@@ -1,5 +1,7 @@
 {
   "name": "icon",
+  "title": "Icon",
+  "description": "Draws a named icon inline, sized and coloured like the text around it.",
   "registryDependencies": [
     "theme",
     "utils"

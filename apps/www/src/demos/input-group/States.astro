@@ -1,0 +1,40 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldError from "@/components/ui/field/FieldError.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import InputGroup from "@/components/ui/input-group/InputGroup.astro";
+import InputGroupAddon from "@/components/ui/input-group/InputGroupAddon.astro";
+import InputGroupInput from "@/components/ui/input-group/InputGroupInput.astro";
+import InputGroupText from "@/components/ui/input-group/InputGroupText.astro";
+---
+
+<div class="flex w-full max-w-sm flex-col gap-4">
+	<Field invalid>
+		<FieldLabel>Domain</FieldLabel>
+		<InputGroup>
+			<InputGroupInput defaultValue="not a domain" />
+			<InputGroupAddon>
+				<InputGroupText>https://</InputGroupText>
+			</InputGroupAddon>
+		</InputGroup>
+		<FieldError match="true">Enter a domain without spaces.</FieldError>
+	</Field>
+	<Field>
+		<FieldLabel>Profile URL</FieldLabel>
+		<InputGroup>
+			<InputGroupInput defaultValue="hollis" readOnly />
+			<InputGroupAddon>
+				<InputGroupText>example.com/</InputGroupText>
+			</InputGroupAddon>
+		</InputGroup>
+	</Field>
+	<Field disabled>
+		<FieldLabel>Subdomain</FieldLabel>
+		<InputGroup>
+			<InputGroupInput defaultValue="acme" disabled />
+			<InputGroupAddon align="inline-end">
+				<InputGroupText>.example.com</InputGroupText>
+			</InputGroupAddon>
+		</InputGroup>
+	</Field>
+</div>

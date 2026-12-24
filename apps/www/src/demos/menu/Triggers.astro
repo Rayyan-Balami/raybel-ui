@@ -1,0 +1,52 @@
+---
+import Icon from "@/components/ui/icon/Icon.astro";
+import Menu from "@/components/ui/menu/Menu.astro";
+import MenuContent from "@/components/ui/menu/MenuContent.astro";
+import MenuItem from "@/components/ui/menu/MenuItem.astro";
+import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
+import Tooltip from "@/components/ui/tooltip/Tooltip.astro";
+import TooltipContent from "@/components/ui/tooltip/TooltipContent.astro";
+import TooltipTrigger from "@/components/ui/tooltip/TooltipTrigger.astro";
+
+const variants = [
+	["default", "Default"],
+	["brand", "Brand"],
+	["secondary", "Secondary"],
+	["secondary-outline", "Secondary outline"],
+	["outline", "Outline"],
+	["card", "Card"],
+	["link", "Link"],
+	["ghost", "Ghost"],
+	["ghost-strong", "Ghost strong"],
+	["destructive", "Destructive"],
+] as const;
+---
+
+{variants.map(([variant, label]) => (
+	<Menu>
+		<MenuTrigger variant={variant}>{label}</MenuTrigger>
+		<MenuContent>
+			<MenuItem value={variant}>{label}</MenuItem>
+		</MenuContent>
+	</Menu>
+))}
+<Menu>
+	<Tooltip>
+		<TooltipTrigger>
+			<MenuTrigger size="icon" aria-label="More">
+				<Icon name="dots-three" />
+			</MenuTrigger>
+		</TooltipTrigger>
+		<TooltipContent>More options</TooltipContent>
+	</Tooltip>
+	<MenuContent align="end">
+		<MenuItem value="rename">Rename</MenuItem>
+		<MenuItem value="share">Share</MenuItem>
+	</MenuContent>
+</Menu>
+<Menu>
+	<MenuTrigger disabled>Disabled</MenuTrigger>
+	<MenuContent>
+		<MenuItem value="none">Never opens</MenuItem>
+	</MenuContent>
+</Menu>

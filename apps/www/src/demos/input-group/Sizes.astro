@@ -1,0 +1,17 @@
+---
+import Icon from "@/components/ui/icon/Icon.astro";
+import InputGroup from "@/components/ui/input-group/InputGroup.astro";
+import InputGroupAddon from "@/components/ui/input-group/InputGroupAddon.astro";
+import InputGroupInput from "@/components/ui/input-group/InputGroupInput.astro";
+---
+
+<div class="flex w-full max-w-sm flex-col gap-4">
+	{(["xs", "sm", "default", "lg"] as const).map((size) => (
+		<InputGroup size={size}>
+			<InputGroupInput aria-label={`Search, size ${size}`} placeholder={size} />
+			<InputGroupAddon>
+				<Icon name="search" />
+			</InputGroupAddon>
+		</InputGroup>
+	))}
+</div>

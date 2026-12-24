@@ -1,0 +1,96 @@
+---
+title: Input
+description: A single line text field that works with fields, forms and a clear button.
+group: Forms
+---
+
+<Demo name="input/Default" />
+
+## Installation
+
+<Install item="input" />
+
+## Usage
+
+```ts
+import Input from "@/components/ui/input/Input.astro";
+```
+
+```astro
+<Input type="email" name="email" aria-label="Email" placeholder="you@example.com" />
+```
+
+## Anatomy
+
+Name every input with a `FieldLabel`, a `Label` or `aria-label`.
+
+```txt
+Input
+└─ <ui-input>    behaviour and events
+   └─ <input>    your classes and attributes land here
+
+InputClear       a button that empties the input, inside an InputGroup
+```
+
+## Examples
+
+### Sizes
+
+The sizes match the other form fields.
+
+<Demo name="input/Sizes" />
+
+### States
+
+Invalid, read only and disabled. A read only input can still be focused and is sent with the form. A disabled one is not.
+
+<Demo name="input/States" />
+
+### Clear button
+
+Put `InputClear` in an input group. It shows only while there is text, and returns focus to the input.
+
+<Demo name="input/Clear" />
+
+### Filtering input
+
+Call `preventDefault()` on `valuechange` to reject a change. The old text comes back.
+
+<Demo name="input/Filter" />
+
+## API reference
+
+<PropsTable component="input" />
+
+## Styling
+
+`class` goes on the native input. These attributes reflect its state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-filled", "input", "While it holds any text."],
+  ["data-disabled", "input", "While it is disabled."],
+  ["data-readonly", "input", "While it is read only."],
+  ["data-required", "input", "While it is required."],
+  ["data-invalid", "input", "While its field shows as invalid."],
+]} />
+
+## Keyboard and accessibility
+
+The input is native, so typing, selection and autocomplete behave as usual.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Escape", "Empties a filled input that has a clear button in its group."],
+  ["Tab", "Moves to the next control."],
+]} />
+
+## Events
+
+Listen on the `ui-input` element around the input. The event does not bubble. Native `input` and `change` events work too.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["valuechange", "value, reason", "The text is about to change."],
+]} />
+
+## Dependencies
+
+<Dependencies item="input" />

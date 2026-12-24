@@ -1,0 +1,23 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+---
+
+<Button variant="secondary" data-demo="toast-action">Archive message</Button>
+
+<script>
+import { toast } from "@/components/ui/toast/toast";
+
+for (const button of document.querySelectorAll('[data-demo="toast-action"]'))
+	button.addEventListener("click", () => {
+		const id = toast({
+			title: "Message archived",
+			action: {
+				label: "Undo",
+				onAction() {
+					toast.dismiss(id);
+					toast({ title: "Message restored" });
+				},
+			},
+		});
+	});
+</script>

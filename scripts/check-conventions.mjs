@@ -401,6 +401,30 @@ function checkExportDocs(path, text) {
   });
 }
 
+// ---------- Docs: every component has a page, and every demo is shown on one
+const WWW = join(ROOT, "apps/www/src");
+const PAGES = join(WWW, "content/docs/components");
+const pages = new Map(
+  walk(PAGES).map((path) => [
+    relative(PAGES, path).replace(".mdx", ""),
+    readFileSync(path, "utf8"),
+  ]),
+);
+for (const folder of folders)
+  if (!pages.has(folder))
+    report(
+      join(PAGES, `${folder}.mdx`),
+      -1,
+      "",
+      `Docs: "${folder}" has no docs page`,
+    );
+const shown = [...pages.values()].join("\n");
+for (const path of walk(join(WWW, "demos"))) {
+  const name = relative(join(WWW, "demos"), path).replace(".astro", "");
+  if (!shown.includes(`<Demo name="${name}" />`))
+    report(path, -1, "", "Docs: no page shows this demo");
+}
+
 if (problems.length) {
   console.error(problems.join("\n"));
   console.error(

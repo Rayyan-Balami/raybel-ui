@@ -1,0 +1,40 @@
+---
+import Badge from "@/components/ui/badge/Badge.astro";
+import Table from "@/components/ui/table/Table.astro";
+import TableBody from "@/components/ui/table/TableBody.astro";
+import TableCaption from "@/components/ui/table/TableCaption.astro";
+import TableCell from "@/components/ui/table/TableCell.astro";
+import TableHead from "@/components/ui/table/TableHead.astro";
+import TableHeader from "@/components/ui/table/TableHeader.astro";
+import TableRow from "@/components/ui/table/TableRow.astro";
+
+const invoices = [
+	["INV-001", "Paid", "secondary", "$250.00"],
+	["INV-002", "Overdue", "destructive", "$150.00"],
+	["INV-003", "Draft", "outline", "$350.00"],
+] as const;
+---
+
+<div class="w-full max-w-md">
+	<Table>
+		<TableCaption>Recent invoices.</TableCaption>
+		<TableHeader>
+			<TableRow>
+				<TableHead>Invoice</TableHead>
+				<TableHead>Status</TableHead>
+				<TableHead class="text-end">Amount</TableHead>
+			</TableRow>
+		</TableHeader>
+		<TableBody>
+			{invoices.map(([id, status, variant, amount]) => (
+				<TableRow>
+					<TableCell>{id}</TableCell>
+					<TableCell>
+						<Badge variant={variant}>{status}</Badge>
+					</TableCell>
+					<TableCell class="text-end tabular-nums">{amount}</TableCell>
+				</TableRow>
+			))}
+		</TableBody>
+	</Table>
+</div>

@@ -23,7 +23,7 @@ const {
 	data-slot={asChild ? undefined : "field-error"}
 	for={htmlFor}
 	as-child={asChild || undefined}
-	match={match === true ? "true" : match === false ? undefined : match}
+	match={typeof match === "boolean" ? String(match) : match}
 	hidden={match !== true}
 	class={className}
 	{...rest}

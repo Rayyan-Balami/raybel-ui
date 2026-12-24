@@ -1,0 +1,27 @@
+---
+import Image from "@/components/ui/image/Image.astro";
+import Lightbox from "@/components/ui/lightbox/Lightbox.astro";
+import LightboxTrigger from "@/components/ui/lightbox/LightboxTrigger.astro";
+---
+
+<Lightbox
+	rounded
+	bordered
+	margin={32}
+	class="flex flex-wrap items-start justify-center gap-4"
+>
+	<LightboxTrigger>
+		<Image
+			src="/lightbox/chipin-ai.webp"
+			alt="Chipin AI assistant screen"
+			class="w-40 rounded-xl border-4"
+		/>
+	</LightboxTrigger>
+	<LightboxTrigger>
+		<Image
+			src="/lightbox/balami-about.webp"
+			alt="Balami Clothing about page"
+			class="w-40 rounded-xl border-4"
+		/>
+	</LightboxTrigger>
+</Lightbox>

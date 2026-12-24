@@ -1,0 +1,69 @@
+---
+title: Panel button
+description: An icon button that shows which side panel it opens.
+group: Actions
+---
+
+<Demo name="panel-button/Default" />
+
+## Installation
+
+<Install item="panel-button" />
+
+## Usage
+
+```ts
+import PanelButton from "@/components/ui/panel-button/PanelButton.astro";
+```
+
+```astro
+<PanelButton side="right" aria-label="Toggle details" />
+```
+
+## Anatomy
+
+Panel button is one part: a [button](/docs/components/button) with a panel icon. Content you put inside replaces the icon.
+
+```txt
+PanelButton
+└─ Button         your classes and attributes land here
+   └─ icon        panel-left or panel-right
+```
+
+## Examples
+
+### Variants and sizes
+
+<Demo name="panel-button/Variants" />
+
+### Opening a panel
+
+The button does not open anything by itself. Show and hide your panel on click, and keep `aria-expanded` in step.
+
+<Demo name="panel-button/Toggle" />
+
+## API reference
+
+<PropsTable component="panel-button" />
+
+## Styling
+
+Pass `class` to add or override classes. The state attributes are the same as on a button.
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-disabled", "the button or link", "While it is disabled."],
+  ["data-pending", "the button or link", "While an action's promise is running."],
+]} />
+
+## Keyboard and accessibility
+
+The button holds only an icon. Its name is "Toggle panel" unless you pass `aria-label`.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Enter or Space", "Presses the button."],
+  ["Tab", "Moves to the next control."],
+]} />
+
+## Dependencies
+
+<Dependencies item="panel-button" />

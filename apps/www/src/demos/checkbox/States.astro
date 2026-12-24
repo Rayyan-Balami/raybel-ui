@@ -1,0 +1,31 @@
+---
+import Checkbox from "@/components/ui/checkbox/Checkbox.astro";
+import Label from "@/components/ui/label/Label.astro";
+---
+
+<div class="flex flex-col items-start gap-3">
+	<Label class="font-normal">
+		<Checkbox />
+		Unchecked
+	</Label>
+	<Label class="font-normal">
+		<Checkbox defaultChecked />
+		Checked
+	</Label>
+	<Label class="font-normal">
+		<Checkbox defaultChecked="indeterminate" />
+		Mixed
+	</Label>
+	<Label class="font-normal">
+		<Checkbox disabled />
+		Disabled
+	</Label>
+	<Label class="font-normal">
+		<Checkbox disabled defaultChecked />
+		Disabled and checked
+	</Label>
+	<Label class="font-normal">
+		<Checkbox readOnly defaultChecked />
+		Read only
+	</Label>
+</div>

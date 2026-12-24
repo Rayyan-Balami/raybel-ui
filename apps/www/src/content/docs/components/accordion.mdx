@@ -1,0 +1,127 @@
+---
+title: Accordion
+description: Stacked headings that show and hide their content.
+group: Display
+---
+
+<Demo name="accordion/Default" />
+
+## Installation
+
+<Install item="accordion" />
+
+## Usage
+
+```ts
+import Accordion from "@/components/ui/accordion/Accordion.astro";
+import AccordionHeader from "@/components/ui/accordion/AccordionHeader.astro";
+import AccordionItem from "@/components/ui/accordion/AccordionItem.astro";
+import AccordionPanel from "@/components/ui/accordion/AccordionPanel.astro";
+import AccordionTrigger from "@/components/ui/accordion/AccordionTrigger.astro";
+```
+
+```astro
+<Accordion defaultValue="shipping">
+  <AccordionItem value="shipping">
+    <AccordionHeader>
+      <AccordionTrigger>Shipping</AccordionTrigger>
+    </AccordionHeader>
+    <AccordionPanel defaultOpen>Orders leave within two days.</AccordionPanel>
+  </AccordionItem>
+</Accordion>
+```
+
+When an item is in `defaultValue`, also set `defaultOpen` on its panel. The server then renders it open.
+
+## Anatomy
+
+```txt
+Accordion                 holds the open values
+└─ AccordionItem          one section, named by its value
+   ├─ AccordionHeader     the heading, h3 unless you set as
+   │  └─ AccordionTrigger the button, with its caret
+   └─ AccordionPanel      the content
+```
+
+## Examples
+
+### Multiple
+
+With `multiple` several items stay open. Separate the values in `defaultValue` with commas.
+
+<Demo name="accordion/Multiple" />
+
+### Always one open
+
+Set `collapsible={false}` so the open item cannot be closed. Opening another one still works.
+
+<Demo name="accordion/AlwaysOpen" />
+
+### Disabled
+
+Disable one item or the whole accordion. Disabled triggers stay focusable, so people can still find them.
+
+<Demo name="accordion/Disabled" />
+
+### Find in page
+
+With `hiddenUntilFound` the browser can search closed panels. A match opens its item.
+
+<Demo name="accordion/FindInPage" />
+
+### Following changes
+
+Listen for `valuechange` to know which items are open.
+
+<Demo name="accordion/Events" />
+
+### Heading level
+
+Pick the heading that fits your page outline.
+
+```astro
+<AccordionHeader as="h2">
+  <AccordionTrigger>Profile</AccordionTrigger>
+</AccordionHeader>
+```
+
+## API reference
+
+<PropsTable component="accordion" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-open", "item, header, trigger, panel", "While the item is open."],
+  ["data-closed", "item, header, trigger, panel", "While the item is closed."],
+  ["data-disabled", "root, item, header, trigger, panel", "While it cannot be used."],
+  ["data-starting-style", "panel", "On the first frame of opening."],
+  ["data-ending-style", "panel", "While it animates closed."],
+]} />
+
+The panel also has `--accordion-panel-height`, which the height animation uses.
+
+## Keyboard and accessibility
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Enter or Space", "Opens or closes the focused item."],
+  ["Tab", "Moves to the next trigger or control."],
+]} />
+
+Each trigger is a button inside a heading, so screen reader users can jump between sections by heading. Arrow keys do not move between triggers.
+
+## Events
+
+Call `preventDefault()` on `valuechange` or `openchange` to refuse the change.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["valuechange", "value, reason", "On the accordion, when the open values are about to change."],
+  ["openchange", "value, reason", "On an item, before it opens or closes."],
+  ["openchangecomplete", "value", "On an item, once it has finished opening or closing."],
+]} />
+
+## Dependencies
+
+<Dependencies item="accordion" />

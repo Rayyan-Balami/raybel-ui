@@ -27,9 +27,9 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   default:
-    "bg-primary border-primary text-primary-foreground not-disabled:not-data-disabled:hover:bg-primary/90 data-open:bg-primary/90",
+    "bg-primary border-primary text-primary-foreground not-disabled:not-data-disabled:hover:bg-primary/90 data-open:bg-primary/90 **:data-placeholder:text-current/70! **:data-[icon=inline-end]:text-current!",
   brand:
-    "bg-brand border-brand text-brand-foreground not-disabled:not-data-disabled:hover:bg-brand/90 data-open:bg-brand/90",
+    "bg-brand border-brand text-brand-foreground not-disabled:not-data-disabled:hover:bg-brand/90 data-open:bg-brand/90 **:data-placeholder:text-current/70! **:data-[icon=inline-end]:text-current!",
   secondary:
     "border-secondary bg-secondary text-secondary-foreground not-disabled:not-data-disabled:hover:border-secondary-strong not-disabled:not-data-disabled:hover:bg-secondary-strong data-open:border-secondary-strong data-open:bg-secondary-strong",
   "secondary-outline":

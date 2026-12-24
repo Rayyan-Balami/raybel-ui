@@ -1,0 +1,27 @@
+---
+import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
+import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro";
+import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
+import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
+import CodeBlockExpand from "@/components/ui/code-block/CodeBlockExpand.astro";
+import CodeBlockFooter from "@/components/ui/code-block/CodeBlockFooter.astro";
+import CodeBlockHeader from "@/components/ui/code-block/CodeBlockHeader.astro";
+import CodeBlockTitle from "@/components/ui/code-block/CodeBlockTitle.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+
+const code = Array.from(
+	{ length: 30 },
+	(_, i) => `export const step${i + 1} = ${i + 1};`,
+).join("\n");
+---
+
+<CodeBlock class="w-full max-w-xl">
+	<CodeBlockHeader>
+		<CodeBlockTitle><Icon name="file" slot="icon" />steps.ts</CodeBlockTitle>
+		<CodeBlockActions>
+			<CodeBlockCopyButton value={code} />
+		</CodeBlockActions>
+	</CodeBlockHeader>
+	<CodeBlockContent code={code} lang="ts" lineNumbers collapsible />
+	<CodeBlockFooter><CodeBlockExpand /></CodeBlockFooter>
+</CodeBlock>

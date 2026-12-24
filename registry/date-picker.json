@@ -1,5 +1,7 @@
 {
   "name": "date-picker",
+  "title": "Date picker",
+  "description": "A button that opens a calendar to choose a date or a range, with presets, limits and form support.",
   "registryDependencies": [
     "button",
     "combobox",
@@ -22,7 +24,7 @@
     },
     {
       "path": "components/ui/date-picker/DatePickerClear.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { inputGroupIconButtonVariants } from \"@/components/ui/input-group/variants\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"button\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n};\n\nconst {\n\tclass: className,\n\ttype = \"button\",\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-date-picker-clear for={htmlFor} class=\"contents\">\n\t<button\n\t\ttype={type}\n\t\taria-label=\"Clear value\"\n\t\tclass={cn(inputGroupIconButtonVariants(), \"data-empty:hidden\", className)}\n\t\t{...rest}\n\t>\n\t\t<slot>\n\t\t\t<Icon name=\"close\" />\n\t\t</slot>\n\t</button>\n</ui-date-picker-clear>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { inputGroupIconButtonVariants } from \"@/components/ui/input-group/variants\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"button\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n};\n\nconst {\n\tclass: className,\n\ttype = \"button\",\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-date-picker-clear for={htmlFor} class=\"contents\">\n\t<button\n\t\ttype={type}\n\t\taria-label={rest[\"aria-label\"] ?? \"Clear value\"}\n\t\tclass={cn(inputGroupIconButtonVariants(), \"data-empty:hidden\", className)}\n\t\t{...rest}\n\t>\n\t\t<slot>\n\t\t\t<Icon name=\"close\" />\n\t\t</slot>\n\t</button>\n</ui-date-picker-clear>\n"
     },
     {
       "path": "components/ui/date-picker/DatePickerContent.astro",
@@ -54,7 +56,7 @@
     },
     {
       "path": "components/ui/date-picker/DatePickerNext.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { buttonVariants } from \"@/components/ui/button/variants\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"button\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n};\n\nconst {\n\tclass: className,\n\ttype = \"button\",\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-calendar-next for={htmlFor} class=\"contents\">\n\t<button\n\t\ttype={type}\n\t\taria-label=\"Next month\"\n\t\tclass={cn(\n\t\t\tbuttonVariants({ variant: \"ghost-strong\", size: \"icon-sm\" }),\n\t\t\tclassName,\n\t\t)}\n\t\t{...rest}\n\t>\n\t\t<slot>\n\t\t\t<Icon name=\"caret-right\" />\n\t\t</slot>\n\t</button>\n</ui-calendar-next>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { buttonVariants } from \"@/components/ui/button/variants\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"button\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n};\n\nconst {\n\tclass: className,\n\ttype = \"button\",\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-calendar-next for={htmlFor} class=\"contents\">\n\t<button\n\t\ttype={type}\n\t\taria-label={rest[\"aria-label\"] ?? \"Next month\"}\n\t\tclass={cn(\n\t\t\tbuttonVariants({ variant: \"ghost-strong\", size: \"icon-sm\" }),\n\t\t\tclassName,\n\t\t)}\n\t\t{...rest}\n\t>\n\t\t<slot>\n\t\t\t<Icon name=\"caret-right\" />\n\t\t</slot>\n\t</button>\n</ui-calendar-next>\n"
     },
     {
       "path": "components/ui/date-picker/DatePickerPreset.astro",
@@ -66,7 +68,7 @@
     },
     {
       "path": "components/ui/date-picker/DatePickerPrevious.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { buttonVariants } from \"@/components/ui/button/variants\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"button\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n};\n\nconst {\n\tclass: className,\n\ttype = \"button\",\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-calendar-previous for={htmlFor} class=\"contents\">\n\t<button\n\t\ttype={type}\n\t\taria-label=\"Previous month\"\n\t\tclass={cn(\n\t\t\tbuttonVariants({ variant: \"ghost-strong\", size: \"icon-sm\" }),\n\t\t\tclassName,\n\t\t)}\n\t\t{...rest}\n\t>\n\t\t<slot>\n\t\t\t<Icon name=\"caret-left\" />\n\t\t</slot>\n\t</button>\n</ui-calendar-previous>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { buttonVariants } from \"@/components/ui/button/variants\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"button\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n};\n\nconst {\n\tclass: className,\n\ttype = \"button\",\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-calendar-previous for={htmlFor} class=\"contents\">\n\t<button\n\t\ttype={type}\n\t\taria-label={rest[\"aria-label\"] ?? \"Previous month\"}\n\t\tclass={cn(\n\t\t\tbuttonVariants({ variant: \"ghost-strong\", size: \"icon-sm\" }),\n\t\t\tclassName,\n\t\t)}\n\t\t{...rest}\n\t>\n\t\t<slot>\n\t\t\t<Icon name=\"caret-left\" />\n\t\t</slot>\n\t</button>\n</ui-calendar-previous>\n"
     },
     {
       "path": "components/ui/date-picker/DatePickerTrigger.astro",

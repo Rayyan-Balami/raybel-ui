@@ -1,0 +1,139 @@
+---
+title: Tabs
+description: Shows one panel at a time, chosen from a row or column of tabs.
+group: Navigation
+---
+
+<Demo name="tabs/Default" />
+
+## Installation
+
+<Install item="tabs" />
+
+## Usage
+
+```ts
+import Tabs from "@/components/ui/tabs/Tabs.astro";
+import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
+import TabsList from "@/components/ui/tabs/TabsList.astro";
+import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
+import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+```
+
+```astro
+<Tabs defaultValue="account">
+  <TabsList aria-label="Settings">
+    <TabsTab value="account" defaultSelected>Account</TabsTab>
+    <TabsTab value="password">Password</TabsTab>
+    <TabsIndicator />
+  </TabsList>
+  <TabsPanel value="account" defaultSelected>Your details.</TabsPanel>
+  <TabsPanel value="password">A new password.</TabsPanel>
+</Tabs>
+```
+
+Set `defaultSelected` on the tab and the panel named in `defaultValue`, so they show before the script runs.
+
+## Anatomy
+
+```txt
+Tabs                      holds the selected value
+├─ TabsList
+│  ├─ TabsTab
+│  │  └─ TabsTabIcon
+│  └─ TabsIndicator       slides to the selected tab
+└─ TabsPanel              one for each tab
+```
+
+## Examples
+
+### Variants
+
+`default` is a segmented control, `ghost` drops the surface around it and `line` is an underline.
+
+<Demo name="tabs/Variants" />
+
+### Vertical
+
+<Demo name="tabs/Vertical" />
+
+### Icons
+
+<Demo name="tabs/Icons" />
+
+### Disabled
+
+A disabled tab can take focus but cannot be selected.
+
+<Demo name="tabs/Disabled" />
+
+### Follow the pointer
+
+With `followHover` the indicator follows the tab under the pointer and returns when it leaves.
+
+<Demo name="tabs/FollowHover" />
+
+### Manual activation
+
+With `activation="manual"` the arrow keys only move focus. Use it when opening a panel takes time. With `loop={false}` the arrow keys stop at the ends.
+
+<Demo name="tabs/Manual" />
+
+### Events
+
+<Demo name="tabs/Events" />
+
+### Find in page
+
+With `hiddenUntilFound` the browser's find in page can search closed panels and open the one that matches.
+
+```astro
+<Tabs defaultValue="shipping" hiddenUntilFound>
+```
+
+Set `hiddenUntilFound` on each closed `TabsPanel` too, so it can be searched before the script runs.
+
+## API reference
+
+<PropsTable component="tabs" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-selected", "tab, panel", "While it is the chosen one."],
+  ["data-disabled", "tab", "While it cannot be selected."],
+  ["data-orientation", "every part", "Always: horizontal or vertical."],
+  ["data-activation-direction", "every part", "Which way the last selection moved: none, left, right, up or down."],
+  ["data-variant", "list", "Always: default, ghost or line."],
+  ["data-visible", "indicator", "Once it has a position."],
+  ["data-starting-style", "panel", "On its first frame as it enters."],
+  ["data-ending-style", "panel", "While it animates out."],
+]} />
+
+The indicator also has `--active-tab-left`, `--active-tab-top`, `--active-tab-width` and `--active-tab-height`.
+
+## Keyboard and accessibility
+
+The list is a tablist and each panel is named by its tab. Name the list with `aria-label` or `aria-labelledby`.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Tab", "Enters the list at the selected tab, then moves on to the panel."],
+  ["Left and Right", "Moves between tabs in a horizontal list."],
+  ["Up and Down", "Moves between tabs in a vertical list."],
+  ["Home and End", "Jumps to the first or last tab."],
+  ["Enter or Space", "Selects the focused tab with manual activation."],
+]} />
+
+## Events
+
+Listen on the `ui-tabs` element. The event does not bubble. Call `preventDefault()` to keep the current tab. To select a tab from a script, call `api.select(value)` on the same element.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["valuechange", "value, reason", "The selected tab is about to change."],
+]} />
+
+## Dependencies
+
+<Dependencies item="tabs" />

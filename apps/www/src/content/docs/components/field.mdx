@@ -1,0 +1,102 @@
+---
+title: Field
+description: Connects a form control to its label, description and errors, and groups related fields.
+group: Forms
+---
+
+<Demo name="field/Default" />
+
+## Installation
+
+<Install item="field" />
+
+## Usage
+
+```ts
+import Field from "@/components/ui/field/Field.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldError from "@/components/ui/field/FieldError.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Input from "@/components/ui/input/Input.astro";
+```
+
+```astro
+<Field name="username">
+  <FieldLabel>Username</FieldLabel>
+  <Input required />
+  <FieldDescription>This is your public name.</FieldDescription>
+  <FieldError />
+</Field>
+```
+
+## Anatomy
+
+A field finds the first control inside it and links the label, description and errors to it. You need no ids.
+
+```txt
+FieldSet                  a fieldset that names and disables a group
+├─ FieldLegend            names the set
+├─ FieldDescription       describes the set
+└─ FieldGroup             stacks fields
+   └─ Field               one control and its text
+      ├─ FieldLabel       names the control
+      ├─ your control
+      ├─ FieldDescription describes the control
+      └─ FieldError       shows a validation message
+```
+
+## Examples
+
+### Validation
+
+Native rules such as `required` and `type` work as usual. Errors show after a submit attempt and update as you type. `match` picks the problem an error is for. An empty `FieldError` shows the browser's message.
+
+<Demo name="field/Validation" />
+
+### Errors from your code
+
+Set `invalid` for an error your app decides, such as one from a server. Give that error `match="true"`.
+
+<Demo name="field/Invalid" />
+
+### Field set
+
+Use `FieldSet` and `FieldLegend` for fields that belong together. Keep the legend first.
+
+<Demo name="field/Set" />
+
+### Other controls
+
+Textarea, checkbox, switch and radio group work inside a field too. Pressing the label toggles a checkbox or switch.
+
+<Demo name="field/Controls" />
+
+### Disabled
+
+A disabled field or field set disables its controls and leaves them out of the form.
+
+<Demo name="field/Disabled" />
+
+## API reference
+
+<PropsTable component="field" />
+
+## Styling
+
+Pass `class` to any part. Every part of a field gets the same state attributes, so a label can change with its control.
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-invalid", "field parts and control", "While the field shows as invalid."],
+  ["data-valid", "field parts and control", "Once shown, while the value passes validation."],
+  ["data-disabled", "field, field set, legend and their parts", "While disabled."],
+  ["data-required", "field parts", "While the control is required."],
+  ["data-focused", "field parts", "While focus is inside the control."],
+]} />
+
+## Keyboard and accessibility
+
+The label names the control. The description and any visible error describe it, and an invalid control gets `aria-invalid`. A field set is named by its legend. On submit, the first invalid control takes focus. A field adds no keys of its own.
+
+## Dependencies
+
+<Dependencies item="field" />

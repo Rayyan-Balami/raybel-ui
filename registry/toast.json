@@ -1,5 +1,7 @@
 {
   "name": "toast",
+  "title": "Toast",
+  "description": "Short messages that stack, announce themselves and go away on their own.",
   "registryDependencies": [
     "icon",
     "theme",

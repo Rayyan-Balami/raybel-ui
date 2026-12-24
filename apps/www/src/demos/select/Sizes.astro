@@ -1,0 +1,23 @@
+---
+import Select from "@/components/ui/select/Select.astro";
+import SelectContent from "@/components/ui/select/SelectContent.astro";
+import SelectItem from "@/components/ui/select/SelectItem.astro";
+import SelectList from "@/components/ui/select/SelectList.astro";
+import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
+import SelectValue from "@/components/ui/select/SelectValue.astro";
+---
+
+<div class="flex w-full max-w-xs flex-col gap-3">
+	{(["xs", "sm", "default", "lg"] as const).map((size) => (
+		<Select defaultValue={size}>
+			<SelectTrigger size={size} aria-label={`Size ${size}`}>
+				<SelectValue />
+			</SelectTrigger>
+			<SelectContent>
+				<SelectList>
+					<SelectItem value={size}>{size}</SelectItem>
+				</SelectList>
+			</SelectContent>
+		</Select>
+	))}
+</div>

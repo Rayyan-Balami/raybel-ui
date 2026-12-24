@@ -1,0 +1,37 @@
+---
+import Combobox from "@/components/ui/combobox/Combobox.astro";
+import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
+import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
+import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
+import ComboboxTrigger from "@/components/ui/combobox/ComboboxTrigger.astro";
+
+const variants = [
+	"default",
+	"brand",
+	"secondary",
+	"secondary-outline",
+	"outline",
+	"card",
+	"link",
+	"ghost",
+	"ghost-strong",
+	"destructive",
+] as const;
+---
+
+{variants.map((variant) => (
+	<Combobox class="w-40">
+		<ComboboxTrigger variant={variant} aria-label={`Plan, ${variant}`}>
+			{variant}
+		</ComboboxTrigger>
+		<ComboboxContent>
+			<ComboboxInput variant="panel" placeholder="Search plans" />
+			<ComboboxList>
+				<ComboboxItem value="free">Free</ComboboxItem>
+				<ComboboxItem value="pro">Pro</ComboboxItem>
+				<ComboboxItem value="team">Team</ComboboxItem>
+			</ComboboxList>
+		</ComboboxContent>
+	</Combobox>
+))}

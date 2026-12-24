@@ -1,0 +1,43 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldError from "@/components/ui/field/FieldError.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Select from "@/components/ui/select/Select.astro";
+import SelectContent from "@/components/ui/select/SelectContent.astro";
+import SelectItem from "@/components/ui/select/SelectItem.astro";
+import SelectList from "@/components/ui/select/SelectList.astro";
+import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
+import SelectValue from "@/components/ui/select/SelectValue.astro";
+---
+
+<div class="flex w-full max-w-xs flex-col gap-4">
+	<Field invalid>
+		<FieldLabel>Invalid</FieldLabel>
+		<Select placeholder="Choose a plan">
+			<SelectTrigger>
+				<SelectValue />
+			</SelectTrigger>
+			<SelectContent>
+				<SelectList>
+					<SelectItem value="monthly">Monthly</SelectItem>
+					<SelectItem value="yearly">Yearly</SelectItem>
+				</SelectList>
+			</SelectContent>
+		</Select>
+		<FieldError match="true">Pick a plan to continue.</FieldError>
+	</Field>
+	<Field disabled>
+		<FieldLabel>Disabled</FieldLabel>
+		<Select defaultValue="yearly" disabled>
+			<SelectTrigger>
+				<SelectValue />
+			</SelectTrigger>
+			<SelectContent>
+				<SelectList>
+					<SelectItem value="monthly">Monthly</SelectItem>
+					<SelectItem value="yearly">Yearly</SelectItem>
+				</SelectList>
+			</SelectContent>
+		</Select>
+	</Field>
+</div>

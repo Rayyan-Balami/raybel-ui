@@ -1,0 +1,17 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Tooltip from "@/components/ui/tooltip/Tooltip.astro";
+import TooltipArrow from "@/components/ui/tooltip/TooltipArrow.astro";
+import TooltipContent from "@/components/ui/tooltip/TooltipContent.astro";
+import TooltipTrigger from "@/components/ui/tooltip/TooltipTrigger.astro";
+---
+
+<Tooltip>
+	<TooltipTrigger>
+		<Button variant="secondary">With an arrow</Button>
+	</TooltipTrigger>
+	<TooltipContent sideOffset={8}>
+		<TooltipArrow />
+		Points at the button
+	</TooltipContent>
+</Tooltip>

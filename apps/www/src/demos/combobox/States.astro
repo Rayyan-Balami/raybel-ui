@@ -1,0 +1,60 @@
+---
+import Combobox from "@/components/ui/combobox/Combobox.astro";
+import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
+import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
+import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
+import ComboboxTrigger from "@/components/ui/combobox/ComboboxTrigger.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldError from "@/components/ui/field/FieldError.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+---
+
+<div class="flex w-full max-w-xs flex-col gap-4">
+	<Field disabled>
+		<FieldLabel>Disabled</FieldLabel>
+		<Combobox disabled defaultValue="pro">
+			<ComboboxInput />
+			<ComboboxContent>
+				<ComboboxList>
+					<ComboboxItem value="free">Free</ComboboxItem>
+					<ComboboxItem value="pro">Pro</ComboboxItem>
+					<ComboboxItem value="team">Team</ComboboxItem>
+				</ComboboxList>
+			</ComboboxContent>
+		</Combobox>
+	</Field>
+	<Field>
+		<FieldLabel>Read only</FieldLabel>
+		<Combobox readOnly defaultValue="pro">
+			<ComboboxInput />
+			<ComboboxContent>
+				<ComboboxList>
+					<ComboboxItem value="free">Free</ComboboxItem>
+					<ComboboxItem value="pro">Pro</ComboboxItem>
+					<ComboboxItem value="team">Team</ComboboxItem>
+				</ComboboxList>
+			</ComboboxContent>
+		</Combobox>
+	</Field>
+	<Field invalid>
+		<FieldLabel>Billing country</FieldLabel>
+		<Combobox>
+			<ComboboxTrigger>Choose a country</ComboboxTrigger>
+			<ComboboxContent>
+				<ComboboxInput variant="panel" placeholder="Search countries" />
+				<ComboboxList>
+					<ComboboxItem value="np">Nepal</ComboboxItem>
+					<ComboboxItem value="in">India</ComboboxItem>
+					<ComboboxItem value="lk">Sri Lanka</ComboboxItem>
+					<ComboboxItem value="nz">New Zealand</ComboboxItem>
+					<ComboboxItem value="au">Australia</ComboboxItem>
+					<ComboboxItem value="jp">Japan</ComboboxItem>
+				</ComboboxList>
+			</ComboboxContent>
+		</Combobox>
+		<FieldDescription>Used for invoices.</FieldDescription>
+		<FieldError match="true">Choose a billing country.</FieldError>
+	</Field>
+</div>

@@ -1,0 +1,28 @@
+---
+import Dialog from "@/components/ui/dialog/Dialog.astro";
+import DialogBackdrop from "@/components/ui/dialog/DialogBackdrop.astro";
+import DialogClose from "@/components/ui/dialog/DialogClose.astro";
+import DialogContent from "@/components/ui/dialog/DialogContent.astro";
+import DialogDescription from "@/components/ui/dialog/DialogDescription.astro";
+import DialogFooter from "@/components/ui/dialog/DialogFooter.astro";
+import DialogHeader from "@/components/ui/dialog/DialogHeader.astro";
+import DialogTitle from "@/components/ui/dialog/DialogTitle.astro";
+import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
+---
+
+<Dialog>
+	<DialogTrigger variant="destructive">Delete project</DialogTrigger>
+	<DialogBackdrop />
+	<DialogContent initialFocus="content">
+		<DialogHeader>
+			<DialogTitle>Delete project?</DialogTitle>
+			<DialogDescription>
+				This removes the project and its data for good.
+			</DialogDescription>
+		</DialogHeader>
+		<DialogFooter>
+			<DialogClose>Cancel</DialogClose>
+			<DialogClose variant="destructive">Delete</DialogClose>
+		</DialogFooter>
+	</DialogContent>
+</Dialog>

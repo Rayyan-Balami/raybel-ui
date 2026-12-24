@@ -28,7 +28,7 @@ const {
 	<button
 		type={type}
 		tabindex="-1"
-		aria-label="Clear value"
+		aria-label={rest["aria-label"] ?? "Clear value"}
 		class={cn(inputGroupIconButtonVariants(), className)}
 		{...rest}
 	>

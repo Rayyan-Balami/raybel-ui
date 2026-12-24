@@ -1,0 +1,18 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldError from "@/components/ui/field/FieldError.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Switch from "@/components/ui/switch/Switch.astro";
+---
+
+<Field invalid class="w-full max-w-sm">
+	<div class="flex items-center justify-between gap-4">
+		<div class="flex flex-col gap-1">
+			<FieldLabel>Find my device</FieldLabel>
+			<FieldDescription>Needs location access.</FieldDescription>
+		</div>
+		<Switch name="find-device" />
+	</div>
+	<FieldError match="true">Allow location access in Settings first.</FieldError>
+</Field>

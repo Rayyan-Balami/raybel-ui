@@ -1,0 +1,36 @@
+---
+import Icon from "@/components/ui/icon/Icon.astro";
+import Select from "@/components/ui/select/Select.astro";
+import SelectContent from "@/components/ui/select/SelectContent.astro";
+import SelectItem from "@/components/ui/select/SelectItem.astro";
+import SelectList from "@/components/ui/select/SelectList.astro";
+import SelectSelectAll from "@/components/ui/select/SelectSelectAll.astro";
+import SelectSeparator from "@/components/ui/select/SelectSeparator.astro";
+import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
+import SelectValue from "@/components/ui/select/SelectValue.astro";
+---
+
+<Select
+	name="region"
+	multiple
+	defaultValue="us, europe"
+	placeholder="Choose regions"
+	class="max-w-xs"
+>
+	<SelectTrigger aria-label="Regions">
+		<SelectValue maxLabels={2} />
+	</SelectTrigger>
+	<SelectContent>
+		<SelectList>
+			<SelectSelectAll class="justify-between gap-3">
+				Select all
+				<Icon name="check" class="not-in-data-checked:invisible" />
+			</SelectSelectAll>
+			<SelectSeparator />
+			<SelectItem value="us">United States</SelectItem>
+			<SelectItem value="europe">Europe</SelectItem>
+			<SelectItem value="asia">Asia Pacific</SelectItem>
+			<SelectItem value="africa">Africa</SelectItem>
+		</SelectList>
+	</SelectContent>
+</Select>

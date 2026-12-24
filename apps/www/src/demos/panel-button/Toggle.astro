@@ -1,0 +1,28 @@
+---
+import PanelButton from "@/components/ui/panel-button/PanelButton.astro";
+---
+
+<div class="flex w-full max-w-sm flex-col gap-3" data-demo="panel-toggle">
+	<PanelButton variant="outline" aria-label="Filters" aria-expanded="true" />
+	<div class="flex min-h-24 gap-3">
+		<aside
+			aria-label="Filters"
+			class="w-28 rounded-md border bg-muted p-3 text-sm"
+		>
+			Filters
+		</aside>
+		<p class="flex-1 text-sm text-muted-foreground">12 results.</p>
+	</div>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll('[data-demo="panel-toggle"]')) {
+	const button = demo.querySelector("button");
+	const panel = demo.querySelector("aside");
+	button?.addEventListener("click", () => {
+		if (!panel) return;
+		panel.hidden = !panel.hidden;
+		button.setAttribute("aria-expanded", String(!panel.hidden));
+	});
+}
+</script>

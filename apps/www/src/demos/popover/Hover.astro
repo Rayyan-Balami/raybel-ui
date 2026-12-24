@@ -1,0 +1,17 @@
+---
+import Popover from "@/components/ui/popover/Popover.astro";
+import PopoverContent from "@/components/ui/popover/PopoverContent.astro";
+import PopoverDescription from "@/components/ui/popover/PopoverDescription.astro";
+import PopoverTitle from "@/components/ui/popover/PopoverTitle.astro";
+import PopoverTrigger from "@/components/ui/popover/PopoverTrigger.astro";
+---
+
+<Popover openOnHover delay={200} closeDelay={200}>
+	<PopoverTrigger variant="link">@raybel</PopoverTrigger>
+	<PopoverContent>
+		<PopoverTitle>Raybel</PopoverTitle>
+		<PopoverDescription
+			>Rest the pointer here, or press the name.</PopoverDescription
+		>
+	</PopoverContent>
+</Popover>

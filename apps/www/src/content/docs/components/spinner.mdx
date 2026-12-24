@@ -1,0 +1,60 @@
+---
+title: Spinner
+description: A turning icon for work in progress.
+group: Feedback
+---
+
+<Demo name="spinner/Default" />
+
+## Installation
+
+<Install item="spinner" />
+
+## Usage
+
+```ts
+import Spinner from "@/components/ui/spinner/Spinner.astro";
+```
+
+```astro
+<Spinner aria-label="Loading invoices" />
+```
+
+A button already shows its own spinner while an action is pending.
+
+## Anatomy
+
+```txt
+Spinner
+└─ <rb-spinner>          your classes and attributes land here
+   ├─ Icon               the turning icon
+   └─ hidden text        what screen readers say
+```
+
+## Examples
+
+### Sizes and colour
+
+<Demo name="spinner/Sizes" />
+
+### Label
+
+`aria-label` changes what screen readers say. It is "Loading" by default.
+
+<Demo name="spinner/Label" />
+
+## API reference
+
+<PropsTable component="spinner" />
+
+## Styling
+
+Pass `class` to set size and colour. The icon stops turning for people who ask for reduced motion.
+
+## Keyboard and accessibility
+
+The spinner has the `status` role and a hidden text label. It never takes focus.
+
+## Dependencies
+
+<Dependencies item="spinner" />

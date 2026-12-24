@@ -1,5 +1,7 @@
 {
   "name": "select",
+  "title": "Select",
+  "description": "Chooses one value or several from a popup list, with search, groups and form support.",
   "registryDependencies": [
     "button",
     "field",
@@ -23,7 +25,7 @@
     },
     {
       "path": "components/ui/select/SelectClear.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { inputGroupIconButtonVariants } from \"@/components/ui/input-group/variants\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"button\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Keep the clear button in the page while the select is empty. */\n\tkeepMounted?: boolean;\n};\n\nconst {\n\tclass: className,\n\ttype = \"button\",\n\tfor: htmlFor,\n\tkeepMounted = false,\n\t...rest\n} = Astro.props;\n---\n\n<ui-select-clear\n\tfor={htmlFor}\n\tclass=\"contents\"\n\tkeep-mounted={keepMounted || undefined}\n>\n\t<button\n\t\ttype={type}\n\t\taria-label=\"Clear value\"\n\t\tclass={cn(inputGroupIconButtonVariants(), className)}\n\t\t{...rest}\n\t>\n\t\t<slot>\n\t\t\t<Icon name=\"close\" />\n\t\t</slot>\n\t</button>\n</ui-select-clear>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { inputGroupIconButtonVariants } from \"@/components/ui/input-group/variants\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"button\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Keep the clear button in the page while the select is empty. */\n\tkeepMounted?: boolean;\n};\n\nconst {\n\tclass: className,\n\ttype = \"button\",\n\tfor: htmlFor,\n\tkeepMounted = false,\n\t...rest\n} = Astro.props;\n---\n\n<ui-select-clear\n\tfor={htmlFor}\n\tclass=\"contents\"\n\tkeep-mounted={keepMounted || undefined}\n>\n\t<button\n\t\ttype={type}\n\t\taria-label={rest[\"aria-label\"] ?? \"Clear value\"}\n\t\tclass={cn(inputGroupIconButtonVariants(), className)}\n\t\t{...rest}\n\t>\n\t\t<slot>\n\t\t\t<Icon name=\"close\" />\n\t\t</slot>\n\t</button>\n</ui-select-clear>\n"
     },
     {
       "path": "components/ui/select/SelectContent.astro",
@@ -43,7 +45,7 @@
     },
     {
       "path": "components/ui/select/SelectInput.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"input\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n};\n\nconst {\n\tclass: className,\n\tfor: htmlFor,\n\tplaceholder,\n\t\"aria-label\": ariaLabel,\n\t...rest\n} = Astro.props;\n---\n\n<ui-select-input\n\tfor={htmlFor}\n\tclass=\"flex w-full min-w-0 shrink-0 border-b border-border\"\n>\n\t<input\n\t\t// A search row has no label of its own.\n\t\taria-label={ariaLabel ?? placeholder}\n\t\tplaceholder={placeholder}\n\t\tclass={cn(\n\t\t\t\"w-full bg-transparent px-2.5 py-1.5 text-sm outline-none placeholder:text-muted-foreground\",\n\t\t\tclassName,\n\t\t)}\n\t\t{...rest}\n\t>\n</ui-select-input>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn, passwordManagerIgnore } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"input\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n};\n\nconst {\n\tclass: className,\n\tfor: htmlFor,\n\tplaceholder,\n\t\"aria-label\": ariaLabel,\n\t...rest\n} = Astro.props;\n---\n\n<ui-select-input\n\tfor={htmlFor}\n\tclass=\"flex w-full min-w-0 shrink-0 border-b border-border\"\n>\n\t<input\n\t\t// A search row has no label of its own.\n\t\taria-label={ariaLabel ?? placeholder}\n\t\tplaceholder={placeholder}\n\t\t{...passwordManagerIgnore}\n\t\tclass={cn(\n\t\t\t\"w-full bg-transparent px-2.5 py-1.5 text-sm outline-none placeholder:text-muted-foreground\",\n\t\t\tclassName,\n\t\t)}\n\t\t{...rest}\n\t>\n</ui-select-input>\n"
     },
     {
       "path": "components/ui/select/SelectItem.astro",

@@ -1,0 +1,25 @@
+---
+import Icon from "@/components/ui/icon/Icon.astro";
+import Tabs from "@/components/ui/tabs/Tabs.astro";
+import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
+import TabsList from "@/components/ui/tabs/TabsList.astro";
+import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
+import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+import TabsTabIcon from "@/components/ui/tabs/TabsTabIcon.astro";
+---
+
+<Tabs defaultValue="profile" class="w-full max-w-sm">
+	<TabsList aria-label="Account">
+		<TabsTab value="profile" defaultSelected>
+			<TabsTabIcon><Icon name="user" /></TabsTabIcon>
+			Profile
+		</TabsTab>
+		<TabsTab value="alerts">
+			<TabsTabIcon><Icon name="bell" /></TabsTabIcon>
+			Alerts
+		</TabsTab>
+		<TabsIndicator />
+	</TabsList>
+	<TabsPanel value="profile" defaultSelected>Your public details.</TabsPanel>
+	<TabsPanel value="alerts">How we reach you.</TabsPanel>
+</Tabs>

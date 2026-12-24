@@ -20,7 +20,10 @@ const {
 <ui-combobox-chips-overflow
 	for={htmlFor}
 	as-child={asChild || undefined}
-	class={cn("text-xs text-muted-foreground", className)}
+	class={cn(
+		"shrink-0 whitespace-nowrap text-xs text-muted-foreground",
+		className,
+	)}
 	{...rest}
 >
 	<slot />

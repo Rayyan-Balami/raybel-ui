@@ -1,0 +1,41 @@
+---
+import Card from "@/components/ui/card/Card.astro";
+import CardDescription from "@/components/ui/card/CardDescription.astro";
+import CardFooter from "@/components/ui/card/CardFooter.astro";
+import CardHeader from "@/components/ui/card/CardHeader.astro";
+import CardTitle from "@/components/ui/card/CardTitle.astro";
+import Dialog from "@/components/ui/dialog/Dialog.astro";
+import DialogBackdrop from "@/components/ui/dialog/DialogBackdrop.astro";
+import DialogClose from "@/components/ui/dialog/DialogClose.astro";
+import DialogContent from "@/components/ui/dialog/DialogContent.astro";
+import DialogDescription from "@/components/ui/dialog/DialogDescription.astro";
+import DialogFooter from "@/components/ui/dialog/DialogFooter.astro";
+import DialogHeader from "@/components/ui/dialog/DialogHeader.astro";
+import DialogTitle from "@/components/ui/dialog/DialogTitle.astro";
+import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
+---
+
+<Card class="w-full max-w-sm border">
+	<CardHeader>
+		<CardTitle><h3>Subscription</h3></CardTitle>
+		<CardDescription>Your plan renews every month.</CardDescription>
+	</CardHeader>
+	<CardFooter>
+		<Dialog>
+			<DialogTrigger size="sm">Cancel plan</DialogTrigger>
+			<DialogBackdrop />
+			<DialogContent>
+				<DialogHeader>
+					<DialogTitle>Cancel your plan?</DialogTitle>
+					<DialogDescription
+						>You keep access until the month ends.</DialogDescription
+					>
+				</DialogHeader>
+				<DialogFooter>
+					<DialogClose>Keep plan</DialogClose>
+					<DialogClose variant="destructive">Cancel plan</DialogClose>
+				</DialogFooter>
+			</DialogContent>
+		</Dialog>
+	</CardFooter>
+</Card>

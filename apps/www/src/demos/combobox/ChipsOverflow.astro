@@ -1,0 +1,43 @@
+---
+import Combobox from "@/components/ui/combobox/Combobox.astro";
+import ComboboxChip from "@/components/ui/combobox/ComboboxChip.astro";
+import ComboboxChipRemove from "@/components/ui/combobox/ComboboxChipRemove.astro";
+import ComboboxChips from "@/components/ui/combobox/ComboboxChips.astro";
+import ComboboxChipsOverflow from "@/components/ui/combobox/ComboboxChipsOverflow.astro";
+import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
+import ComboboxEmpty from "@/components/ui/combobox/ComboboxEmpty.astro";
+import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
+import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import InputGroup from "@/components/ui/input-group/InputGroup.astro";
+---
+
+<Field class="w-full max-w-xs">
+	<FieldLabel>Countries</FieldLabel>
+	<Combobox multiple defaultValue="np, in, lk, nz, au">
+		<InputGroup>
+			<ComboboxChips class="flex-nowrap">
+				<ComboboxChipsOverflow />
+				<ComboboxInput variant="grouped" placeholder="Add" class="flex-1" />
+			</ComboboxChips>
+		</InputGroup>
+		<ComboboxContent>
+			<ComboboxList>
+				<ComboboxEmpty>No country found.</ComboboxEmpty>
+				<ComboboxItem value="np">Nepal</ComboboxItem>
+				<ComboboxItem value="in">India</ComboboxItem>
+				<ComboboxItem value="lk">Sri Lanka</ComboboxItem>
+				<ComboboxItem value="nz">New Zealand</ComboboxItem>
+				<ComboboxItem value="au">Australia</ComboboxItem>
+				<ComboboxItem value="jp">Japan</ComboboxItem>
+			</ComboboxList>
+		</ComboboxContent>
+		<template>
+			<ComboboxChip>
+				<ComboboxChipRemove />
+			</ComboboxChip>
+		</template>
+	</Combobox>
+</Field>

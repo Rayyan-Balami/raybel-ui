@@ -1,0 +1,89 @@
+---
+title: Breadcrumb
+description: Shows the trail of pages above the current one.
+group: Navigation
+---
+
+<Demo name="breadcrumb/Default" />
+
+## Installation
+
+<Install item="breadcrumb" />
+
+## Usage
+
+```ts
+import Breadcrumb from "@/components/ui/breadcrumb/Breadcrumb.astro";
+import BreadcrumbItem from "@/components/ui/breadcrumb/BreadcrumbItem.astro";
+import BreadcrumbLink from "@/components/ui/breadcrumb/BreadcrumbLink.astro";
+import BreadcrumbList from "@/components/ui/breadcrumb/BreadcrumbList.astro";
+import BreadcrumbPage from "@/components/ui/breadcrumb/BreadcrumbPage.astro";
+import BreadcrumbSeparator from "@/components/ui/breadcrumb/BreadcrumbSeparator.astro";
+```
+
+```astro
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/">Home</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbSeparator />
+    <BreadcrumbItem>
+      <BreadcrumbPage>Settings</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>
+```
+
+## Anatomy
+
+```txt
+Breadcrumb                      a nav landmark
+└─ BreadcrumbList               an ordered list
+   ├─ BreadcrumbItem            one step of the trail
+   │  ├─ BreadcrumbLink         a page above
+   │  ├─ BreadcrumbPage         the current page
+   │  └─ BreadcrumbEllipsis     stands for pages left out
+   └─ BreadcrumbSeparator       between items
+```
+
+## Examples
+
+### Custom separator
+
+The separator is an arrow. Put anything inside to replace it.
+
+<Demo name="breadcrumb/CustomSeparator" />
+
+### Ellipsis
+
+Use `BreadcrumbEllipsis` to shorten a long trail.
+
+<Demo name="breadcrumb/Ellipsis" />
+
+### Ellipsis with a menu
+
+Put the ellipsis in a menu trigger to reach the pages it stands for.
+
+<Demo name="breadcrumb/Menu" />
+
+## API reference
+
+<PropsTable component="breadcrumb" />
+
+## Styling
+
+Pass `class` to any part. Every part has a `data-slot` named after it, such as `breadcrumb-link`.
+
+## Keyboard and accessibility
+
+The trail is a `nav` named "Breadcrumb". Pass `aria-label` to rename it. The current page has `aria-current="page"` and separators are hidden from screen readers. The ellipsis reads as "More pages".
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Tab", "Moves to the next link."],
+  ["Enter", "Follows the link."],
+]} />
+
+## Dependencies
+
+<Dependencies item="breadcrumb" />

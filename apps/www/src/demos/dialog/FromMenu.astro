@@ -1,0 +1,49 @@
+---
+import Dialog from "@/components/ui/dialog/Dialog.astro";
+import DialogBackdrop from "@/components/ui/dialog/DialogBackdrop.astro";
+import DialogClose from "@/components/ui/dialog/DialogClose.astro";
+import DialogContent from "@/components/ui/dialog/DialogContent.astro";
+import DialogFooter from "@/components/ui/dialog/DialogFooter.astro";
+import DialogTitle from "@/components/ui/dialog/DialogTitle.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Input from "@/components/ui/input/Input.astro";
+import Menu from "@/components/ui/menu/Menu.astro";
+import MenuContent from "@/components/ui/menu/MenuContent.astro";
+import MenuItem from "@/components/ui/menu/MenuItem.astro";
+import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
+---
+
+<div data-demo="dialog-from-menu" class="contents">
+	<Menu>
+		<MenuTrigger>File actions</MenuTrigger>
+		<MenuContent>
+			<MenuItem value="rename">Rename</MenuItem>
+		</MenuContent>
+	</Menu>
+	<Dialog>
+		<DialogBackdrop />
+		<DialogContent>
+			<DialogTitle>Rename file</DialogTitle>
+			<Field>
+				<FieldLabel>File name</FieldLabel>
+				<Input name="dialog-file-name" defaultValue="notes.md" />
+			</Field>
+			<DialogFooter>
+				<DialogClose>Cancel</DialogClose>
+				<DialogClose variant="default">Rename</DialogClose>
+			</DialogFooter>
+		</DialogContent>
+	</Dialog>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll(
+	'[data-demo="dialog-from-menu"]',
+)) {
+	const dialog = demo.querySelector("ui-dialog");
+	demo.querySelector("ui-menu")?.addEventListener("action", () => {
+		dialog?.api.open();
+	});
+}
+</script>

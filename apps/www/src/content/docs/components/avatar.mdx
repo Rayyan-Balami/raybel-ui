@@ -1,0 +1,96 @@
+---
+title: Avatar
+description: A picture of a person, with initials or an icon when there is none.
+group: Display
+---
+
+<Demo name="avatar/Default" />
+
+## Installation
+
+<Install item="avatar" />
+
+## Usage
+
+```ts
+import Avatar from "@/components/ui/avatar/Avatar.astro";
+import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
+import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
+```
+
+```astro
+<Avatar>
+  <AvatarImage src="/avery.jpg" alt="Avery Lane" />
+  <AvatarFallback>AL</AvatarFallback>
+</Avatar>
+```
+
+## Anatomy
+
+```txt
+AvatarGroup             overlapping avatars
+├─ Avatar               the circle, tracks the image's loading
+│  ├─ AvatarImage       a native img
+│  ├─ AvatarFallback    shown until the image loads, or if it fails
+│  └─ AvatarBadge       a mark on the corner
+└─ AvatarGroupCount     how many are not shown
+```
+
+Keep `AvatarImage` a direct child of `Avatar`.
+
+## Examples
+
+### Sizes
+
+<Demo name="avatar/Sizes" />
+
+### Delayed fallback
+
+Set `delay` in milliseconds so initials do not flash before a fast image.
+
+<Demo name="avatar/Delay" />
+
+### Badge
+
+The badge scales with the avatar. Icons are hidden at `xs` and `sm`. Give it hidden text that says what it means.
+
+<Demo name="avatar/Badge" />
+
+### Group
+
+The count follows the size of the avatars beside it.
+
+<Demo name="avatar/Group" />
+
+### Beside a name
+
+When the name is already written, use an empty `alt` and hide the fallback from screen readers.
+
+<Demo name="avatar/WithName" />
+
+## API reference
+
+<PropsTable component="avatar" />
+
+## Styling
+
+Pass `class` to any part.
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-size", "avatar", "Always: xs, sm, default or lg."],
+  ["data-loading-status", "avatar, image, fallback", "Always: idle, loading, loaded or error."],
+]} />
+
+## Keyboard and accessibility
+
+An avatar does not take focus. Give the image `alt` text with the person's name. When you show initials, add the full name as hidden text, as the demos do. To make an avatar clickable, put it inside a button that has an `aria-label`.
+
+## Events
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["loadingstatuschange", "value, reason, event", "On the avatar, when the image's loading status changes. It does not bubble."],
+]} />
+
+## Dependencies
+
+<Dependencies item="avatar" />

@@ -1,0 +1,40 @@
+---
+import Combobox from "@/components/ui/combobox/Combobox.astro";
+import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
+import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
+import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+---
+
+<div class="flex w-full max-w-xs flex-col gap-2" data-demo="combobox-events">
+	<Field>
+		<FieldLabel>Plan</FieldLabel>
+		<Combobox>
+			<ComboboxInput placeholder="Search plans" />
+			<ComboboxContent>
+				<ComboboxList>
+					<ComboboxItem value="free">Free</ComboboxItem>
+					<ComboboxItem value="pro">Pro</ComboboxItem>
+					<ComboboxItem value="team">Team</ComboboxItem>
+				</ComboboxList>
+			</ComboboxContent>
+		</Combobox>
+	</Field>
+	<output class="text-sm text-muted-foreground">Nothing chosen yet.</output>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll('[data-demo="combobox-events"]')) {
+	const output = demo.querySelector("output");
+	demo
+		.querySelector("ui-combobox")
+		?.addEventListener("valuechange", (event) => {
+			const { value, reason } = (
+				event as CustomEvent<{ value: string | null; reason: string }>
+			).detail;
+			if (output) output.value = `${value ?? "Nothing"} (${reason})`;
+		});
+}
+</script>

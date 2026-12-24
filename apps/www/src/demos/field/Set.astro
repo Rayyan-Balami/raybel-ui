@@ -1,0 +1,30 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldGroup from "@/components/ui/field/FieldGroup.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import FieldLegend from "@/components/ui/field/FieldLegend.astro";
+import FieldSet from "@/components/ui/field/FieldSet.astro";
+import Input from "@/components/ui/input/Input.astro";
+---
+
+<FieldSet class="w-full max-w-sm">
+	<FieldLegend>Address</FieldLegend>
+	<FieldDescription>Where we send your order.</FieldDescription>
+	<FieldGroup>
+		<Field>
+			<FieldLabel>Street address</FieldLabel>
+			<Input name="street" autocomplete="street-address" />
+		</Field>
+		<div class="grid grid-cols-2 gap-4">
+			<Field>
+				<FieldLabel>City</FieldLabel>
+				<Input name="city" autocomplete="address-level2" />
+			</Field>
+			<Field>
+				<FieldLabel>Postal code</FieldLabel>
+				<Input name="postal-code" autocomplete="postal-code" />
+			</Field>
+		</div>
+	</FieldGroup>
+</FieldSet>

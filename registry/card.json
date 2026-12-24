@@ -1,5 +1,7 @@
 {
   "name": "card",
+  "title": "Card",
+  "description": "A surface that groups a title, content and actions.",
   "registryDependencies": [
     "theme",
     "utils"

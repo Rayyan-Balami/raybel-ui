@@ -1,0 +1,14 @@
+---
+import Popover from "@/components/ui/popover/Popover.astro";
+import PopoverArrow from "@/components/ui/popover/PopoverArrow.astro";
+import PopoverContent from "@/components/ui/popover/PopoverContent.astro";
+import PopoverTrigger from "@/components/ui/popover/PopoverTrigger.astro";
+---
+
+<Popover>
+	<PopoverTrigger>With an arrow</PopoverTrigger>
+	<PopoverContent aria-label="With an arrow" class="w-52" sideOffset={10}>
+		<PopoverArrow />
+		The arrow points at the trigger.
+	</PopoverContent>
+</Popover>

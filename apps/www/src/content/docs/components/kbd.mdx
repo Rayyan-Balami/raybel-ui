@@ -1,0 +1,64 @@
+---
+title: Kbd
+description: Shows a key or a shortcut as keycaps.
+group: Display
+---
+
+<Demo name="kbd/Default" />
+
+## Installation
+
+<Install item="kbd" />
+
+## Usage
+
+```ts
+import Kbd from "@/components/ui/kbd/Kbd.astro";
+import KbdGroup from "@/components/ui/kbd/KbdGroup.astro";
+```
+
+```astro
+<KbdGroup>
+  <Kbd aria-label="Command">⌘</Kbd>
+  <Kbd>K</Kbd>
+</KbdGroup>
+```
+
+## Anatomy
+
+```txt
+KbdGroup       keys pressed together, kept side by side
+└─ Kbd         one key
+```
+
+## Examples
+
+### Sizes
+
+<Demo name="kbd/Sizes" />
+
+### Symbols
+
+A screen reader may not say a symbol the way you mean it. `aria-label` gives it the word to say instead.
+
+<Demo name="kbd/Symbols" />
+
+### In text and buttons
+
+<Demo name="kbd/InText" />
+
+## API reference
+
+<PropsTable component="kbd" />
+
+## Styling
+
+Pass `class` to either part to change the look of a key or the space between keys.
+
+## Keyboard and accessibility
+
+Keys are plain `kbd` elements and never take focus. They only show a shortcut: you still add the key handling yourself.
+
+## Dependencies
+
+<Dependencies item="kbd" />

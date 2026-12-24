@@ -1,0 +1,26 @@
+---
+import Accordion from "@/components/ui/accordion/Accordion.astro";
+import AccordionHeader from "@/components/ui/accordion/AccordionHeader.astro";
+import AccordionItem from "@/components/ui/accordion/AccordionItem.astro";
+import AccordionPanel from "@/components/ui/accordion/AccordionPanel.astro";
+import AccordionTrigger from "@/components/ui/accordion/AccordionTrigger.astro";
+---
+
+<div class="w-full max-w-md">
+	<Accordion hiddenUntilFound>
+		<AccordionItem value="fruit">
+			<AccordionHeader>
+				<AccordionTrigger>Which fruit do you stock?</AccordionTrigger>
+			</AccordionHeader>
+			<AccordionPanel>
+				Apples, pears, mangoes and, in summer, pineapple.
+			</AccordionPanel>
+		</AccordionItem>
+		<AccordionItem value="delivery">
+			<AccordionHeader>
+				<AccordionTrigger>When do you deliver?</AccordionTrigger>
+			</AccordionHeader>
+			<AccordionPanel> Every weekday morning before 10. </AccordionPanel>
+		</AccordionItem>
+	</Accordion>
+</div>

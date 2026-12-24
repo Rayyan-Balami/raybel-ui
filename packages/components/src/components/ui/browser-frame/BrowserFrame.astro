@@ -15,7 +15,7 @@ const { url, class: className, ...rest } = Astro.props;
 <rb-browser-frame
 	data-fluid
 	class={cn(
-		"@container block overflow-hidden rounded-md border border-border bg-card",
+		"@container block max-w-full overflow-hidden [contain-intrinsic-inline-size:36rem] rounded-md border border-border bg-card",
 		"[&_img]:block [&_img]:h-auto [&_img]:w-full [&_video]:block [&_video]:h-auto [&_video]:w-full",
 		className,
 	)}

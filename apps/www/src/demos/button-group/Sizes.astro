@@ -1,0 +1,15 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import ButtonGroup from "@/components/ui/button-group/ButtonGroup.astro";
+---
+
+{(["sm", "default", "lg"] as const).map((size) => (
+	<ButtonGroup aria-label={`History, ${size}`}>
+		<Button variant="outline" size={size}>
+			Undo
+		</Button>
+		<Button variant="outline" size={size}>
+			Redo
+		</Button>
+	</ButtonGroup>
+))}

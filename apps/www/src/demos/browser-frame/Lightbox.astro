@@ -1,0 +1,19 @@
+---
+import BrowserFrame from "@/components/ui/browser-frame/BrowserFrame.astro";
+import Image from "@/components/ui/image/Image.astro";
+import Lightbox from "@/components/ui/lightbox/Lightbox.astro";
+import LightboxTrigger from "@/components/ui/lightbox/LightboxTrigger.astro";
+---
+
+<Lightbox rounded bordered>
+	<LightboxTrigger aria-label="Open the ChipIn screenshot">
+		<BrowserFrame url="chipin.ai">
+			<Image
+				src="/lightbox/chipin-ai.webp"
+				alt="ChipIn dashboard"
+				width="3609"
+				height="2100"
+			/>
+		</BrowserFrame>
+	</LightboxTrigger>
+</Lightbox>

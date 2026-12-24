@@ -1,0 +1,18 @@
+---
+import Menu from "@/components/ui/menu/Menu.astro";
+import MenuContent from "@/components/ui/menu/MenuContent.astro";
+import MenuItem from "@/components/ui/menu/MenuItem.astro";
+import MenuSeparator from "@/components/ui/menu/MenuSeparator.astro";
+import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
+---
+
+<Menu>
+	<MenuTrigger>Actions</MenuTrigger>
+	<MenuContent>
+		<MenuItem value="edit">Edit</MenuItem>
+		<MenuItem value="duplicate">Duplicate</MenuItem>
+		<MenuItem value="archive" disabled>Archive</MenuItem>
+		<MenuSeparator />
+		<MenuItem value="delete" variant="destructive">Delete</MenuItem>
+	</MenuContent>
+</Menu>

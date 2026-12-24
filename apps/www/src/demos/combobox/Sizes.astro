@@ -1,0 +1,42 @@
+---
+import Combobox from "@/components/ui/combobox/Combobox.astro";
+import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
+import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
+import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
+import ComboboxTrigger from "@/components/ui/combobox/ComboboxTrigger.astro";
+---
+
+<div class="flex w-full max-w-xs flex-col gap-4">
+	{(["xs", "sm", "default", "lg"] as const).map((size) => (
+		<div class="flex flex-col gap-2">
+			<Combobox>
+				<ComboboxInput
+					size={size}
+					aria-label={`Input, ${size}`}
+					placeholder={`Input, ${size}`}
+				/>
+				<ComboboxContent>
+					<ComboboxList>
+						<ComboboxItem value="free">Free</ComboboxItem>
+						<ComboboxItem value="pro">Pro</ComboboxItem>
+						<ComboboxItem value="team">Team</ComboboxItem>
+					</ComboboxList>
+				</ComboboxContent>
+			</Combobox>
+			<Combobox>
+				<ComboboxTrigger size={size} aria-label={`Trigger, ${size}`}>
+					Trigger, {size}
+				</ComboboxTrigger>
+				<ComboboxContent>
+					<ComboboxInput variant="panel" placeholder="Search plans" />
+					<ComboboxList>
+						<ComboboxItem value="free">Free</ComboboxItem>
+						<ComboboxItem value="pro">Pro</ComboboxItem>
+						<ComboboxItem value="team">Team</ComboboxItem>
+					</ComboboxList>
+				</ComboboxContent>
+			</Combobox>
+		</div>
+	))}
+</div>

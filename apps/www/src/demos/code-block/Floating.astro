@@ -1,0 +1,15 @@
+---
+import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
+import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro";
+import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
+import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
+
+const code = `const greeting = "Hello";\nconsole.log(greeting);`;
+---
+
+<CodeBlock class="w-full max-w-xl">
+	<CodeBlockContent code={code} lang="ts" />
+	<CodeBlockActions>
+		<CodeBlockCopyButton value={code} />
+	</CodeBlockActions>
+</CodeBlock>

@@ -1,0 +1,71 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Timeline from "@/components/ui/timeline/Timeline.astro";
+import TimelineConnector from "@/components/ui/timeline/TimelineConnector.astro";
+import TimelineDescription from "@/components/ui/timeline/TimelineDescription.astro";
+import TimelineItem from "@/components/ui/timeline/TimelineItem.astro";
+import TimelineMarker from "@/components/ui/timeline/TimelineMarker.astro";
+import TimelineTime from "@/components/ui/timeline/TimelineTime.astro";
+import TimelineTitle from "@/components/ui/timeline/TimelineTitle.astro";
+
+const shown = [
+	["Ada", "2026-11-10", "Nov 10", "Shipped the new onboarding flow."],
+	["Grace", "2026-11-09", "Nov 9", "Fixed the flaky upload test."],
+] as const;
+const older = [
+	["Linus", "2026-11-08", "Nov 8", "Moved the docs to the new theme."],
+	["Margaret", "2026-11-07", "Nov 7", "Wrote the launch checklist."],
+] as const;
+---
+
+<div
+	class="flex w-full max-w-sm flex-col items-start gap-4"
+	data-demo="timeline-feed"
+>
+	<Timeline feed aria-label="Team updates">
+		{shown.map(([author, date, time, text]) => (
+			<TimelineItem>
+				<TimelineMarker>{author[0]}</TimelineMarker>
+				<TimelineConnector />
+				<TimelineTitle>{author}</TimelineTitle>
+				<TimelineTime>
+					<time datetime={date}>{time}</time>
+				</TimelineTime>
+				<TimelineDescription>{text}</TimelineDescription>
+			</TimelineItem>
+		))}
+	</Timeline>
+	<template>
+		{older.map(([author, date, time, text]) => (
+			<TimelineItem>
+				<TimelineMarker>{author[0]}</TimelineMarker>
+				<TimelineConnector />
+				<TimelineTitle>{author}</TimelineTitle>
+				<TimelineTime>
+					<time datetime={date}>{time}</time>
+				</TimelineTime>
+				<TimelineDescription>{text}</TimelineDescription>
+			</TimelineItem>
+		))}
+	</template>
+	<Button variant="outline" size="sm">Load more</Button>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll('[data-demo="timeline-feed"]')) {
+	const timeline = demo.querySelector<HTMLElement & { busy: boolean }>(
+		"ui-timeline",
+	);
+	const template = demo.querySelector("template");
+	const button = demo.querySelector("button");
+	button?.addEventListener("click", () => {
+		if (!(timeline && template) || timeline.busy) return;
+		timeline.busy = true;
+		setTimeout(() => {
+			timeline.append(template.content.cloneNode(true));
+			timeline.busy = false;
+			button.closest("ui-button")?.remove();
+		}, 600);
+	});
+}
+</script>

@@ -1,0 +1,34 @@
+---
+import Dialog from "@/components/ui/dialog/Dialog.astro";
+import DialogBackdrop from "@/components/ui/dialog/DialogBackdrop.astro";
+import DialogClose from "@/components/ui/dialog/DialogClose.astro";
+import DialogContent from "@/components/ui/dialog/DialogContent.astro";
+import DialogDescription from "@/components/ui/dialog/DialogDescription.astro";
+import DialogFooter from "@/components/ui/dialog/DialogFooter.astro";
+import DialogShortcut from "@/components/ui/dialog/DialogShortcut.astro";
+import DialogTitle from "@/components/ui/dialog/DialogTitle.astro";
+import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Input from "@/components/ui/input/Input.astro";
+---
+
+<Dialog>
+	<DialogTrigger shortcut="mod+j">
+		New contact
+		<DialogShortcut />
+	</DialogTrigger>
+	<DialogBackdrop />
+	<DialogContent>
+		<DialogTitle>New contact</DialogTitle>
+		<DialogDescription>Add someone to your address book.</DialogDescription>
+		<Field>
+			<FieldLabel>Name</FieldLabel>
+			<Input name="dialog-contact-name" />
+		</Field>
+		<DialogFooter>
+			<DialogClose>Cancel</DialogClose>
+			<DialogClose variant="default">Add</DialogClose>
+		</DialogFooter>
+	</DialogContent>
+</Dialog>

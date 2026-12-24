@@ -1,5 +1,7 @@
 {
   "name": "label",
+  "title": "Label",
+  "description": "Names a control, and passes a press on the text to it.",
   "registryDependencies": [
     "theme",
     "utils"
@@ -10,7 +12,7 @@
   "files": [
     {
       "path": "components/ui/label/Label.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"label\"> & {\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst { class: className, for: htmlFor, debug, ...rest } = Astro.props;\n---\n\n<ui-label\n\tdata-slot=\"label\"\n\tfor={htmlFor}\n\tclass={cn(\n\t\t\"text-sm font-medium text-foreground\",\n\t\t\"peer-disabled:cursor-default peer-disabled:opacity-40\",\n\t\tclassName,\n\t)}\n\tdebug={debug}\n\t{...rest}\n>\n\t<slot />\n</ui-label>\n\n<script>\nimport \"@ui-sdk/web/label\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"label\"> & {\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst { class: className, for: htmlFor, debug, ...rest } = Astro.props;\n---\n\n<ui-label\n\tdata-slot=\"label\"\n\tfor={htmlFor}\n\tclass={cn(\n\t\t\"text-sm font-medium text-foreground\",\n\t\t// Every label does something when clicked, unless its control is off.\n\t\t\"cursor-pointer has-data-disabled:cursor-default data-disabled:cursor-default\",\n\t\t\"peer-disabled:cursor-default peer-disabled:opacity-40\",\n\t\tclassName,\n\t)}\n\tdebug={debug}\n\t{...rest}\n>\n\t<slot />\n</ui-label>\n\n<script>\nimport \"@ui-sdk/web/label\";\nimport { quietLabelFocus } from \"@/lib/ui/utils\";\n\nquietLabelFocus();\n</script>\n"
     }
   ]
 }

@@ -1,0 +1,30 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import ButtonGroup from "@/components/ui/button-group/ButtonGroup.astro";
+import ButtonGroupSeparator from "@/components/ui/button-group/ButtonGroupSeparator.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import Menu from "@/components/ui/menu/Menu.astro";
+import MenuContent from "@/components/ui/menu/MenuContent.astro";
+import MenuItem from "@/components/ui/menu/MenuItem.astro";
+import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
+---
+
+<ButtonGroup aria-label="Save">
+	<Button>Save</Button>
+	<ButtonGroupSeparator />
+	<Menu>
+		<MenuTrigger variant="default" size="icon" aria-label="More ways to save">
+			<Icon name="caret-down" />
+		</MenuTrigger>
+		<MenuContent align="end">
+			<MenuItem value="draft">Save as draft</MenuItem>
+			<MenuItem value="copy">Save a copy</MenuItem>
+		</MenuContent>
+	</Menu>
+</ButtonGroup>
+
+<ButtonGroup orientation="vertical" aria-label="Message">
+	<Button variant="secondary">Reply</Button>
+	<ButtonGroupSeparator />
+	<Button variant="secondary">Forward</Button>
+</ButtonGroup>

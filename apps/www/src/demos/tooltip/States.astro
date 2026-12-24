@@ -1,0 +1,27 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Tooltip from "@/components/ui/tooltip/Tooltip.astro";
+import TooltipContent from "@/components/ui/tooltip/TooltipContent.astro";
+import TooltipTrigger from "@/components/ui/tooltip/TooltipTrigger.astro";
+---
+
+<Tooltip>
+	<TooltipTrigger>
+		<Button variant="secondary" aria-disabled="true" class="opacity-40">
+			Publish
+		</Button>
+	</TooltipTrigger>
+	<TooltipContent>Add a title first</TooltipContent>
+</Tooltip>
+<Tooltip closeOnPress={false}>
+	<TooltipTrigger>
+		<Button variant="secondary">Keep open</Button>
+	</TooltipTrigger>
+	<TooltipContent>Stays open when pressed</TooltipContent>
+</Tooltip>
+<Tooltip disabled>
+	<TooltipTrigger>
+		<Button variant="secondary">No tooltip</Button>
+	</TooltipTrigger>
+	<TooltipContent>Never shown</TooltipContent>
+</Tooltip>

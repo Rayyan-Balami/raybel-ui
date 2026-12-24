@@ -1,0 +1,45 @@
+---
+import Breadcrumb from "@/components/ui/breadcrumb/Breadcrumb.astro";
+import BreadcrumbEllipsis from "@/components/ui/breadcrumb/BreadcrumbEllipsis.astro";
+import BreadcrumbItem from "@/components/ui/breadcrumb/BreadcrumbItem.astro";
+import BreadcrumbLink from "@/components/ui/breadcrumb/BreadcrumbLink.astro";
+import BreadcrumbList from "@/components/ui/breadcrumb/BreadcrumbList.astro";
+import BreadcrumbPage from "@/components/ui/breadcrumb/BreadcrumbPage.astro";
+import BreadcrumbSeparator from "@/components/ui/breadcrumb/BreadcrumbSeparator.astro";
+import Menu from "@/components/ui/menu/Menu.astro";
+import MenuContent from "@/components/ui/menu/MenuContent.astro";
+import MenuItem from "@/components/ui/menu/MenuItem.astro";
+import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
+---
+
+<Breadcrumb aria-label="Breadcrumb with a menu">
+	<BreadcrumbList>
+		<BreadcrumbItem>
+			<BreadcrumbLink href="/">Home</BreadcrumbLink>
+		</BreadcrumbItem>
+		<BreadcrumbSeparator />
+		<BreadcrumbItem>
+			<Menu>
+				<MenuTrigger
+					variant="ghost"
+					size="icon-xs"
+					aria-label="Show more pages"
+				>
+					<BreadcrumbEllipsis />
+				</MenuTrigger>
+				<MenuContent align="start">
+					<MenuItem value="button" asChild>
+						<a href="/docs/components/button">Button</a>
+					</MenuItem>
+					<MenuItem value="select" asChild>
+						<a href="/docs/components/select">Select</a>
+					</MenuItem>
+				</MenuContent>
+			</Menu>
+		</BreadcrumbItem>
+		<BreadcrumbSeparator />
+		<BreadcrumbItem>
+			<BreadcrumbPage>Settings</BreadcrumbPage>
+		</BreadcrumbItem>
+	</BreadcrumbList>
+</Breadcrumb>

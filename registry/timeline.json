@@ -1,5 +1,7 @@
 {
   "name": "timeline",
+  "title": "Timeline",
+  "description": "Dated events in order, such as an activity feed or the progress of an order, with arrow keys between them.",
   "registryDependencies": [
     "theme",
     "utils"

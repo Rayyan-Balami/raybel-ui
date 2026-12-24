@@ -1,0 +1,27 @@
+---
+import Tabs from "@/components/ui/tabs/Tabs.astro";
+import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
+import TabsList from "@/components/ui/tabs/TabsList.astro";
+import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
+import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+---
+
+<div class="flex w-full max-w-sm flex-col gap-6">
+	{(["default", "ghost", "line"] as const).map((variant) => (
+		<Tabs defaultValue="day">
+			<TabsList aria-label={`Range, ${variant}`} variant={variant}>
+				<TabsTab value="day" defaultSelected>
+					Day
+				</TabsTab>
+				<TabsTab value="week">Week</TabsTab>
+				<TabsTab value="month">Month</TabsTab>
+				<TabsIndicator />
+			</TabsList>
+			<TabsPanel value="day" defaultSelected>
+				128 visitors today.
+			</TabsPanel>
+			<TabsPanel value="week">1,024 visitors this week.</TabsPanel>
+			<TabsPanel value="month">4,210 visitors this month.</TabsPanel>
+		</Tabs>
+	))}
+</div>

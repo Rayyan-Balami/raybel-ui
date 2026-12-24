@@ -33,7 +33,7 @@ const {
 	class={cn(
 		"group/tabs-list relative isolate inline-flex w-fit max-w-full gap-1 rounded-lg border border-border bg-muted p-1",
 		"scroll-fade-x overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-		"group-data-[orientation=vertical]/tabs:flex-col",
+		"[[data-slot=tabs][data-orientation=vertical]>&]:flex-col",
 		// Only the segmented control has a surface.
 		"not-data-[variant=default]:rounded-none not-data-[variant=default]:border-0 not-data-[variant=default]:bg-transparent not-data-[variant=default]:p-0",
 		"data-[variant=line]:gap-4",

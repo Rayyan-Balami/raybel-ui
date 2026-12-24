@@ -1,0 +1,44 @@
+---
+import Timeline from "@/components/ui/timeline/Timeline.astro";
+import TimelineConnector from "@/components/ui/timeline/TimelineConnector.astro";
+import TimelineDescription from "@/components/ui/timeline/TimelineDescription.astro";
+import TimelineItem from "@/components/ui/timeline/TimelineItem.astro";
+import TimelineMarker from "@/components/ui/timeline/TimelineMarker.astro";
+import TimelineTime from "@/components/ui/timeline/TimelineTime.astro";
+import TimelineTitle from "@/components/ui/timeline/TimelineTitle.astro";
+
+const events = [
+	[
+		"Deployed to production",
+		"2026-11-10T14:32",
+		"Today, 2:32 PM",
+		"Version 2.4.1 is live in every region.",
+	],
+	[
+		"Checks passed",
+		"2026-11-10T14:20",
+		"Today, 2:20 PM",
+		"312 tests and the size budget.",
+	],
+	[
+		"Review requested",
+		"2026-11-09T17:05",
+		"Yesterday, 5:05 PM",
+		"Grace and Linus were asked to review.",
+	],
+] as const;
+---
+
+<Timeline aria-label="Activity" class="w-full max-w-sm">
+	{events.map(([title, date, time, text]) => (
+		<TimelineItem>
+			<TimelineMarker />
+			<TimelineConnector />
+			<TimelineTitle>{title}</TimelineTitle>
+			<TimelineTime>
+				<time datetime={date}>{time}</time>
+			</TimelineTime>
+			<TimelineDescription>{text}</TimelineDescription>
+		</TimelineItem>
+	))}
+</Timeline>

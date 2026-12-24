@@ -1,0 +1,15 @@
+---
+import Icon from "@/components/ui/icon/Icon.astro";
+import { type IconName, icons } from "@/components/ui/icon/registry";
+
+const names = Object.keys(icons) as IconName[];
+---
+
+<ul class="grid w-full grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-2">
+	{names.map((name) => (
+		<li class="flex flex-col items-center gap-2 rounded-md border p-3">
+			<Icon name={name} class="size-5" />
+			<span class="font-mono text-xs text-muted-foreground">{name}</span>
+		</li>
+	))}
+</ul>

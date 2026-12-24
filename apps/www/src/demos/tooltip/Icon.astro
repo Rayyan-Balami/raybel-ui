@@ -1,0 +1,24 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import Tooltip from "@/components/ui/tooltip/Tooltip.astro";
+import TooltipContent from "@/components/ui/tooltip/TooltipContent.astro";
+import TooltipTrigger from "@/components/ui/tooltip/TooltipTrigger.astro";
+---
+
+<Tooltip type="label">
+	<TooltipTrigger>
+		<Button variant="secondary" size="icon" aria-label="New file">
+			<Icon name="plus" />
+		</Button>
+	</TooltipTrigger>
+	<TooltipContent>New file</TooltipContent>
+</Tooltip>
+<Tooltip toggleable>
+	<TooltipTrigger>
+		<Button variant="ghost" size="icon" aria-label="About billing">
+			<Icon name="info" />
+		</Button>
+	</TooltipTrigger>
+	<TooltipContent>Billed on the first of each month</TooltipContent>
+</Tooltip>

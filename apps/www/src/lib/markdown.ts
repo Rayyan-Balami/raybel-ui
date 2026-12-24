@@ -1,6 +1,6 @@
 /** The Markdown twin of a docs page, for "Copy page" and for agents. */
 import type { Page } from "./nav";
-import { parts } from "./props";
+import { note, parts } from "./props";
 import { item, needs, packages } from "./registry";
 
 const demos = import.meta.glob<string>("../demos/*/*.astro", {
@@ -53,30 +53,31 @@ const writers: Record<string, (tag: string) => string> = {
     ].join("\n\n");
   },
   Table: (tag) => table(list(tag, "head"), list(tag, "rows")),
-  PropsTable: (tag) =>
-    parts(attribute(tag, "component"))
-      .map((part) =>
-        [
-          `### ${part.name}`,
-          part.inherits.length
-            ? `Also accepts ${[...new Set(part.inherits)].join(", ")}.`
-            : "",
-          part.props.length
-            ? table(
-                ["Prop", "Type", "Default", "Description"],
-                part.props.map((p) => [
-                  p.required ? `${p.name} (required)` : p.name,
-                  `\`${p.type}\``,
-                  p.default ? `\`${p.default}\`` : "",
-                  p.description,
-                ]),
-              )
-            : "",
-        ]
-          .filter(Boolean)
-          .join("\n\n"),
-      )
-      .join("\n\n"),
+  PropsTable(tag) {
+    const found = parts(attribute(tag, "component"));
+    const sections = found.map((part) =>
+      [
+        `### ${part.name}`,
+        part.inherits.length
+          ? `Also accepts ${[...new Set(part.inherits)].join(", ")}.`
+          : "",
+        part.props.length
+          ? table(
+              ["Prop", "Type", "Default", "Description"],
+              part.props.map((p) => [
+                p.required ? `${p.name} (required)` : p.name,
+                `\`${p.type}\``,
+                p.default ? `\`${p.default}\`` : "",
+                p.description,
+              ]),
+            )
+          : "",
+      ]
+        .filter(Boolean)
+        .join("\n\n"),
+    );
+    return [note(found), ...sections].filter(Boolean).join("\n\n");
+  },
   Dependencies(tag) {
     const name = attribute(tag, "item");
     const deps = Object.entries(packages(name)).map(([p, v]) => `${p}@${v}`);

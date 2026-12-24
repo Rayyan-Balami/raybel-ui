@@ -1,0 +1,14 @@
+---
+import DatePicker from "@/components/ui/date-picker/DatePicker.astro";
+import DatePickerClear from "@/components/ui/date-picker/DatePickerClear.astro";
+import DatePickerContent from "@/components/ui/date-picker/DatePickerContent.astro";
+import DatePickerTrigger from "@/components/ui/date-picker/DatePickerTrigger.astro";
+---
+
+<DatePicker defaultValue="2027-06-15" class="w-full max-w-xs">
+	<div class="flex items-center gap-2">
+		<DatePickerTrigger aria-label="Due date">Pick a date</DatePickerTrigger>
+		<DatePickerClear />
+	</div>
+	<DatePickerContent />
+</DatePicker>

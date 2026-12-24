@@ -20,7 +20,7 @@ const {
 <ui-calendar-previous for={htmlFor} class="contents">
 	<button
 		type={type}
-		aria-label="Previous month"
+		aria-label={rest["aria-label"] ?? "Previous month"}
 		class={cn(
 			buttonVariants({ variant: "ghost-strong", size: "icon-sm" }),
 			className,

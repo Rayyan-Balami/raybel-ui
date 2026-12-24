@@ -1,0 +1,22 @@
+---
+import DatePicker from "@/components/ui/date-picker/DatePicker.astro";
+import DatePickerContent from "@/components/ui/date-picker/DatePickerContent.astro";
+import DatePickerPreset from "@/components/ui/date-picker/DatePickerPreset.astro";
+import DatePickerTrigger from "@/components/ui/date-picker/DatePickerTrigger.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+---
+
+<Field class="w-full max-w-xs">
+	<FieldLabel>Launch date</FieldLabel>
+	<DatePicker>
+		<DatePickerTrigger aria-label="Launch date">Pick a date</DatePickerTrigger>
+		<DatePickerContent>
+			<div class="flex flex-wrap gap-1 sm:flex-col">
+				<DatePickerPreset value="2027-01-04">First Monday</DatePickerPreset>
+				<DatePickerPreset value="2027-03-31">End of Q1</DatePickerPreset>
+				<DatePickerPreset value="2027-06-30">End of Q2</DatePickerPreset>
+			</div>
+		</DatePickerContent>
+	</DatePicker>
+</Field>

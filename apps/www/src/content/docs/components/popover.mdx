@@ -1,0 +1,125 @@
+---
+title: Popover
+description: A panel beside its button for extra details, controls or a short form.
+group: Overlays
+---
+
+<Demo name="popover/Default" />
+
+## Installation
+
+<Install item="popover" />
+
+## Usage
+
+```ts
+import Popover from "@/components/ui/popover/Popover.astro";
+import PopoverContent from "@/components/ui/popover/PopoverContent.astro";
+import PopoverDescription from "@/components/ui/popover/PopoverDescription.astro";
+import PopoverTitle from "@/components/ui/popover/PopoverTitle.astro";
+import PopoverTrigger from "@/components/ui/popover/PopoverTrigger.astro";
+```
+
+```astro
+<Popover>
+  <PopoverTrigger>Share</PopoverTrigger>
+  <PopoverContent>
+    <PopoverTitle>Share this page</PopoverTitle>
+    <PopoverDescription>Anyone with the link can view it.</PopoverDescription>
+  </PopoverContent>
+</Popover>
+```
+
+## Anatomy
+
+```txt
+Popover                     holds the open state
+├─ PopoverTrigger           opens and closes it
+│  └─ PopoverShortcut       shows the trigger's keys
+└─ PopoverContent           the panel
+   ├─ PopoverArrow          points at the trigger
+   ├─ PopoverTitle
+   ├─ PopoverDescription
+   └─ PopoverClose          closes it
+```
+
+## Examples
+
+### Triggers
+
+The trigger takes the button variants and sizes, and can be disabled.
+
+<Demo name="popover/Triggers" />
+
+### Placement
+
+`side`, `align` and `sideOffset` place the panel. It flips when there is no room.
+
+<Demo name="popover/Placement" />
+
+### Arrow
+
+<Demo name="popover/Arrow" />
+
+### Form
+
+`modal` keeps focus inside, makes the rest of the page inert and locks scrolling.
+
+<Demo name="popover/Form" />
+
+### Open on hover
+
+Pressing the trigger still opens it. Do not put anything here that people can only reach by hovering.
+
+<Demo name="popover/Hover" />
+
+### Keyboard shortcut
+
+<Demo name="popover/Shortcut" />
+
+### Sheet
+
+`presentation="sheet"` slides the panel up from the bottom. `"auto"` does that only on small touch screens.
+
+<Demo name="popover/Sheet" />
+
+## API reference
+
+<PropsTable component="popover" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-open", "trigger, content, arrow", "While the popover is open."],
+  ["data-closed", "trigger, content, arrow", "While it is closed, including while it animates out."],
+  ["data-side", "content, arrow", "The side it opened on."],
+  ["data-align", "content, arrow", "How it lines up with the trigger."],
+  ["data-presentation", "content", "While open: popover or sheet."],
+  ["data-disabled", "trigger", "While it cannot be used."],
+]} />
+
+## Keyboard and accessibility
+
+The panel is a dialog. `PopoverTitle` names it. Without a title, the trigger names it, or pass `aria-label`.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Enter or Space", "Opens or closes it from the trigger."],
+  ["Tab", "Moves through the panel. Past the end, focus moves on and the popover closes, unless it is modal."],
+  ["Escape", "Closes it and returns focus to the trigger."],
+]} />
+
+## Events
+
+Listen on the `ui-popover` element. Call `preventDefault()` on `openchange` to refuse it.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["openchange", "value, reason", "The popover is about to open or close."],
+  ["openchangecomplete", "value", "It has finished opening or closing."],
+  ["dismissattempt", "reason", "A dismissal was refused."],
+]} />
+
+## Dependencies
+
+<Dependencies item="popover" />

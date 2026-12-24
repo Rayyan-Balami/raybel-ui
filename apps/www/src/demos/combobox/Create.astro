@@ -1,0 +1,67 @@
+---
+import Combobox from "@/components/ui/combobox/Combobox.astro";
+import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
+import ComboboxCreate from "@/components/ui/combobox/ComboboxCreate.astro";
+import ComboboxEmpty from "@/components/ui/combobox/ComboboxEmpty.astro";
+import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
+import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+---
+
+<div class="w-full max-w-xs" data-demo="combobox-create">
+	<Field>
+		<FieldLabel>Label</FieldLabel>
+		<Combobox>
+			<ComboboxInput placeholder="Find or create a label" />
+			<ComboboxContent>
+				<ComboboxList>
+					<ComboboxEmpty>No label found.</ComboboxEmpty>
+					<ComboboxItem value="Bug">Bug</ComboboxItem>
+					<ComboboxItem value="Feature">Feature</ComboboxItem>
+					<ComboboxItem value="Design">Design</ComboboxItem>
+					<ComboboxCreate
+						minLength={2}
+						class="gap-2 data-highlighted:bg-accent"
+					>
+						<Icon name="plus" />
+						<span>Create "<span data-demo-query></span>"</span>
+					</ComboboxCreate>
+				</ComboboxList>
+			</ComboboxContent>
+		</Combobox>
+	</Field>
+	<template data-demo-item>
+		<ComboboxItem value="" />
+	</template>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll('[data-demo="combobox-create"]')) {
+	const box = demo.querySelector<HTMLElement & { value: string | null }>(
+		"ui-combobox",
+	);
+	const template = demo.querySelector<HTMLTemplateElement>(
+		"template[data-demo-item]",
+	);
+	box?.addEventListener("querychange", (event) => {
+		const { value } = (event as CustomEvent<{ value: string }>).detail;
+		const query = demo.querySelector("[data-demo-query]");
+		if (query) query.textContent = value.trim();
+	});
+	box?.addEventListener("create", (event) => {
+		const { value } = (event as CustomEvent<{ value: string }>).detail;
+		const item = template?.content.firstElementChild?.cloneNode(true) as
+			| HTMLElement
+			| undefined;
+		if (!item) return;
+		item.setAttribute("value", value);
+		const text = item.querySelector("ui-combobox-item-text");
+		if (text) text.textContent = value;
+		demo.querySelector("ui-combobox-create")?.before(item);
+		box.value = value;
+	});
+}
+</script>

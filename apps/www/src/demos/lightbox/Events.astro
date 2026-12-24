@@ -1,0 +1,50 @@
+---
+import Image from "@/components/ui/image/Image.astro";
+import Lightbox from "@/components/ui/lightbox/Lightbox.astro";
+import LightboxTrigger from "@/components/ui/lightbox/LightboxTrigger.astro";
+---
+
+<div
+	data-demo="lightbox-events"
+	class="flex w-full flex-col items-center gap-3"
+>
+	<Lightbox class="flex flex-wrap items-start justify-center gap-4">
+		<LightboxTrigger>
+			<Image
+				src="/lightbox/chipin-ai.webp"
+				alt="Chipin AI assistant screen"
+				class="w-28 rounded-md border"
+			/>
+		</LightboxTrigger>
+		<LightboxTrigger>
+			<Image
+				src="/lightbox/balami-about.webp"
+				alt="Balami Clothing about page"
+				class="w-28 rounded-md border"
+			/>
+		</LightboxTrigger>
+		<LightboxTrigger>
+			<Image
+				src="/lightbox/chipin-mobile.webp"
+				alt="Chipin mobile screen"
+				class="w-28 rounded-md border"
+			/>
+		</LightboxTrigger>
+	</Lightbox>
+	<p class="text-sm text-muted-foreground">
+		Last event: <output>none yet</output>
+	</p>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll('[data-demo="lightbox-events"]')) {
+	const output = demo.querySelector("output");
+	const lightbox = demo.querySelector("rb-lightbox");
+	if (!output || !lightbox) continue;
+	for (const type of ["openchange", "indexchange"])
+		lightbox.addEventListener(type, (event) => {
+			const { value } = (event as CustomEvent<{ value: unknown }>).detail;
+			output.textContent = `${type}: ${value}`;
+		});
+}
+</script>

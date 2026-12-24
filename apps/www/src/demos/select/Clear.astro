@@ -1,0 +1,30 @@
+---
+import Select from "@/components/ui/select/Select.astro";
+import SelectClear from "@/components/ui/select/SelectClear.astro";
+import SelectContent from "@/components/ui/select/SelectContent.astro";
+import SelectItem from "@/components/ui/select/SelectItem.astro";
+import SelectList from "@/components/ui/select/SelectList.astro";
+import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
+import SelectValue from "@/components/ui/select/SelectValue.astro";
+---
+
+<Select
+	name="assignee"
+	defaultValue="ines"
+	placeholder="Unassigned"
+	class="max-w-xs"
+>
+	<div class="flex items-center gap-2">
+		<SelectTrigger aria-label="Assignee">
+			<SelectValue />
+		</SelectTrigger>
+		<SelectClear />
+	</div>
+	<SelectContent>
+		<SelectList>
+			<SelectItem value="hollis">Hollis Grant</SelectItem>
+			<SelectItem value="ines">Ines Moreau</SelectItem>
+			<SelectItem value="kofi">Kofi Mensah</SelectItem>
+		</SelectList>
+	</SelectContent>
+</Select>

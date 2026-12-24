@@ -1,0 +1,12 @@
+---
+import Alert from "@/components/ui/alert/Alert.astro";
+import AlertDescription from "@/components/ui/alert/AlertDescription.astro";
+import AlertTitle from "@/components/ui/alert/AlertTitle.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+---
+
+<Alert variant="destructive" class="max-w-md">
+	<Icon name="warning" />
+	<AlertTitle>Payment failed</AlertTitle>
+	<AlertDescription>Check your card details and try again.</AlertDescription>
+</Alert>

@@ -1,0 +1,13 @@
+---
+import Avatar from "@/components/ui/avatar/Avatar.astro";
+import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
+import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
+---
+
+<div class="flex items-center gap-2 text-sm">
+	<Avatar>
+		<AvatarImage src="/avatar-demo.svg" alt="" />
+		<AvatarFallback aria-hidden="true">AL</AvatarFallback>
+	</Avatar>
+	<span class="font-medium">Avery Lane</span>
+</div>

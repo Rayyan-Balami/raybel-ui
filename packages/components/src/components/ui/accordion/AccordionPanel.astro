@@ -18,8 +18,8 @@ type Props = HTMLAttributes<"div"> & {
 const {
 	class: className,
 	asChild = false,
-	keepMounted = false,
-	hiddenUntilFound = false,
+	keepMounted,
+	hiddenUntilFound,
 	defaultOpen = false,
 	for: htmlFor,
 	...rest
@@ -34,8 +34,8 @@ const hiddenAttr = defaultOpen
 <ui-accordion-panel
 	data-slot={asChild ? undefined : "accordion-panel"}
 	hidden={hiddenAttr}
-	keep-mounted={keepMounted || undefined}
-	hidden-until-found={hiddenUntilFound || undefined}
+	keep-mounted={keepMounted === false ? "false" : keepMounted}
+	hidden-until-found={hiddenUntilFound === false ? "false" : hiddenUntilFound}
 	for={htmlFor}
 	as-child={asChild || undefined}
 	class={cn(

@@ -1,0 +1,30 @@
+---
+import Timeline from "@/components/ui/timeline/Timeline.astro";
+import TimelineConnector from "@/components/ui/timeline/TimelineConnector.astro";
+import TimelineDescription from "@/components/ui/timeline/TimelineDescription.astro";
+import TimelineItem from "@/components/ui/timeline/TimelineItem.astro";
+import TimelineMarker from "@/components/ui/timeline/TimelineMarker.astro";
+import TimelineTime from "@/components/ui/timeline/TimelineTime.astro";
+import TimelineTitle from "@/components/ui/timeline/TimelineTitle.astro";
+---
+
+<Timeline aria-label="Changelog" class="w-full max-w-sm">
+	<TimelineItem>
+		<TimelineMarker />
+		<TimelineConnector />
+		<TimelineTitle><h3>Version 2.4</h3></TimelineTitle>
+		<TimelineTime><time datetime="2026-10-28">October 28</time></TimelineTime>
+		<TimelineDescription>
+			Faster search. <a class="underline" href="#examples">More on 2.4</a>
+		</TimelineDescription>
+	</TimelineItem>
+	<TimelineItem>
+		<TimelineMarker />
+		<TimelineConnector />
+		<TimelineTitle><h3>Version 2.3</h3></TimelineTitle>
+		<TimelineTime><time datetime="2026-09-30">September 30</time></TimelineTime>
+		<TimelineDescription>
+			Shared links. <a class="underline" href="#examples">More on 2.3</a>
+		</TimelineDescription>
+	</TimelineItem>
+</Timeline>

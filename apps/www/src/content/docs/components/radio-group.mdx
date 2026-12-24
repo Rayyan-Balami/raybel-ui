@@ -1,0 +1,107 @@
+---
+title: Radio Group
+description: Chooses one option from a set, with arrow key movement and form support.
+group: Forms
+---
+
+<Demo name="radio-group/Default" />
+
+## Installation
+
+<Install item="radio-group" />
+
+## Usage
+
+```ts
+import Label from "@/components/ui/label/Label.astro";
+import RadioGroup from "@/components/ui/radio-group/RadioGroup.astro";
+import RadioGroupItem from "@/components/ui/radio-group/RadioGroupItem.astro";
+```
+
+```astro
+<RadioGroup name="plan" defaultValue="pro" aria-label="Plan">
+  <Label class="font-normal">
+    <RadioGroupItem value="free" />
+    Free
+  </Label>
+  <Label class="font-normal">
+    <RadioGroupItem value="pro" />
+    Pro
+  </Label>
+</RadioGroup>
+```
+
+## Anatomy
+
+`RadioGroupItem` adds its own indicator. Pass children to draw your own.
+
+```txt
+RadioGroup                        holds the chosen value
+└─ RadioGroupItem                 one option
+   └─ RadioGroupItemIndicator     the dot
+```
+
+## Examples
+
+### Horizontal
+
+Add `flex-row` to lay the options out in a row.
+
+<Demo name="radio-group/Horizontal" />
+
+### Descriptions
+
+Put extra text inside each label. Disable one option with `disabled` on its item.
+
+<Demo name="radio-group/Description" />
+
+### Disabled, read only and invalid
+
+
+<Demo name="radio-group/States" />
+
+### Form
+
+Inside a `Field`, the field label names the group and each option keeps its own label.
+
+<Demo name="radio-group/Form" />
+
+## API reference
+
+<PropsTable component="radio-group" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-checked", "item, indicator", "On the chosen item."],
+  ["data-unchecked", "item, indicator", "On the other items."],
+  ["data-disabled", "group, item, indicator", "While disabled."],
+  ["data-readonly", "group, item, indicator", "While read only."],
+  ["data-required", "group, item, indicator", "While required."],
+  ["data-invalid", "group", "While its field shows as invalid."],
+]} />
+
+## Keyboard and accessibility
+
+Name the group with a `FieldLegend`, a `FieldLabel` or `aria-label`, and each option with a label.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Tab", "Moves into the group, to the chosen option or the first enabled one."],
+  ["Arrow keys", "Moves to the next or previous option and chooses it."],
+  ["Space", "Chooses the focused option."],
+  ["Enter", "Submits the form."],
+]} />
+
+## Events
+
+Listen on the `ui-radio-group` element. Call `preventDefault()` to refuse the change.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["valuechange", "value, reason", "The chosen value is about to change."],
+]} />
+
+## Dependencies
+
+<Dependencies item="radio-group" />

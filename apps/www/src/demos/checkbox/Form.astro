@@ -1,0 +1,46 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Checkbox from "@/components/ui/checkbox/Checkbox.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldError from "@/components/ui/field/FieldError.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Label from "@/components/ui/label/Label.astro";
+---
+
+<form data-demo="checkbox-form" class="flex flex-col items-start gap-4">
+	<Field>
+		<div class="flex items-center gap-2">
+			<Checkbox name="terms" value="accepted" required />
+			<FieldLabel>I accept the terms</FieldLabel>
+		</div>
+		<FieldError match="valueMissing">Accept the terms to sign up.</FieldError>
+	</Field>
+	<Label class="font-normal">
+		<Checkbox name="newsletter" />
+		Send me the newsletter
+	</Label>
+	<div class="flex gap-3">
+		<Button type="submit" size="sm">Sign up</Button>
+		<Button type="reset" size="sm" variant="secondary">Reset</Button>
+	</div>
+	<output class="text-sm text-muted-foreground" aria-live="polite"></output>
+</form>
+
+<script>
+for (const form of document.querySelectorAll<HTMLFormElement>(
+	'[data-demo="checkbox-form"]',
+)) {
+	const output = form.querySelector("output");
+	if (!output) continue;
+	form.addEventListener("submit", (event) => {
+		event.preventDefault();
+		const data = new URLSearchParams(
+			new FormData(form) as unknown as Record<string, string>,
+		);
+		output.value = `Sent: ${data.toString() || "(nothing)"}`;
+	});
+	form.addEventListener("reset", () => {
+		output.value = "";
+	});
+}
+</script>

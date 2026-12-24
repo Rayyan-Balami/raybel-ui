@@ -1,0 +1,17 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+---
+
+<Button variant="secondary" data-demo="toast">Show toast</Button>
+
+<script>
+import { toast } from "@/components/ui/toast/toast";
+
+for (const button of document.querySelectorAll('[data-demo="toast"]'))
+	button.addEventListener("click", () =>
+		toast({
+			title: "Event created",
+			description: "Sunday, December 3 at 9:00 AM",
+		}),
+	);
+</script>

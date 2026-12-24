@@ -1,0 +1,23 @@
+---
+import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
+import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
+import CodeBlockHeader from "@/components/ui/code-block/CodeBlockHeader.astro";
+import CodeBlockLine from "@/components/ui/code-block/CodeBlockLine.astro";
+import CodeBlockTitle from "@/components/ui/code-block/CodeBlockTitle.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+
+const error =
+	'Cannot find module "@/components/ui/button/Button.astro". Run raybel add button, then build again.';
+---
+
+<CodeBlock variant="destructive" class="w-full max-w-xl">
+	<CodeBlockHeader>
+		<CodeBlockTitle
+			><Icon name="warning" slot="icon" />Build failed</CodeBlockTitle
+		>
+	</CodeBlockHeader>
+	<CodeBlockContent wrap>
+		<CodeBlockLine>$ pnpm build</CodeBlockLine>
+		<CodeBlockLine variant="highlighted">{error}</CodeBlockLine>
+	</CodeBlockContent>
+</CodeBlock>

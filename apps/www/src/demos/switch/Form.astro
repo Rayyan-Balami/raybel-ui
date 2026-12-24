@@ -1,0 +1,46 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldError from "@/components/ui/field/FieldError.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Label from "@/components/ui/label/Label.astro";
+import Switch from "@/components/ui/switch/Switch.astro";
+---
+
+<form data-demo="switch-form" class="flex flex-col items-start gap-4">
+	<Field>
+		<div class="flex items-center gap-3">
+			<Switch name="two-factor" required />
+			<FieldLabel>Two-factor authentication</FieldLabel>
+		</div>
+		<FieldError match="valueMissing">Turn this on to continue.</FieldError>
+	</Field>
+	<Label class="font-normal">
+		<Switch name="digest" value="weekly" defaultChecked />
+		Weekly digest
+	</Label>
+	<div class="flex gap-3">
+		<Button type="submit" size="sm">Continue</Button>
+		<Button type="reset" size="sm" variant="secondary">Reset</Button>
+	</div>
+	<output class="text-sm text-muted-foreground" aria-live="polite"></output>
+</form>
+
+<script>
+for (const form of document.querySelectorAll<HTMLFormElement>(
+	'[data-demo="switch-form"]',
+)) {
+	const output = form.querySelector("output");
+	if (!output) continue;
+	form.addEventListener("submit", (event) => {
+		event.preventDefault();
+		const data = new URLSearchParams(
+			new FormData(form) as unknown as Record<string, string>,
+		);
+		output.value = `Sent: ${data.toString() || "(nothing)"}`;
+	});
+	form.addEventListener("reset", () => {
+		output.value = "";
+	});
+}
+</script>

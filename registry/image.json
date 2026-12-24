@@ -1,5 +1,7 @@
 {
   "name": "image",
+  "title": "Image",
+  "description": "An image that fades in once it has loaded.",
   "registryDependencies": [
     "theme",
     "utils"

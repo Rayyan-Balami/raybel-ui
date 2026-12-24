@@ -1,0 +1,23 @@
+---
+import Menu from "@/components/ui/menu/Menu.astro";
+import MenuContent from "@/components/ui/menu/MenuContent.astro";
+import MenuItem from "@/components/ui/menu/MenuItem.astro";
+import MenuSub from "@/components/ui/menu/MenuSub.astro";
+import MenuSubContent from "@/components/ui/menu/MenuSubContent.astro";
+import MenuSubTrigger from "@/components/ui/menu/MenuSubTrigger.astro";
+import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
+---
+
+<Menu presentation="sheet">
+	<MenuTrigger>Options as a sheet</MenuTrigger>
+	<MenuContent>
+		<MenuItem value="rename">Rename</MenuItem>
+		<MenuSub>
+			<MenuSubTrigger>Move to</MenuSubTrigger>
+			<MenuSubContent>
+				<MenuItem value="inbox">Inbox</MenuItem>
+				<MenuItem value="archive">Archive</MenuItem>
+			</MenuSubContent>
+		</MenuSub>
+	</MenuContent>
+</Menu>

@@ -1,0 +1,110 @@
+---
+title: Timeline
+description: Dated events in order, such as an activity feed or the progress of an order, with arrow keys between them.
+group: Display
+---
+
+<Demo name="timeline/Default" />
+
+## Installation
+
+<Install item="timeline" />
+
+## Usage
+
+```ts
+import Timeline from "@/components/ui/timeline/Timeline.astro";
+import TimelineConnector from "@/components/ui/timeline/TimelineConnector.astro";
+import TimelineDescription from "@/components/ui/timeline/TimelineDescription.astro";
+import TimelineItem from "@/components/ui/timeline/TimelineItem.astro";
+import TimelineMarker from "@/components/ui/timeline/TimelineMarker.astro";
+import TimelineTime from "@/components/ui/timeline/TimelineTime.astro";
+import TimelineTitle from "@/components/ui/timeline/TimelineTitle.astro";
+```
+
+```astro
+<Timeline aria-label="Activity">
+  <TimelineItem>
+    <TimelineMarker />
+    <TimelineConnector />
+    <TimelineTitle>Deployed to production</TimelineTitle>
+    <TimelineTime><time datetime="2026-11-10T14:32">2:32 PM</time></TimelineTime>
+    <TimelineDescription>Version 2.4.1 is live.</TimelineDescription>
+  </TimelineItem>
+</Timeline>
+```
+
+## Anatomy
+
+```txt
+Timeline                     the list
+└─ TimelineItem              one event
+   ├─ TimelineMarker         the dot, number or icon on the line
+   ├─ TimelineConnector      the line to the next event
+   ├─ TimelineTitle          names the event
+   ├─ TimelineTime           wraps a time element
+   └─ TimelineDescription
+```
+
+Every part inside an item is optional. The connector hides itself on the last event.
+
+## Examples
+
+### Horizontal
+
+Set `orientation="horizontal"` for a row. With `loop={false}` the arrow keys stop at either end.
+
+<Demo name="timeline/Horizontal" />
+
+### Status
+
+Give each item a `status` for a process. Tab lands on the current event first. The marker shows status only to sighted people, so say it in the text too. Call `api.focus()` on the `ui-timeline` element with an item's `value` to move focus to it.
+
+<Demo name="timeline/Status" />
+
+### Headings and links
+
+Put a heading inside `TimelineTitle` so people can move between events by heading. Links and buttons inside an event stay in the tab order.
+
+<Demo name="timeline/Headings" />
+
+### Feed
+
+Set `feed` for a long list that grows. Set the `busy` property while you add events.
+
+<Demo name="timeline/Feed" />
+
+## API reference
+
+<PropsTable component="timeline" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-orientation", "every part", "Always: vertical or horizontal."],
+  ["data-complete", "item and its parts", "When the status is complete."],
+  ["data-current", "item and its parts", "When the status is current."],
+  ["data-upcoming", "item and its parts", "When the status is upcoming."],
+  ["data-first and data-last", "item", "On the first or last event."],
+  ["data-busy", "timeline", "While a feed is busy."],
+]} />
+
+The timeline has `--timeline-count`, the number of events, and each item has `--timeline-index`, its place from 0.
+
+## Keyboard and accessibility
+
+A timeline is a list, or a feed of articles with `feed`. Name it with `aria-label`. Each event is named by its title and described by its time and description. The current event is announced as the current step.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Up and Down arrows", "Moves between events in a vertical timeline."],
+  ["Left and Right arrows", "Moves between events in a horizontal timeline."],
+  ["Home and End", "Jumps to the first or last event."],
+  ["Page Up and Page Down", "In a feed, moves to the previous or next article, from inside one too."],
+  ["Tab", "Moves from an event to the links and buttons inside it."],
+]} />
+
+## Dependencies
+
+<Dependencies item="timeline" />

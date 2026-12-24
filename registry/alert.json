@@ -1,5 +1,7 @@
 {
   "name": "alert",
+  "title": "Alert",
+  "description": "A message that stands out on the page, with an icon and actions if you need them.",
   "registryDependencies": [
     "theme",
     "utils"

@@ -1,0 +1,37 @@
+---
+import Select from "@/components/ui/select/Select.astro";
+import SelectContent from "@/components/ui/select/SelectContent.astro";
+import SelectEmpty from "@/components/ui/select/SelectEmpty.astro";
+import SelectInput from "@/components/ui/select/SelectInput.astro";
+import SelectItem from "@/components/ui/select/SelectItem.astro";
+import SelectList from "@/components/ui/select/SelectList.astro";
+import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
+import SelectValue from "@/components/ui/select/SelectValue.astro";
+---
+
+<Select name="country" placeholder="Choose a country" class="max-w-xs">
+	<SelectTrigger aria-label="Country">
+		<SelectValue />
+	</SelectTrigger>
+	<SelectContent>
+		<SelectInput placeholder="Search countries" />
+		<SelectEmpty>No countries found.</SelectEmpty>
+		<SelectList>
+			{[
+				"Australia",
+				"Brazil",
+				"Canada",
+				"Denmark",
+				"France",
+				"Germany",
+				"Japan",
+				"Spain",
+				"Sweden",
+			].map((country) => (
+				<SelectItem value={country} label={country}>
+					{country}
+				</SelectItem>
+			))}
+		</SelectList>
+	</SelectContent>
+</Select>

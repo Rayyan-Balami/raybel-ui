@@ -1,0 +1,19 @@
+---
+import Tabs from "@/components/ui/tabs/Tabs.astro";
+import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
+import TabsList from "@/components/ui/tabs/TabsList.astro";
+import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
+import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+---
+
+<Tabs defaultValue="home" class="w-full max-w-sm">
+	<TabsList aria-label="Sections" variant="ghost">
+		<TabsTab value="home" defaultSelected>Home</TabsTab>
+		<TabsTab value="activity">Activity</TabsTab>
+		<TabsTab value="files">Files</TabsTab>
+		<TabsIndicator followHover />
+	</TabsList>
+	<TabsPanel value="home" defaultSelected>Your latest work.</TabsPanel>
+	<TabsPanel value="activity">What changed this week.</TabsPanel>
+	<TabsPanel value="files">Everything you uploaded.</TabsPanel>
+</Tabs>

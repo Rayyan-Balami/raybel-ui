@@ -1,0 +1,18 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+---
+
+<Button variant="secondary" data-demo="toast-promise">Create event</Button>
+
+<script>
+import { toast } from "@/components/ui/toast/toast";
+
+for (const button of document.querySelectorAll('[data-demo="toast-promise"]'))
+	button.addEventListener("click", () => {
+		toast.promise(new Promise((resolve) => setTimeout(resolve, 1500)), {
+			loading: { title: "Creating event" },
+			success: () => ({ title: "Event created" }),
+			error: { title: "Could not create the event" },
+		});
+	});
+</script>

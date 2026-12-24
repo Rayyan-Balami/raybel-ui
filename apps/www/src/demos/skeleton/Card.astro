@@ -1,0 +1,14 @@
+---
+import Skeleton from "@/components/ui/skeleton/Skeleton.astro";
+---
+
+<section
+	class="flex w-full max-w-xs flex-col gap-3"
+	aria-label="Loading article"
+	aria-busy="true"
+>
+	<Skeleton class="aspect-video w-full rounded-lg" />
+	<Skeleton class="h-5 w-3/4" />
+	<Skeleton class="h-4 w-full" />
+	<Skeleton class="h-4 w-1/2" />
+</section>

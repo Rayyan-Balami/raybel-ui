@@ -1,0 +1,91 @@
+---
+title: Textarea
+description: A multiline text field with auto resize and a submit shortcut.
+group: Forms
+---
+
+<Demo name="textarea/Default" />
+
+## Installation
+
+<Install item="textarea" />
+
+## Usage
+
+```ts
+import Textarea from "@/components/ui/textarea/Textarea.astro";
+```
+
+```astro
+<Textarea name="message" aria-label="Message" placeholder="Type your message" />
+```
+
+## Anatomy
+
+```txt
+Textarea
+└─ <ui-textarea>    behaviour and events
+   └─ <textarea>    your classes and attributes land here
+```
+
+## Examples
+
+### Sizes
+
+
+<Demo name="textarea/Sizes" />
+
+### Auto resize
+
+With `autoResize` it grows and shrinks with its text. Limit it with a min or max height class.
+
+<Demo name="textarea/AutoResize" />
+
+### Submit shortcut
+
+`submitShortcut="mod+enter"` submits the form with Command or Control and Enter. With `"enter"`, Enter submits and Shift with Enter starts a new line.
+
+<Demo name="textarea/Submit" />
+
+### Invalid, read only and disabled
+
+
+<Demo name="textarea/States" />
+
+## API reference
+
+<PropsTable component="textarea" />
+
+## Styling
+
+`class` goes on the native textarea. It does not resize by hand. These attributes reflect its state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-filled", "textarea", "While it holds any text."],
+  ["data-disabled", "textarea", "While it is disabled."],
+  ["data-readonly", "textarea", "While it is read only."],
+  ["data-required", "textarea", "While it is required."],
+  ["data-invalid", "textarea", "While its field shows as invalid."],
+]} />
+
+## Keyboard and accessibility
+
+Name it with a `FieldLabel`, a `Label` or `aria-label`.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Enter", "Starts a new line, or submits with the enter shortcut."],
+  ["Shift and Enter", "Starts a new line."],
+  ["Command or Control and Enter", "Submits with the mod+enter shortcut."],
+]} />
+
+## Events
+
+Listen on the `ui-textarea` element around the textarea. Call `preventDefault()` to refuse the change.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["valuechange", "value, reason", "The text is about to change."],
+]} />
+
+## Dependencies
+
+<Dependencies item="textarea" />

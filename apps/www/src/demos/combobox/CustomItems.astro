@@ -1,0 +1,74 @@
+---
+import Combobox from "@/components/ui/combobox/Combobox.astro";
+import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
+import ComboboxEmpty from "@/components/ui/combobox/ComboboxEmpty.astro";
+import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
+import ComboboxItemIndicator from "@/components/ui/combobox/ComboboxItemIndicator.astro";
+import ComboboxItemText from "@/components/ui/combobox/ComboboxItemText.astro";
+import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import { listItemVariants } from "@/lib/ui/popup";
+---
+
+<Field class="w-full max-w-xs">
+	<FieldLabel>Assignee</FieldLabel>
+	<Combobox>
+		<ComboboxInput placeholder="Name or username" />
+		<ComboboxContent>
+			<ComboboxList>
+				<ComboboxEmpty>Nobody found.</ComboboxEmpty>
+				<ComboboxItem
+					value="ines"
+					label="Ines Moreau"
+					keywords="ines, imoreau"
+					asChild
+				>
+					<div class={listItemVariants({ class: "gap-3" })}>
+						<span class="flex min-w-0 flex-1 flex-col">
+							<ComboboxItemText>Ines Moreau</ComboboxItemText>
+							<span class="text-xs text-muted-foreground">Design</span>
+						</span>
+						<ComboboxItemIndicator>
+							<Icon name="dot" />
+						</ComboboxItemIndicator>
+					</div>
+				</ComboboxItem>
+				<ComboboxItem
+					value="kofi"
+					label="Kofi Mensah"
+					keywords="kofi, kmensah"
+					asChild
+				>
+					<div class={listItemVariants({ class: "gap-3" })}>
+						<span class="flex min-w-0 flex-1 flex-col">
+							<ComboboxItemText>Kofi Mensah</ComboboxItemText>
+							<span class="text-xs text-muted-foreground">Engineering</span>
+						</span>
+						<ComboboxItemIndicator>
+							<Icon name="dot" />
+						</ComboboxItemIndicator>
+					</div>
+				</ComboboxItem>
+				<ComboboxItem
+					value="hollis"
+					label="Hollis Grant"
+					keywords="hollis, hgrant"
+					asChild
+				>
+					<div class={listItemVariants({ class: "gap-3" })}>
+						<span class="flex min-w-0 flex-1 flex-col">
+							<ComboboxItemText>Hollis Grant</ComboboxItemText>
+							<span class="text-xs text-muted-foreground">Support</span>
+						</span>
+						<ComboboxItemIndicator>
+							<Icon name="dot" />
+						</ComboboxItemIndicator>
+					</div>
+				</ComboboxItem>
+			</ComboboxList>
+		</ComboboxContent>
+	</Combobox>
+</Field>

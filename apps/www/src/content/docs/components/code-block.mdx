@@ -1,0 +1,114 @@
+---
+title: Code block
+description: Highlighted code with a title, copy button, marked lines and Show more.
+group: Display
+---
+
+<Demo name="code-block/Default" />
+
+## Installation
+
+<Install item="code-block" />
+
+## Usage
+
+```ts
+import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
+import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro";
+import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
+import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
+```
+
+```astro
+<CodeBlock>
+  <CodeBlockContent code={code} lang="ts" />
+  <CodeBlockActions>
+    <CodeBlockCopyButton value={code} />
+  </CodeBlockActions>
+</CodeBlock>
+```
+
+The code is highlighted when the page is built.
+
+## Anatomy
+
+```txt
+CodeBlock                    variant, size and expanded state
+├─ CodeBlockHeader
+│  ├─ CodeBlockTitle         file name, with an optional icon slot
+│  └─ CodeBlockActions       floats over the code without a header
+│     └─ CodeBlockCopyButton
+├─ CodeBlockContent          the scrolling code
+│  └─ CodeBlockLine          for lines you write yourself
+└─ CodeBlockFooter
+   └─ CodeBlockExpand        Show more and Show less
+```
+
+The first demo is a long block with `collapsible` content. The footer hides when the code already fits.
+
+## Examples
+
+### Without a header
+
+<Demo name="code-block/Floating" />
+
+### Marked lines
+
+Use `highlight`, `added` and `removed` with line numbers counted from 1. Added and removed lines also get a + or - sign.
+
+<Demo name="code-block/Lines" />
+
+### Destructive
+
+Leave out `code` to write each line yourself. `wrap` breaks long lines.
+
+<Demo name="code-block/Destructive" />
+
+### Sizes
+
+<Demo name="code-block/Sizes" />
+
+### Tabs
+
+Put tabs inside the block to switch between versions.
+
+<Demo name="code-block/Tabs" />
+
+## API reference
+
+<PropsTable component="code-block" />
+
+## Styling
+
+Pass `class` to any part. A `max-h-*` class on the content caps its height.
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-variant", "block", "Always: default or destructive."],
+  ["data-size", "block", "Always: default or sm."],
+  ["data-expanded", "block", "While a collapsible block is open."],
+  ["data-collapsible", "content", "When the content is collapsible."],
+  ["data-variant", "line", "Always: default, highlighted, added or removed."],
+  ["data-copied", "copy button wrapper", "For two seconds after copying."],
+]} />
+
+## Keyboard and accessibility
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Tab", "Moves to the copy button, the code and the expand button."],
+  ["Arrow keys", "Scroll the focused code."],
+  ["Enter or Space", "Copies, or shows more or less."],
+]} />
+
+The expand button reports whether the block is open. After copying, screen readers hear "Copied". The code always reads left to right.
+
+## Events
+
+Call `preventDefault()` on `expandedchange` to refuse it. To start open, set `default-expanded` on `CodeBlock`.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["expandedchange", "value, reason", "On the block, when Show more or Show less is pressed."],
+]} />
+
+## Dependencies
+
+<Dependencies item="code-block" />

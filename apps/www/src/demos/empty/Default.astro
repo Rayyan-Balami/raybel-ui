@@ -1,0 +1,22 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Empty from "@/components/ui/empty/Empty.astro";
+import EmptyContent from "@/components/ui/empty/EmptyContent.astro";
+import EmptyDescription from "@/components/ui/empty/EmptyDescription.astro";
+import EmptyHeader from "@/components/ui/empty/EmptyHeader.astro";
+import EmptyMedia from "@/components/ui/empty/EmptyMedia.astro";
+import EmptyTitle from "@/components/ui/empty/EmptyTitle.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+---
+
+<Empty class="max-w-md">
+	<EmptyHeader>
+		<EmptyMedia variant="icon"><Icon name="search" /></EmptyMedia>
+		<EmptyTitle>No projects yet</EmptyTitle>
+		<EmptyDescription>Create a project to see it here.</EmptyDescription>
+	</EmptyHeader>
+	<EmptyContent>
+		<Button size="sm">New project</Button>
+		<Button size="sm" variant="outline">Import</Button>
+	</EmptyContent>
+</Empty>

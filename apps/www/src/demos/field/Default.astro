@@ -1,0 +1,12 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Input from "@/components/ui/input/Input.astro";
+---
+
+<Field class="w-full max-w-sm">
+	<FieldLabel>Email</FieldLabel>
+	<Input name="email" type="email" placeholder="you@example.com" />
+	<FieldDescription>Used for receipts and account mail.</FieldDescription>
+</Field>

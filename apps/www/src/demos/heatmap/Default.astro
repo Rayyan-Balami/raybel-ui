@@ -1,0 +1,22 @@
+---
+import Heatmap from "@/components/ui/heatmap/Heatmap.astro";
+import HeatmapLegend from "@/components/ui/heatmap/HeatmapLegend.astro";
+
+const values = Array.from({ length: 52 * 7 }, (_, i) => {
+	const day = i % 7;
+	const week = Math.floor(i / 7);
+	const value = (day > 0 && day < 6 ? 1 : 0) + ((week * 3 + day) % 7);
+	return {
+		value,
+		label: `${value} ${value === 1 ? "commit" : "commits"} on day ${i + 1}`,
+	};
+});
+---
+
+<Heatmap
+	interactive
+	aria-label="Commits per day over the last year, busiest midweek"
+	values={values}
+>
+	<HeatmapLegend slot="legend" class="self-end" />
+</Heatmap>

@@ -1,0 +1,64 @@
+---
+title: Image
+description: An image that fades in once it has loaded.
+group: Display
+---
+
+<Demo name="image/Default" />
+
+## Installation
+
+<Install item="image" />
+
+## Usage
+
+```ts
+import Image from "@/components/ui/image/Image.astro";
+```
+
+```astro
+<Image src="/photo.webp" alt="A mountain lake" width="1200" height="800" />
+```
+
+## Anatomy
+
+```txt
+Image
+└─ <img>    your classes and attributes land here
+```
+
+## Examples
+
+### Cropping
+
+Set an aspect ratio and `object-cover` to crop. Add `loading="lazy"` for images further down the page.
+
+<Demo name="image/AspectRatio" />
+
+### Broken image
+
+A broken image stays invisible, so no broken icon shows. Give its box a background if the space should be seen.
+
+<Demo name="image/Broken" />
+
+## API reference
+
+<PropsTable component="image" />
+
+## Styling
+
+Pass `class` to size and shape the image. Set `width` and `height`, or an aspect ratio, so the page does not jump when it loads.
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-loaded", "the img", "Once it has loaded."],
+]} />
+
+Without scripting the image shows at once. With reduced motion it appears without a fade.
+
+## Keyboard and accessibility
+
+Write `alt` text that says what the image shows, or pass `alt=""` when it is decoration.
+
+## Dependencies
+
+<Dependencies item="image" />

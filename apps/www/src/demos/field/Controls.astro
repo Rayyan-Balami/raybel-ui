@@ -1,0 +1,31 @@
+---
+import Checkbox from "@/components/ui/checkbox/Checkbox.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Switch from "@/components/ui/switch/Switch.astro";
+import Textarea from "@/components/ui/textarea/Textarea.astro";
+---
+
+<div class="flex w-full max-w-sm flex-col gap-6">
+	<Field>
+		<FieldLabel>Feedback</FieldLabel>
+		<Textarea name="field-feedback" />
+		<FieldDescription>Only the product team can see this.</FieldDescription>
+	</Field>
+	<Field>
+		<div class="flex items-center gap-2">
+			<Checkbox name="field-updates" />
+			<FieldLabel>Send me product updates</FieldLabel>
+		</div>
+	</Field>
+	<Field>
+		<div class="flex items-center justify-between gap-4">
+			<div class="flex flex-col gap-1">
+				<FieldLabel>Two-factor authentication</FieldLabel>
+				<FieldDescription>Ask for a code when you sign in.</FieldDescription>
+			</div>
+			<Switch name="field-mfa" />
+		</div>
+	</Field>
+</div>

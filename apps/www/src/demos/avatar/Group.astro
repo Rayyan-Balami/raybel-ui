@@ -1,0 +1,32 @@
+---
+import Avatar from "@/components/ui/avatar/Avatar.astro";
+import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
+import AvatarGroup from "@/components/ui/avatar/AvatarGroup.astro";
+import AvatarGroupCount from "@/components/ui/avatar/AvatarGroupCount.astro";
+import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
+---
+
+{(["sm", "default", "lg"] as const).map((size) => (
+	<AvatarGroup role="group" aria-label={`Team, ${size}`}>
+		<Avatar size={size}>
+			<AvatarImage src="/avatar-demo.svg" alt="Avery Lane" />
+			<AvatarFallback>AL</AvatarFallback>
+		</Avatar>
+		<Avatar size={size}>
+			<AvatarFallback>
+				<span aria-hidden="true">JK</span>
+				<span class="sr-only">Jordan Kim</span>
+			</AvatarFallback>
+		</Avatar>
+		<Avatar size={size}>
+			<AvatarFallback>
+				<span aria-hidden="true">SO</span>
+				<span class="sr-only">Sam Okafor</span>
+			</AvatarFallback>
+		</Avatar>
+		<AvatarGroupCount>
+			<span aria-hidden="true">+3</span>
+			<span class="sr-only">and 3 more</span>
+		</AvatarGroupCount>
+	</AvatarGroup>
+))}

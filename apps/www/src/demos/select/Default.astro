@@ -1,0 +1,26 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Select from "@/components/ui/select/Select.astro";
+import SelectContent from "@/components/ui/select/SelectContent.astro";
+import SelectItem from "@/components/ui/select/SelectItem.astro";
+import SelectList from "@/components/ui/select/SelectList.astro";
+import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
+import SelectValue from "@/components/ui/select/SelectValue.astro";
+---
+
+<Field class="w-full max-w-xs">
+	<FieldLabel>Role</FieldLabel>
+	<Select name="role" placeholder="Choose a role">
+		<SelectTrigger>
+			<SelectValue />
+		</SelectTrigger>
+		<SelectContent>
+			<SelectList>
+				<SelectItem value="admin">Admin</SelectItem>
+				<SelectItem value="editor">Editor</SelectItem>
+				<SelectItem value="viewer">Viewer</SelectItem>
+			</SelectList>
+		</SelectContent>
+	</Select>
+</Field>

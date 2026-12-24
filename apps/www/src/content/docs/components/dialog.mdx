@@ -1,0 +1,138 @@
+---
+title: Dialog
+description: A window over the page for a task or a question, with focus kept inside.
+group: Overlays
+---
+
+<Demo name="dialog/Default" />
+
+## Installation
+
+<Install item="dialog" />
+
+## Usage
+
+```ts
+import Dialog from "@/components/ui/dialog/Dialog.astro";
+import DialogBackdrop from "@/components/ui/dialog/DialogBackdrop.astro";
+import DialogClose from "@/components/ui/dialog/DialogClose.astro";
+import DialogContent from "@/components/ui/dialog/DialogContent.astro";
+import DialogDescription from "@/components/ui/dialog/DialogDescription.astro";
+import DialogTitle from "@/components/ui/dialog/DialogTitle.astro";
+import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
+```
+
+```astro
+<Dialog>
+  <DialogTrigger>Edit profile</DialogTrigger>
+  <DialogBackdrop />
+  <DialogContent>
+    <DialogTitle>Edit profile</DialogTitle>
+    <DialogDescription>Update your display name.</DialogDescription>
+    <DialogClose>Close</DialogClose>
+  </DialogContent>
+</Dialog>
+```
+
+## Anatomy
+
+```txt
+Dialog                    holds the open state
+├─ DialogTrigger          opens it
+│  └─ DialogShortcut      shows the trigger's keys
+├─ DialogBackdrop         dims the page
+├─ DialogViewport         optional, scrolls a tall dialog over the page
+└─ DialogContent          the window
+   ├─ DialogHeader        groups the title and description
+   │  ├─ DialogTitle
+   │  └─ DialogDescription
+   ├─ DialogFooter        holds the buttons
+   └─ DialogClose         closes it
+```
+
+## Examples
+
+### Confirm a destructive action
+
+<Demo name="dialog/Destructive" />
+
+### Scrolling content
+
+Scroll one area inside the dialog, so the title and buttons stay in view. `initialFocus="content"` focuses the dialog itself, so reading starts at the top.
+
+<Demo name="dialog/Scrollable" />
+
+### Scrolling the whole dialog
+
+Wrap the content in `DialogViewport` to let a tall dialog scroll over the page.
+
+<Demo name="dialog/Viewport" />
+
+### Sheet
+
+`presentation="sheet"` slides the dialog up from the bottom. `"auto"` does that only on small touch screens.
+
+<Demo name="dialog/Sheet" />
+
+### Keyboard shortcut
+
+`shortcut` on the trigger opens the dialog from anywhere on the page. `mod` is Command on Apple devices and Control elsewhere.
+
+<Demo name="dialog/Shortcut" />
+
+### Not dismissible
+
+With `dismissible={false}`, only the buttons close it. Listen for `dismissattempt` to answer a refused try.
+
+<Demo name="dialog/NotDismissible" />
+
+### Open from a menu
+
+Keep the dialog outside the menu and open it from a script. Closing it returns focus to the menu button.
+
+<Demo name="dialog/FromMenu" />
+
+## API reference
+
+<PropsTable component="dialog" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-open", "trigger, backdrop, content", "While the dialog is open."],
+  ["data-closed", "trigger, backdrop, content", "While it is closed, including while it animates out."],
+  ["data-presentation", "content, viewport", "Always while open: dialog or sheet."],
+  ["data-viewport", "content", "While it sits in a DialogViewport."],
+  ["data-starting-style", "backdrop, content", "On the first frame, to animate from."],
+  ["data-ending-style", "backdrop, content", "While it animates out."],
+  ["data-pending", "close", "While its action runs."],
+]} />
+
+## Keyboard and accessibility
+
+The content is named by `DialogTitle` and described by `DialogDescription`, so give every dialog a title. A modal dialog makes the rest of the page inert.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Enter or Space", "On the trigger, opens the dialog."],
+  ["Tab and Shift+Tab", "Moves through the dialog and stays inside while it is modal."],
+  ["Escape", "Closes the top dialog and returns focus to its trigger."],
+  ["The trigger's shortcut", "Opens the dialog."],
+]} />
+
+## Events
+
+Listen on the `ui-dialog` element. Call `preventDefault()` on `openchange` to refuse it.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["openchange", "value, reason, returnValue", "The dialog is about to open or close."],
+  ["openchangecomplete", "value", "It has finished opening or closing."],
+  ["dismissattempt", "reason", "A dismissal was refused."],
+]} />
+
+The element's `api` has `open`, `close`, `toggle` and `isOpen`.
+
+## Dependencies
+
+<Dependencies item="dialog" />

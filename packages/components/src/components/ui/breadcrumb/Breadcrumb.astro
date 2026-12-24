@@ -9,7 +9,11 @@ const { class: className, ...rest } = Astro.props;
 
 {/* The landmark is a native nav inside the element, and takes the attributes. */}
 <rb-breadcrumb data-slot="breadcrumb" class="contents">
-	<nav aria-label="Breadcrumb" class={cn(className)} {...rest}>
+	<nav
+		aria-label={rest["aria-label"] ?? "Breadcrumb"}
+		class={cn(className)}
+		{...rest}
+	>
 		<slot />
 	</nav>
 </rb-breadcrumb>

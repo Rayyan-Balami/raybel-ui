@@ -1,0 +1,16 @@
+---
+import Checkbox from "@/components/ui/checkbox/Checkbox.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldError from "@/components/ui/field/FieldError.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+---
+
+<Field invalid class="w-full max-w-sm">
+	<div class="flex items-center gap-2">
+		<Checkbox name="account-terms" />
+		<FieldLabel>I accept the terms</FieldLabel>
+	</div>
+	<FieldDescription>Required to create an account.</FieldDescription>
+	<FieldError match="true">Accept the terms to continue.</FieldError>
+</Field>

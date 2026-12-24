@@ -1,0 +1,25 @@
+---
+import FieldLegend from "@/components/ui/field/FieldLegend.astro";
+import FieldSet from "@/components/ui/field/FieldSet.astro";
+import Label from "@/components/ui/label/Label.astro";
+import RadioGroup from "@/components/ui/radio-group/RadioGroup.astro";
+import RadioGroupItem from "@/components/ui/radio-group/RadioGroupItem.astro";
+---
+
+<FieldSet>
+	<FieldLegend>Plan</FieldLegend>
+	<RadioGroup defaultValue="pro">
+		<Label class="font-normal">
+			<RadioGroupItem value="free" />
+			Free
+		</Label>
+		<Label class="font-normal">
+			<RadioGroupItem value="pro" />
+			Pro
+		</Label>
+		<Label class="font-normal">
+			<RadioGroupItem value="team" />
+			Team
+		</Label>
+	</RadioGroup>
+</FieldSet>

@@ -1,0 +1,27 @@
+---
+import Popover from "@/components/ui/popover/Popover.astro";
+import PopoverContent from "@/components/ui/popover/PopoverContent.astro";
+import PopoverTrigger from "@/components/ui/popover/PopoverTrigger.astro";
+---
+
+{(["top", "right", "bottom", "left"] as const).map((side) => (
+	<Popover>
+		<PopoverTrigger>{side}</PopoverTrigger>
+		<PopoverContent aria-label={side} class="w-44" side={side}>
+			Opens on the {side}.
+		</PopoverContent>
+	</Popover>
+))}
+{(["start", "center", "end"] as const).map((align) => (
+	<Popover>
+		<PopoverTrigger>Align {align}</PopoverTrigger>
+		<PopoverContent
+			aria-label={`Align ${align}`}
+			class="w-56"
+			align={align}
+			sideOffset={16}
+		>
+			Aligned to the {align}, 16px away.
+		</PopoverContent>
+	</Popover>
+))}

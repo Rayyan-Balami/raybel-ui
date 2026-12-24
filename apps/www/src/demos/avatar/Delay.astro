@@ -1,0 +1,10 @@
+---
+import Avatar from "@/components/ui/avatar/Avatar.astro";
+import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
+import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
+---
+
+<Avatar>
+	<AvatarImage src="/avatar-demo.svg" alt="Avery Lane" />
+	<AvatarFallback delay={600}>AL</AvatarFallback>
+</Avatar>

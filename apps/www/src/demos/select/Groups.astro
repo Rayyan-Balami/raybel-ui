@@ -1,0 +1,32 @@
+---
+import Select from "@/components/ui/select/Select.astro";
+import SelectContent from "@/components/ui/select/SelectContent.astro";
+import SelectGroup from "@/components/ui/select/SelectGroup.astro";
+import SelectGroupLabel from "@/components/ui/select/SelectGroupLabel.astro";
+import SelectItem from "@/components/ui/select/SelectItem.astro";
+import SelectList from "@/components/ui/select/SelectList.astro";
+import SelectSeparator from "@/components/ui/select/SelectSeparator.astro";
+import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
+import SelectValue from "@/components/ui/select/SelectValue.astro";
+---
+
+<Select name="font" defaultValue="geist" class="max-w-xs">
+	<SelectTrigger aria-label="Font">
+		<SelectValue />
+	</SelectTrigger>
+	<SelectContent>
+		<SelectList>
+			<SelectGroup>
+				<SelectGroupLabel>Sans serif</SelectGroupLabel>
+				<SelectItem value="geist">Geist</SelectItem>
+				<SelectItem value="inter">Inter</SelectItem>
+			</SelectGroup>
+			<SelectSeparator />
+			<SelectGroup>
+				<SelectGroupLabel>Monospace</SelectGroupLabel>
+				<SelectItem value="geist-mono">Geist Mono</SelectItem>
+				<SelectItem value="jetbrains-mono">JetBrains Mono</SelectItem>
+			</SelectGroup>
+		</SelectList>
+	</SelectContent>
+</Select>

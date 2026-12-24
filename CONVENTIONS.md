@@ -128,3 +128,10 @@ createParts(card, { root: "rb-card", title: "rb-card-title" });
 - `//` inside code explains why, never what.
 - In markup, comments are `{/* … */}`, which Astro drops. `<!-- … -->` is shipped to every page that uses the component, so it is never used (Biome suppressions included).
 - An exception to these rules carries a comment that says what it works around.
+
+## Docs
+
+- Every component folder has a page at `apps/www/src/content/docs/components/<name>.mdx`, with its examples in `apps/www/src/demos/<name>/`. `pnpm check` fails when a page or a demo is missing.
+- A page follows the order of `button.mdx`. A section with nothing to say is left out.
+- A demo imports with `@/`, as a user's project does, and its script finds it by a `data-demo` attribute.
+- The browser tests run against these pages, so a first demo that a test names keeps what the test reads.

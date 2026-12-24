@@ -1,0 +1,155 @@
+---
+title: Menu
+description: A popup list of actions and choices, with submenus and context menus.
+group: Overlays
+---
+
+<Demo name="menu/Default" />
+
+## Installation
+
+<Install item="menu" />
+
+## Usage
+
+```ts
+import Menu from "@/components/ui/menu/Menu.astro";
+import MenuContent from "@/components/ui/menu/MenuContent.astro";
+import MenuItem from "@/components/ui/menu/MenuItem.astro";
+import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
+```
+
+```astro
+<Menu>
+  <MenuTrigger>Actions</MenuTrigger>
+  <MenuContent>
+    <MenuItem value="edit">Edit</MenuItem>
+    <MenuItem value="delete" variant="destructive">Delete</MenuItem>
+  </MenuContent>
+</Menu>
+```
+
+Each item needs a `value` that is unique in the menu.
+
+## Anatomy
+
+```txt
+Menu                          holds the open state
+├─ MenuTrigger                button that opens it
+├─ MenuContextTrigger         area that opens it on right-click
+└─ MenuContent                the popup
+   ├─ MenuArrow               with slot="arrow"
+   ├─ MenuViewport            wraps the content when it presents as a sheet
+   ├─ MenuGroup
+   │  ├─ MenuGroupLabel
+   │  └─ MenuItem
+   │     ├─ MenuItemIcon
+   │     └─ MenuShortcut
+   ├─ MenuCheckboxItem
+   │  └─ MenuItemIndicator
+   ├─ MenuRadioGroup
+   │  └─ MenuRadioItem
+   ├─ MenuSeparator
+   └─ MenuSub
+      ├─ MenuSubTrigger
+      └─ MenuSubContent
+```
+
+Checkbox and radio items add their own `MenuItemIndicator`.
+
+## Examples
+
+### Icons, shortcuts and links
+
+`shortcut` on an item shows the keys. It does not run them, so your app handles the key press. Use `asChild` to make an item a link.
+
+<Demo name="menu/Icons" />
+
+### Checkboxes and radio items
+
+They keep the menu open. Set `closeOnSelect` to change that.
+
+<Demo name="menu/Selection" />
+
+### Submenus
+
+<Demo name="menu/Submenu" />
+
+### Context menu
+
+Give the area `tabindex="0"` so the keyboard can open the menu too.
+
+<Demo name="menu/Context" />
+
+### Placement and arrow
+
+<Demo name="menu/Placement" />
+
+### Triggers
+
+The trigger takes the button variants and sizes. An icon trigger needs an `aria-label`.
+
+<Demo name="menu/Triggers" />
+
+### Sheet
+
+`presentation="sheet"` shows the menu as a sheet, and submenus replace the current level. `"auto"` does that only on small touch screens.
+
+<Demo name="menu/Sheet" />
+
+### Events
+
+<Demo name="menu/Events" />
+
+## API reference
+
+<PropsTable component="menu" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-open", "trigger, content", "While the menu is open."],
+  ["data-highlighted", "items", "Under the pointer or keyboard focus."],
+  ["data-disabled", "items", "While it cannot be chosen."],
+  ["data-checked", "checkbox and radio items", "While it is on."],
+  ["data-unchecked", "checkbox and radio items", "While it is off."],
+  ["data-side", "content, arrow", "The side the menu opened on."],
+  ["data-align", "content, arrow", "How it lines up with the trigger."],
+]} />
+
+## Keyboard and accessibility
+
+This menu leaves the page usable by default, so an outside press closes it and still reaches what it hits. Set `modal="pointer"` to only close it, or `modal={true}` to also lock scrolling.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Enter, Space or Down", "Opens the menu on the first item."],
+  ["Up", "Opens the menu on the last item."],
+  ["Up and Down", "Moves through the items."],
+  ["Home and End", "Jumps to the first or last item."],
+  ["Right", "Opens a submenu."],
+  ["Left", "Closes a submenu."],
+  ["Letters", "Jumps to an item that starts with them."],
+  ["Enter or Space", "Chooses the item."],
+  ["Escape", "Closes and returns focus to the trigger."],
+  ["Tab", "Closes the menu."],
+  ["Shift+F10", "Opens a context menu from its focused area."],
+]} />
+
+## Events
+
+Call `preventDefault()` on `openchange` to refuse it, or on `select` to keep the menu open.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["action", "value, waitUntil(promise)", "A plain item is chosen. Listen on ui-menu."],
+  ["openchange", "value, reason", "The menu is about to open or close. Listen on ui-menu."],
+  ["openchangecomplete", "value", "It has finished opening or closing."],
+  ["select", "source", "Before the menu closes. Listen on the item."],
+  ["checkedchange", "value, reason", "A checkbox item toggles. Listen on the item."],
+  ["valuechange", "value, reason", "The radio choice changes. Listen on the radio group."],
+]} />
+
+## Dependencies
+
+<Dependencies item="menu" />

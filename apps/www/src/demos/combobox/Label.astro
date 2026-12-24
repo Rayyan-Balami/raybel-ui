@@ -1,0 +1,22 @@
+---
+import Combobox from "@/components/ui/combobox/Combobox.astro";
+import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
+import ComboboxEmpty from "@/components/ui/combobox/ComboboxEmpty.astro";
+import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
+import ComboboxLabel from "@/components/ui/combobox/ComboboxLabel.astro";
+import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
+---
+
+<Combobox class="max-w-xs">
+	<ComboboxLabel>Plan</ComboboxLabel>
+	<ComboboxInput placeholder="Search plans" />
+	<ComboboxContent>
+		<ComboboxList>
+			<ComboboxEmpty>No plan found.</ComboboxEmpty>
+			<ComboboxItem value="free">Free</ComboboxItem>
+			<ComboboxItem value="pro">Pro</ComboboxItem>
+			<ComboboxItem value="team">Team</ComboboxItem>
+		</ComboboxList>
+	</ComboboxContent>
+</Combobox>

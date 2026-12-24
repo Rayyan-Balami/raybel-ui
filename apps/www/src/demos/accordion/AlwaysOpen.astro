@@ -1,0 +1,24 @@
+---
+import Accordion from "@/components/ui/accordion/Accordion.astro";
+import AccordionHeader from "@/components/ui/accordion/AccordionHeader.astro";
+import AccordionItem from "@/components/ui/accordion/AccordionItem.astro";
+import AccordionPanel from "@/components/ui/accordion/AccordionPanel.astro";
+import AccordionTrigger from "@/components/ui/accordion/AccordionTrigger.astro";
+---
+
+<div class="w-full max-w-md">
+	<Accordion collapsible={false} defaultValue="monthly">
+		<AccordionItem value="monthly">
+			<AccordionHeader>
+				<AccordionTrigger>Monthly</AccordionTrigger>
+			</AccordionHeader>
+			<AccordionPanel defaultOpen> Billed every month. </AccordionPanel>
+		</AccordionItem>
+		<AccordionItem value="yearly">
+			<AccordionHeader>
+				<AccordionTrigger>Yearly</AccordionTrigger>
+			</AccordionHeader>
+			<AccordionPanel> Billed once a year. </AccordionPanel>
+		</AccordionItem>
+	</Accordion>
+</div>

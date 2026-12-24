@@ -19,7 +19,7 @@ const {
 <ui-combobox-chip-remove for={htmlFor} class="contents">
 	<button
 		type={type}
-		aria-label="Remove"
+		aria-label={rest["aria-label"] ?? "Remove"}
 		class={cn(
 			"inline-flex size-4 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground",
 			className,

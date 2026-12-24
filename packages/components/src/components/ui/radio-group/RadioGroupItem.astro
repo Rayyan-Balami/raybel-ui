@@ -32,6 +32,8 @@ const {
 		"not-data-disabled:not-data-checked:not-aria-invalid:hover:border-border-hover",
 		"data-checked:border-foreground data-checked:bg-foreground",
 		"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+		// In a Label the control takes exactly the first line, however the label is aligned.
+		"[:is(label,[data-slot=label])>&]:self-start [:is(label,[data-slot=label])>&]:my-[calc((1lh-1.25rem)/2)]!",
 		"aria-invalid:border-destructive data-disabled:cursor-default data-disabled:opacity-40",
 		className,
 	)}

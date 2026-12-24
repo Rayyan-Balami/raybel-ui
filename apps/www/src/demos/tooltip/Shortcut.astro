@@ -1,0 +1,28 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Kbd from "@/components/ui/kbd/Kbd.astro";
+import Tooltip from "@/components/ui/tooltip/Tooltip.astro";
+import TooltipContent from "@/components/ui/tooltip/TooltipContent.astro";
+import TooltipShortcut from "@/components/ui/tooltip/TooltipShortcut.astro";
+import TooltipTrigger from "@/components/ui/tooltip/TooltipTrigger.astro";
+---
+
+<Tooltip shortcut="mod+s">
+	<TooltipTrigger>
+		<Button variant="secondary">Save</Button>
+	</TooltipTrigger>
+	<TooltipContent>
+		Save changes
+		<TooltipShortcut />
+	</TooltipContent>
+</Tooltip>
+<Tooltip>
+	<TooltipTrigger>
+		<Button variant="secondary">Search</Button>
+	</TooltipTrigger>
+	<TooltipContent>
+		<span class="flex items-center gap-2">
+			Search the docs <Kbd size="sm">/</Kbd>
+		</span>
+	</TooltipContent>
+</Tooltip>

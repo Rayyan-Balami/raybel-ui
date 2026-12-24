@@ -1,0 +1,101 @@
+---
+title: Toast
+description: Short messages that stack, announce themselves and go away on their own.
+group: Feedback
+---
+
+<Demo name="toast/Default" />
+
+## Installation
+
+<Install item="toast" />
+
+## Usage
+
+Render one `Toaster` in your layout.
+
+```astro
+---
+import Toaster from "@/components/ui/toast/Toaster.astro";
+---
+
+<slot />
+<Toaster />
+```
+
+Then call `toast` from any script on the page.
+
+```ts
+import { toast } from "@/components/ui/toast/toast";
+
+toast({ title: "Event created", description: "Sunday at 9:00 AM" });
+```
+
+## Anatomy
+
+`Toaster` is the region toasts appear in. It builds each toast from these parts:
+
+```txt
+Toaster
+└─ Toast
+   ├─ type icon
+   ├─ ToastTitle
+   ├─ ToastDescription
+   ├─ ToastClose
+   ├─ ToastAction
+   └─ ToastProgress      with progress
+```
+
+## Examples
+
+### Types
+
+The type sets the icon. An `error` is announced at once, the others politely.
+
+<Demo name="toast/Types" />
+
+### Action
+
+An `action` adds a button that runs and then closes the toast. Keep important actions somewhere else too, since a toast goes away.
+
+<Demo name="toast/Action" />
+
+### Promise
+
+`toast.promise` shows a loading toast and turns it into the result.
+
+<Demo name="toast/Promise" />
+
+### Position and limits
+
+Set these on the `Toaster`. `progress` shows the time left on each toast.
+
+```astro
+<Toaster side="top" align="center" maxVisible={3} progress />
+```
+
+## API reference
+
+<PropsTable component="toast" />
+
+## Styling
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-type", "toast", "Always: default, success, info, warning, error or loading."],
+  ["data-side", "region", "The side of the screen it sits on."],
+  ["data-paused", "toast", "While its timer is paused."],
+]} />
+
+## Keyboard and accessibility
+
+Toasts are announced without taking focus. Timers pause while the pointer or focus is on them.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["F6", "Moves focus to the newest toast, and back."],
+  ["Tab", "Moves through the toasts and their buttons."],
+  ["Escape", "Dismisses the focused toast."],
+]} />
+
+## Dependencies
+
+<Dependencies item="toast" />

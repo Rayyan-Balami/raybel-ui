@@ -1,0 +1,19 @@
+---
+import Popover from "@/components/ui/popover/Popover.astro";
+import PopoverClose from "@/components/ui/popover/PopoverClose.astro";
+import PopoverContent from "@/components/ui/popover/PopoverContent.astro";
+import PopoverDescription from "@/components/ui/popover/PopoverDescription.astro";
+import PopoverTitle from "@/components/ui/popover/PopoverTitle.astro";
+import PopoverTrigger from "@/components/ui/popover/PopoverTrigger.astro";
+---
+
+<Popover presentation="sheet">
+	<PopoverTrigger>Open as a sheet</PopoverTrigger>
+	<PopoverContent class="w-full max-w-none">
+		<PopoverTitle>Filters</PopoverTitle>
+		<PopoverDescription
+			>Swipe down on a touch screen to close it.</PopoverDescription
+		>
+		<PopoverClose variant="default">Done</PopoverClose>
+	</PopoverContent>
+</Popover>

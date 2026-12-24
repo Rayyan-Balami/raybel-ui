@@ -1,0 +1,47 @@
+---
+import Checkbox from "@/components/ui/checkbox/Checkbox.astro";
+import Table from "@/components/ui/table/Table.astro";
+import TableBody from "@/components/ui/table/TableBody.astro";
+import TableCell from "@/components/ui/table/TableCell.astro";
+import TableHead from "@/components/ui/table/TableHead.astro";
+import TableHeader from "@/components/ui/table/TableHeader.astro";
+import TableRow from "@/components/ui/table/TableRow.astro";
+
+const members = [
+	["Ada Lovelace", "Owner", true],
+	["Grace Hopper", "Editor", false],
+	["Alan Turing", "Viewer", false],
+] as const;
+---
+
+<div class="w-full max-w-sm" data-demo="table-selection">
+	<Table aria-label="Team members">
+		<TableHeader>
+			<TableRow>
+				<TableHead><span class="sr-only">Selected</span></TableHead>
+				<TableHead>Name</TableHead>
+				<TableHead>Role</TableHead>
+			</TableRow>
+		</TableHeader>
+		<TableBody>
+			{members.map(([name, role, selected]) => (
+				<TableRow data-selected={selected ? "" : undefined}>
+					<TableCell class="w-8">
+						<Checkbox aria-label={`Select ${name}`} defaultChecked={selected} />
+					</TableCell>
+					<TableCell>{name}</TableCell>
+					<TableCell>{role}</TableCell>
+				</TableRow>
+			))}
+		</TableBody>
+	</Table>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll('[data-demo="table-selection"]'))
+	for (const checkbox of demo.querySelectorAll("ui-checkbox"))
+		checkbox.addEventListener("checkedchange", (event) => {
+			const { value } = (event as CustomEvent<{ value: boolean }>).detail;
+			checkbox.closest("tr")?.toggleAttribute("data-selected", value);
+		});
+</script>

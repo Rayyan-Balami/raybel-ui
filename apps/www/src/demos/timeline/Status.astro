@@ -1,0 +1,71 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import Timeline from "@/components/ui/timeline/Timeline.astro";
+import TimelineConnector from "@/components/ui/timeline/TimelineConnector.astro";
+import TimelineDescription from "@/components/ui/timeline/TimelineDescription.astro";
+import TimelineItem from "@/components/ui/timeline/TimelineItem.astro";
+import TimelineMarker from "@/components/ui/timeline/TimelineMarker.astro";
+import TimelineTime from "@/components/ui/timeline/TimelineTime.astro";
+import TimelineTitle from "@/components/ui/timeline/TimelineTitle.astro";
+
+const steps = [
+	[
+		"ordered",
+		"complete",
+		"Ordered",
+		"2026-11-01",
+		"Nov 1",
+		"Done. We got your order.",
+	],
+	[
+		"shipped",
+		"current",
+		"Shipped",
+		"2026-11-03",
+		"Nov 3",
+		"In progress. It is with the carrier.",
+	],
+	[
+		"delivered",
+		"upcoming",
+		"Delivered",
+		"2026-11-05",
+		"Nov 5",
+		"Not yet. Expected Thursday.",
+	],
+] as const;
+---
+
+<div
+	class="flex w-full max-w-sm flex-col items-start gap-4"
+	data-demo="timeline-status"
+>
+	<Button variant="outline" size="sm">Go to current step</Button>
+	<Timeline aria-label="Order status">
+		{steps.map(([value, status, title, date, time, text], index) => (
+			<TimelineItem value={value} status={status}>
+				<TimelineMarker>
+					{status === "complete" ? <Icon name="check" /> : index + 1}
+				</TimelineMarker>
+				<TimelineConnector />
+				<TimelineTitle>{title}</TimelineTitle>
+				<TimelineTime>
+					<time datetime={date}>{time}</time>
+				</TimelineTime>
+				<TimelineDescription>{text}</TimelineDescription>
+			</TimelineItem>
+		))}
+	</Timeline>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll('[data-demo="timeline-status"]')) {
+	const timeline = demo.querySelector<
+		HTMLElement & { api: { focus: (value?: string) => void } }
+	>("ui-timeline");
+	demo
+		.querySelector("button")
+		?.addEventListener("click", () => timeline?.api.focus("shipped"));
+}
+</script>

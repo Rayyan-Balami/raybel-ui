@@ -1,0 +1,15 @@
+---
+import DatePicker from "@/components/ui/date-picker/DatePicker.astro";
+import DatePickerContent from "@/components/ui/date-picker/DatePickerContent.astro";
+import DatePickerTrigger from "@/components/ui/date-picker/DatePickerTrigger.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+---
+
+<Field class="w-full max-w-xs">
+	<FieldLabel>Due date</FieldLabel>
+	<DatePicker>
+		<DatePickerTrigger aria-label="Due date">Pick a date</DatePickerTrigger>
+		<DatePickerContent />
+	</DatePicker>
+</Field>

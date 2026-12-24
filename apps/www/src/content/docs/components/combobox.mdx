@@ -1,0 +1,248 @@
+---
+title: Combobox
+description: A searchable list to choose one value or several, with groups, chips, new items and form support.
+group: Forms
+---
+
+<Demo name="combobox/Default" />
+
+## Installation
+
+<Install item="combobox" />
+
+## Usage
+
+```ts
+import Combobox from "@/components/ui/combobox/Combobox.astro";
+import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
+import ComboboxEmpty from "@/components/ui/combobox/ComboboxEmpty.astro";
+import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
+import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
+import ComboboxTrigger from "@/components/ui/combobox/ComboboxTrigger.astro";
+```
+
+```astro
+<Combobox name="country">
+  <ComboboxTrigger aria-label="Country">Choose a country</ComboboxTrigger>
+  <ComboboxContent>
+    <ComboboxInput variant="panel" placeholder="Search countries" />
+    <ComboboxList>
+      <ComboboxEmpty>No country found.</ComboboxEmpty>
+      <ComboboxItem value="np">Nepal</ComboboxItem>
+      <ComboboxItem value="in">India</ComboboxItem>
+    </ComboboxList>
+  </ComboboxContent>
+</Combobox>
+```
+
+The value is always an item from the list. The text you type only filters it.
+
+## Anatomy
+
+```txt
+Combobox                     holds the value, the search text and the open state
+├─ ComboboxLabel             names the field outside a Field
+├─ ComboboxValueIcon         the chosen item's icon
+├─ ComboboxInput             search field
+├─ ComboboxTrigger           button that shows the chosen value
+├─ ComboboxClear             empties the value and the search
+├─ ComboboxChips             chosen values, with multiple
+│  ├─ ComboboxChip
+│  │  └─ ComboboxChipRemove
+│  └─ ComboboxChipsOverflow  counts the chips that do not fit
+└─ ComboboxContent           the popup
+   ├─ ComboboxArrow
+   ├─ ComboboxViewport       wraps the content when it presents as a sheet
+   ├─ ComboboxInput          search field, when it lives in the popup
+   ├─ ComboboxStatus         loading and result messages
+   └─ ComboboxList
+      ├─ ComboboxEmpty       shown when nothing matches
+      ├─ ComboboxSelectAll
+      ├─ ComboboxGroup
+      │  ├─ ComboboxGroupLabel
+      │  └─ ComboboxItem
+      │     ├─ ComboboxItemIcon
+      │     ├─ ComboboxItemText
+      │     └─ ComboboxItemIndicator
+      ├─ ComboboxSeparator
+      └─ ComboboxCreate      offers the typed text as a new item
+```
+
+`ComboboxItem` adds its own `ComboboxItemText` and `ComboboxItemIndicator`. Use `asChild` to write them yourself.
+
+## Examples
+
+### Input
+
+The input can be the field itself. The list opens as you type.
+
+<Demo name="combobox/Input" />
+
+### Groups and clear
+
+Put a `grouped` input in an `InputGroup` to add a clear button beside it.
+
+<Demo name="combobox/Groups" />
+
+### Label
+
+`ComboboxLabel` names the combobox when you do not use a `Field`.
+
+<Demo name="combobox/Label" />
+
+### Sizes
+
+The input and the trigger take the same sizes as the other form fields.
+
+<Demo name="combobox/Sizes" />
+
+### Trigger variants
+
+The trigger takes every button variant. The default is `outline`.
+
+<Demo name="combobox/Variants" />
+
+### Multiple
+
+With `multiple` the list stays open while you choose. Put a chip in a `template` and it is copied for each value.
+
+<Demo name="combobox/Multiple" />
+
+### Collapsing chips
+
+`ComboboxChipsOverflow` keeps the chips on one line and counts the rest.
+
+<Demo name="combobox/ChipsOverflow" />
+
+### Select all
+
+`ComboboxSelectAll` picks or clears every item that matches the search. Inside a group it covers that group only.
+
+<Demo name="combobox/SelectAll" />
+
+### Limit
+
+`maxSelected` disables the other items once the limit is reached.
+
+<Demo name="combobox/MaxSelected" />
+
+### Icons
+
+`ComboboxItemIcon` keeps an icon out of the item's name and the search. `ComboboxValueIcon` shows the chosen item's icon beside the input.
+
+<Demo name="combobox/Icons" />
+
+### Custom items
+
+With `asChild` you write the inside of an item. Give it a `label` for the field, and `keywords` for extra words the search should match.
+
+<Demo name="combobox/CustomItems" />
+
+### Filtering
+
+`filter` is `contains` by default. `startsWith` matches from the start, and `autoHighlight` lets Enter choose the first match.
+
+<Demo name="combobox/Filtering" />
+
+### Custom value
+
+With `allowCustomValue`, text that matches no item can be the value.
+
+<Demo name="combobox/CustomValue" />
+
+### Create an item
+
+`ComboboxCreate` shows when no item matches the text exactly. Handle the `create` event to add the item and choose it. To save it on a server first, pass a promise to `event.detail.waitUntil()`.
+
+<Demo name="combobox/Create" />
+
+### Async search
+
+Set `filter={false}`, search on `querychange`, then set the element's `items`. The `template` is copied for each result, and `status` tells the empty and status parts what is happening.
+
+<Demo name="combobox/Async" />
+
+The `loadmore` event fires when the last item is reached, so you can add the next page.
+
+### Arrow and position
+
+`side`, `align` and `sideOffset` place the list. Add `ComboboxArrow` to point at the field.
+
+<Demo name="combobox/Arrow" />
+
+### Sheet
+
+With `presentation="auto"` the list slides up as a sheet on small touch screens.
+
+<Demo name="combobox/Sheet" />
+
+### Forms
+
+The chosen value is sent under `name`. With `multiple`, each value is sent as its own entry. A reset restores `defaultValue`.
+
+<Demo name="combobox/Form" />
+
+### Disabled, read only and invalid
+
+<Demo name="combobox/States" />
+
+### Events
+
+<Demo name="combobox/Events" />
+
+## API reference
+
+<PropsTable component="combobox" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-open", "input, trigger, content", "While the list is open."],
+  ["data-placeholder", "trigger label", "While nothing is chosen."],
+  ["data-highlighted", "item, select all, create", "Under the pointer or keyboard focus."],
+  ["data-selected", "item, indicator", "While it is chosen."],
+  ["data-matched", "item text", "While the typed text matches part of it."],
+  ["data-disabled", "input, trigger, item, chip", "While it cannot be used."],
+  ["data-readonly", "input, trigger, chips", "While the value cannot be changed."],
+  ["data-empty", "empty", "While no item matches."],
+  ["data-loading", "empty, status", "While status is loading."],
+  ["data-pending", "create", "While the create promise is running."],
+  ["data-side", "content, arrow", "The side the list opened on."],
+]} />
+
+The content also has `--anchor-width` (the field's width) and `--available-height` (the room it has).
+
+## Keyboard and accessibility
+
+The input is a combobox and the list is a listbox. Focus stays in the input while the arrow keys move the highlight. Name the combobox with a `FieldLabel`, a `ComboboxLabel` or `aria-label`.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Letters", "Filters the list and opens it."],
+  ["Arrow down and up", "Opens the list, then moves the highlight."],
+  ["Enter", "Chooses the highlighted item."],
+  ["Escape", "Closes the list and restores the chosen label."],
+  ["Backspace", "In an empty input, removes the last chip."],
+  ["Arrow left and right", "Moves between chips."],
+]} />
+
+## Events
+
+Listen on the `ui-combobox` element. Events do not bubble. Call `preventDefault()` on a change event to refuse it.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["valuechange", "value, reason", "The chosen value is about to change."],
+  ["querychange", "value, reason", "The search text is about to change."],
+  ["openchange", "value, reason", "The list is about to open or close."],
+  ["openchangecomplete", "value", "It has finished opening or closing."],
+  ["highlight", "value, index", "The highlight moves."],
+  ["create", "value, waitUntil(promise)", "The create item is chosen."],
+  ["loadmore", "none", "The last item is reached."],
+  ["dismissattempt", "reason", "A close was refused because dismissible is false."],
+]} />
+
+## Dependencies
+
+<Dependencies item="combobox" />

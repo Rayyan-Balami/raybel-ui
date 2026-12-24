@@ -1,0 +1,25 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Input from "@/components/ui/input/Input.astro";
+---
+
+<Field class="w-full max-w-sm">
+	<FieldLabel>Verification code</FieldLabel>
+	<Input
+		name="code"
+		inputmode="numeric"
+		maxlength={6}
+		data-demo="input-filter"
+	/>
+	<FieldDescription>Digits only.</FieldDescription>
+</Field>
+
+<script>
+for (const input of document.querySelectorAll('[data-demo="input-filter"]'))
+	input.closest("ui-input")?.addEventListener("valuechange", (event) => {
+		const { value } = (event as CustomEvent<{ value: string }>).detail;
+		if (!/^\d*$/.test(value)) event.preventDefault();
+	});
+</script>

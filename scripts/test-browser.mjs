@@ -1,10 +1,10 @@
 /**
  * Behaviour and WAI-ARIA pattern tests of the kit's own interactive components, in a real
- * browser against the built playground. Run by `pnpm test:browser`, which builds first.
+ * browser against the built component pages. Run by `pnpm test:browser`, which builds first.
  * Once per machine: `pnpm exec playwright install chromium`.
  */
 import assert from "node:assert/strict";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, extname, join } from "node:path";
 import { after, before, test } from "node:test";
@@ -52,15 +52,22 @@ before(async () => {
 });
 after(() => browser?.close());
 
-/** A fresh playground. Any error on it fails the test that asked for it. */
-async function playground() {
-  const page = await browser.newPage({ reducedMotion: "reduce" });
+/**
+ * A fresh docs page of one component. `demos` is its live examples, so a test never matches the
+ * site's own chrome or the code tabs. Any error on the page fails the test that asked for it.
+ */
+async function open(name, options = {}) {
+  const page = await browser.newPage({ reducedMotion: "reduce", ...options });
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.route(`${ORIGIN}/**`, serve);
-  await page.goto(`${ORIGIN}/playground`, { waitUntil: "networkidle" });
+  await page.goto(`${ORIGIN}/docs/components/${name}`, {
+    waitUntil: "networkidle",
+  });
   return {
     page,
+    errors,
+    demos: page.locator("article [data-pagefind-ignore]"),
     async done() {
       assert.deepEqual(errors, []);
       await page.close();
@@ -76,16 +83,16 @@ const checkPattern = (element, pattern) =>
   }, pattern);
 
 test("image: fades in once loaded", async () => {
-  const { page, done } = await playground();
-  const image = page.locator('img[data-slot="image"]').first();
+  const { demos, done } = await open("image");
+  const image = demos.locator('img[data-slot="image"]').first();
   await image.scrollIntoViewIfNeeded();
-  await page.locator('img[data-slot="image"][data-loaded]').first().waitFor();
+  await demos.locator('img[data-slot="image"][data-loaded]').first().waitFor();
   await done();
 });
 
 test("theme toggle: a menu that applies and remembers the choice", async () => {
-  const { page, done } = await playground();
-  const toggle = page.locator("rb-theme-toggle").first();
+  const { page, demos, done } = await open("theme-toggle");
+  const toggle = demos.locator("rb-theme-toggle").first();
   await toggle.locator("button").first().click();
   await checkPattern(toggle, "menu");
   await page.keyboard.press("Escape");
@@ -99,7 +106,7 @@ test("theme toggle: a menu that applies and remembers the choice", async () => {
     await page.evaluate(() => localStorage.getItem("theme")),
     "dark",
   );
-  await page
+  await demos
     .locator('ui-menu-radio-group[value="dark"]')
     .first()
     .waitFor({ state: "attached" });
@@ -107,8 +114,8 @@ test("theme toggle: a menu that applies and remembers the choice", async () => {
 });
 
 test("code block: Show more is a disclosure", async () => {
-  const { page, done } = await playground();
-  const block = page
+  const { page, demos, done } = await open("code-block");
+  const block = demos
     .locator("rb-code-block")
     .filter({ has: page.locator("rb-code-block-expand") })
     .first();
@@ -118,8 +125,8 @@ test("code block: Show more is a disclosure", async () => {
 });
 
 test("heatmap: keys read cells, the legend pins a level", async () => {
-  const { page, done } = await playground();
-  const heatmap = page.locator("rb-heatmap[interactive]").first();
+  const { page, demos, done } = await open("heatmap");
+  const heatmap = demos.locator("rb-heatmap[interactive]").first();
   const grid = heatmap.locator("rb-heatmap-grid");
   const readout = heatmap.locator("rb-heatmap-readout");
   await grid.focus();
@@ -137,18 +144,16 @@ test("heatmap: keys read cells, the legend pins a level", async () => {
   await page.keyboard.press("Escape");
   assert.equal(await readout.getAttribute("data-state"), "closed");
 
-  const step = page
-    .locator('rb-heatmap-step button[aria-pressed="false"]')
-    .nth(2);
-  const chart = page.locator("rb-heatmap").filter({ has: step }).first();
+  const step = heatmap.locator("rb-heatmap-step button").nth(2);
   await step.click();
-  assert.ok((await chart.locator("rb-heatmap-cell[data-dim]").count()) > 0);
+  assert.equal(await step.getAttribute("aria-pressed"), "true");
+  await heatmap.locator("rb-heatmap-cell[data-dim]").first().waitFor();
   await done();
 });
 
 test("lightbox: a dialog that moves through its items", async () => {
-  const { page, done } = await playground();
-  const group = page
+  const { page, demos, done } = await open("lightbox");
+  const group = demos
     .locator("rb-lightbox")
     .filter({ has: page.locator("rb-lightbox-sidebar") })
     .filter({ has: page.locator("rb-lightbox-trigger").nth(2) })
@@ -176,8 +181,8 @@ test("lightbox: a dialog that moves through its items", async () => {
 });
 
 test("lightbox: the api waits for it to open, and a cancelled move stays put", async () => {
-  const { page, done } = await playground();
-  const group = page
+  const { page, demos, done } = await open("lightbox");
+  const group = demos
     .locator("rb-lightbox")
     .filter({ has: page.locator("rb-lightbox-trigger").nth(2) })
     .first();
@@ -226,8 +231,8 @@ test("lightbox: the api waits for it to open, and a cancelled move stays put", a
 });
 
 test("combobox: the trigger follows the value, also after a move", async () => {
-  const { page, done } = await playground();
-  const box = page
+  const { page, demos, done } = await open("combobox");
+  const box = demos
     .locator("ui-combobox")
     .filter({ has: page.locator("[data-combobox-label]") })
     .first();
@@ -259,21 +264,98 @@ test("combobox: the trigger follows the value, also after a move", async () => {
   await done();
 });
 
-test("switch and table: focus shows, and only an overflowing table takes it", async () => {
-  const { page, done } = await playground();
-  const toggle = page.locator("ui-switch[data-checked]:not([data-disabled])");
-  await toggle.first().focus();
+test("switch: focus shows", async () => {
+  const { page, demos, done } = await open("switch");
+  const toggle = demos
+    .locator("ui-switch[data-checked]:not([data-disabled])")
+    .first();
+  await toggle.focus();
   await page.keyboard.press("Shift+Tab");
   await page.keyboard.press("Tab");
   assert.equal(
-    await toggle.first().evaluate((el) => getComputedStyle(el).outlineStyle),
+    await toggle.evaluate((el) => getComputedStyle(el).outlineStyle),
     "solid",
   );
-  const scroller = page.locator("rb-table-scroller").first();
+  await done();
+});
+
+test("label: a click focuses its control without a ring", async () => {
+  for (const [name, tag] of [
+    ["checkbox", "ui-checkbox"],
+    ["switch", "ui-switch"],
+    ["radio-group", "ui-radio"],
+  ]) {
+    const { page, demos, done } = await open(name);
+    const control = demos
+      .locator(`ui-label ${tag}:not([data-disabled])`)
+      .first();
+    await control.scrollIntoViewIfNeeded();
+    const box = await control.boundingBox();
+    await page.mouse.click(box.x + box.width + 30, box.y + box.height / 2);
+    assert.deepEqual(
+      await control.evaluate((el) => [
+        el.matches(":focus"),
+        el.matches(":focus-visible"),
+      ]),
+      [true, false],
+      name,
+    );
+    await done();
+  }
+});
+
+test("docs: the sidebar stays where it was across pages", async () => {
+  const { page, done } = await open("switch");
+  await page.setViewportSize({ width: 1280, height: 500 });
+  const list = page.locator("aside[aria-label=Sidebar]");
+  await list.evaluate((el) => {
+    el.scrollTop = el.scrollHeight;
+  });
+  const before = await list.evaluate((el) => el.scrollTop);
+  assert.ok(before > 0);
+  await list.getByRole("link", { name: "Toast" }).click();
+  await page.waitForURL(/\/toast$/);
+  assert.equal(await list.evaluate((el) => el.scrollTop), before);
+  await done();
+});
+
+test("table: only an overflowing one takes focus", async () => {
+  const { demos, done } = await open("table");
+  const scroller = demos.locator("rb-table-scroller").first();
   assert.equal(await scroller.getAttribute("tabindex"), null);
   await scroller.evaluate((el) => {
     el.style.width = "80px";
   });
-  await page.locator("rb-table-scroller[tabindex='0']").first().waitFor();
+  await demos.locator("rb-table-scroller[tabindex='0']").first().waitFor();
   await done();
+});
+
+/** Demos that show what happens when a file is not there. */
+const MISSING = /missing-(avatar|image)/;
+
+test("every component page: no errors, no sideways scroll on a phone", async () => {
+  const names = readdirSync(join(ROOT, "apps/www/src/content/docs/components"))
+    .filter((file) => file.endsWith(".mdx"))
+    .map((file) => file.replace(".mdx", ""));
+  const problems = [];
+  for (const name of names) {
+    const page = await browser.newPage({
+      viewport: { width: 390, height: 844 },
+    });
+    page.on("pageerror", (error) => problems.push(`${name}: ${error.message}`));
+    page.on("response", (response) => {
+      if (response.status() >= 400 && !MISSING.test(response.url()))
+        problems.push(`${name}: ${response.status()} ${response.url()}`);
+    });
+    await page.route(`${ORIGIN}/**`, serve);
+    await page.goto(`${ORIGIN}/docs/components/${name}`, {
+      waitUntil: "load",
+    });
+    const over = await page.evaluate(
+      () => document.documentElement.scrollWidth - innerWidth,
+    );
+    if (over > 0) problems.push(`${name}: scrolls sideways by ${over}px`);
+    await page.close();
+  }
+  assert.deepEqual(problems, []);
 });

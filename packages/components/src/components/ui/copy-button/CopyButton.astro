@@ -6,13 +6,19 @@ import Icon from "@/components/ui/icon/Icon.astro";
 type Props = ComponentProps<typeof Button> & {
 	/** The text to copy. */
 	value: string;
-	/** What a screen reader says before copying. Defaults to "Copy". */
+	/** What a screen reader says before copying. Defaults to "Copy", or to the slot's own text. */
 	label?: string;
 };
 
+// Text in the slot already names the button, and a different name would hide it from voice control.
+const text = (await Astro.slots.render("default"))
+	?.replace(/<[^>]*>/g, "")
+	.trim();
+
 const {
 	value,
-	label = "Copy",
+	label,
+	"aria-label": ariaLabel = label ?? (text ? undefined : "Copy"),
 	variant = "ghost",
 	size = "icon-xs",
 	...rest
@@ -20,7 +26,7 @@ const {
 ---
 
 <rb-copy-button data-slot="copy-button" text={value} class="contents">
-	<Button {...rest} variant={variant} size={size} aria-label={label}>
+	<Button {...rest} variant={variant} size={size} aria-label={ariaLabel}>
 		<slot>
 			<Icon name="copy" class="in-data-copied:hidden" />
 			<Icon name="check" class="hidden in-data-copied:block" />

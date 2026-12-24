@@ -1,0 +1,27 @@
+---
+import DatePicker from "@/components/ui/date-picker/DatePicker.astro";
+import DatePickerContent from "@/components/ui/date-picker/DatePickerContent.astro";
+import DatePickerTrigger from "@/components/ui/date-picker/DatePickerTrigger.astro";
+
+const variants = [
+	"default",
+	"brand",
+	"secondary",
+	"secondary-outline",
+	"outline",
+	"card",
+	"link",
+	"ghost",
+	"ghost-strong",
+	"destructive",
+] as const;
+---
+
+{variants.map((variant) => (
+	<DatePicker class="w-48">
+		<DatePickerTrigger variant={variant} aria-label={`Date, ${variant}`}>
+			{variant}
+		</DatePickerTrigger>
+		<DatePickerContent />
+	</DatePicker>
+))}

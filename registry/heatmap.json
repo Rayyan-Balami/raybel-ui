@@ -1,5 +1,7 @@
 {
   "name": "heatmap",
+  "title": "Heatmap",
+  "description": "A grid of coloured cells that shows how a value changes over many days or slots.",
   "registryDependencies": [
     "theme",
     "utils"

@@ -1,0 +1,16 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import ButtonGroup from "@/components/ui/button-group/ButtonGroup.astro";
+import ButtonGroupText from "@/components/ui/button-group/ButtonGroupText.astro";
+import Input from "@/components/ui/input/Input.astro";
+---
+
+<ButtonGroup aria-label="Website" class="w-full max-w-sm">
+	<ButtonGroupText>https://</ButtonGroupText>
+	<Input
+		aria-label="Website address"
+		placeholder="example.com"
+		class="min-w-0 flex-1"
+	/>
+	<Button variant="outline">Visit</Button>
+</ButtonGroup>

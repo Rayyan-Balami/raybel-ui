@@ -1,0 +1,116 @@
+---
+title: Input Group
+description: Places icons, text and buttons inside the border of an input or textarea.
+group: Forms
+---
+
+<Demo name="input-group/Default" />
+
+## Installation
+
+<Install item="input-group" />
+
+## Usage
+
+```ts
+import InputGroup from "@/components/ui/input-group/InputGroup.astro";
+import InputGroupAddon from "@/components/ui/input-group/InputGroupAddon.astro";
+import InputGroupInput from "@/components/ui/input-group/InputGroupInput.astro";
+import InputGroupText from "@/components/ui/input-group/InputGroupText.astro";
+```
+
+```astro
+<InputGroup>
+  <InputGroupInput aria-label="Website" placeholder="example.com" />
+  <InputGroupAddon>
+    <InputGroupText>https://</InputGroupText>
+  </InputGroupAddon>
+</InputGroup>
+```
+
+## Anatomy
+
+An addon is placed by its `align`, not by where you write it. `InputClear` from the input component can also sit in the group.
+
+```txt
+InputGroup                  the border and size
+├─ InputGroupInput          or InputGroupTextarea
+├─ InputGroupAddon          a side of the control, set by align
+│  ├─ InputGroupText        a unit or prefix
+│  └─ InputGroupButton
+└─ InputGroupSeparator      a line, with or without a label
+```
+
+## Examples
+
+### Inline addons
+
+`inline-start` is the default. `inline-end` puts the addon after the control.
+
+<Demo name="input-group/Inline" />
+
+### Buttons
+
+`InputGroupButton` takes the button variants and sizes. It is ghost and `xs` by default. Name a button that holds only an icon.
+
+<Demo name="input-group/Buttons" />
+
+### Block addons
+
+`block-start` and `block-end` put a row above or below the control. Add `border-b` or `border-t` for a dividing line.
+
+<Demo name="input-group/Block" />
+
+### Separator
+
+Text inside `InputGroupSeparator` makes a bordered cell. Empty, it is a line. The separator is hidden from screen readers, so name both inputs.
+
+<Demo name="input-group/Separator" />
+
+### Sizes
+
+Set `size` on the group.
+
+<Demo name="input-group/Sizes" />
+
+### Invalid, read only and disabled
+
+The group takes the state of the control inside it.
+
+<Demo name="input-group/States" />
+
+## API reference
+
+<PropsTable component="input-group" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-filled", "group", "While the control holds any text."],
+  ["data-disabled", "group", "While the control is disabled."],
+  ["data-readonly", "group", "While the control is read only."],
+  ["data-align", "addon", "Always: inline-start, inline-end, block-start or block-end."],
+]} />
+
+## Keyboard and accessibility
+
+Pressing the text of the group focuses its control. The text is not part of the submitted value, so put anything a person must know in the label too.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Tab", "Moves through the input and the buttons."],
+  ["Escape", "Empties a filled input when the group has a clear button."],
+]} />
+
+## Events
+
+Listen on the `ui-input` or `ui-textarea` element around the control. The event does not bubble.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["valuechange", "value, reason", "The text is about to change."],
+]} />
+
+## Dependencies
+
+<Dependencies item="input-group" />

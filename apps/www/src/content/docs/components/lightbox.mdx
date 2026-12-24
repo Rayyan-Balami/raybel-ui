@@ -1,0 +1,132 @@
+---
+title: Lightbox
+description: Enlarges pictures or any content in place, with zoom, swipe and thumbnails.
+group: Overlays
+---
+
+<Demo name="lightbox/Default" />
+
+## Installation
+
+<Install item="lightbox" />
+
+## Usage
+
+```ts
+import Lightbox from "@/components/ui/lightbox/Lightbox.astro";
+import LightboxTrigger from "@/components/ui/lightbox/LightboxTrigger.astro";
+import Image from "@/components/ui/image/Image.astro";
+```
+
+```astro
+<Lightbox>
+  <LightboxTrigger>
+    <Image src="/photo.webp" alt="The team at work" />
+  </LightboxTrigger>
+</Lightbox>
+```
+
+`Lightbox` adds no box of its own. Every `LightboxTrigger` inside it joins one group, in page order.
+
+## Anatomy
+
+You write two parts. `Lightbox` renders the rest.
+
+```txt
+Lightbox                  the group
+├─ LightboxTrigger        a button around the thing to enlarge
+└─ dialog
+   ├─ backdrop
+   ├─ the enlarged copy
+   ├─ counter             opens the thumbnail sidebar
+   ├─ thumbnail sidebar
+   ├─ previous and next
+   ├─ zoom controls       fit, zoom in, zoom out
+   └─ close button
+```
+
+## Examples
+
+### Single item
+
+One item has no counter, sidebar or previous and next buttons.
+
+<Demo name="lightbox/Single" />
+
+### Direction
+
+The default is `freeform`, where all four arrow keys and swipes move. `horizontal` uses left and right. `vertical` uses up and down, with the buttons stacked at the side.
+
+<Demo name="lightbox/Directions" />
+
+### Corners, border and margin
+
+The enlarged copy is square, without a border, and fills the screen. `rounded` and `bordered` keep the original's shape, and `margin` leaves room around it.
+
+<Demo name="lightbox/Shape" />
+
+### Sidebar and counter
+
+`defaultSidebarOpen` starts with the thumbnails open on wide screens, and `thumbnailRatio` shapes them. Without the counter, the corner button shows an icon. Without the sidebar, the counter is plain text.
+
+<Demo name="lightbox/Sidebar" />
+
+### No loop, no zoom
+
+`loop={false}` stops at both ends. `zoom={false}` keeps the content fitted. With `closeOnOutsidePress={false}`, only Escape and the close button close it.
+
+<Demo name="lightbox/Limits" />
+
+### Any content
+
+A trigger can hold any content, such as the pricing card in the first demo. Give it an `aria-label`. Add `data-fluid` to content that should be laid out again at the larger size instead of scaled.
+
+### Events
+
+<Demo name="lightbox/Events" />
+
+## API reference
+
+<PropsTable component="lightbox" />
+
+## Styling
+
+Pass `class` to `Lightbox` to lay out the group, and to `LightboxTrigger` to style its button. The motion takes its time from `--duration-lightbox`.
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-active", "trigger button", "While its item is shown enlarged."],
+  ["data-shown", "dialog content, backdrop", "While the item is flown out."],
+  ["data-open", "thumbnail sidebar", "While the sidebar is open."],
+  ["data-active", "thumbnail button", "On the current item."],
+]} />
+
+## Keyboard and accessibility
+
+A trigger is named by its image's alt text or by `aria-label`. The dialog takes the name of the current item.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Enter or Space", "On a trigger, opens it."],
+  ["Arrow keys", "Shows the previous or next item, along the direction you chose."],
+  ["Shift and arrow keys", "Pans zoomed content."],
+  ["+ or =", "Zooms in."],
+  ["-", "Zooms out."],
+  ["0", "Fits to the screen."],
+  ["Escape", "Closes and returns focus to where it was."],
+]} />
+
+With a pointer or touch, swipe to move, pinch or double click to zoom, and drag to pan. A plain wheel or two-finger swipe changes the item.
+
+## Events
+
+Listen on the `rb-lightbox` element. Call `preventDefault()` to refuse a change.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["openchange", "value, reason", "The lightbox is about to open or close."],
+  ["indexchange", "value, reason", "Another item is about to come up. The value is its index."],
+]} />
+
+The element's `api` has `close`, `next`, `previous` and `goTo(index)`.
+
+## Dependencies
+
+<Dependencies item="lightbox" />

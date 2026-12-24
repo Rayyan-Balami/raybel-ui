@@ -1,5 +1,7 @@
 {
   "name": "button-group",
+  "title": "Button group",
+  "description": "Joins related buttons, text and fields into one control, across or down.",
   "registryDependencies": [
     "theme",
     "utils"
@@ -15,7 +17,7 @@
     },
     {
       "path": "components/ui/button-group/ButtonGroupSeparator.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* A line between buttons that have no border of their own. */}\n<rb-button-group-separator\n\tdata-slot=\"button-group-separator\"\n\taria-hidden=\"true\"\n\tclass={cn(\n\t\t\"block z-1 w-px self-stretch bg-background in-data-[orientation=vertical]:h-px in-data-[orientation=vertical]:w-full\",\n\t\tclassName,\n\t)}\n\t{...rest}\n> </rb-button-group-separator>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* A line between buttons that have no border of their own. */}\n<rb-button-group-separator\n\tdata-slot=\"button-group-separator\"\n\taria-hidden=\"true\"\n\tclass={cn(\n\t\t\"block z-1 w-px self-stretch bg-background [[data-slot=button-group][data-orientation=vertical]>&]:h-px [[data-slot=button-group][data-orientation=vertical]>&]:w-full\",\n\t\tclassName,\n\t)}\n\t{...rest}\n> </rb-button-group-separator>\n"
     },
     {
       "path": "components/ui/button-group/ButtonGroupText.astro",

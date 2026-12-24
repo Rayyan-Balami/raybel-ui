@@ -68,10 +68,11 @@ export function inputGroupSeparatorTextVariants(
   );
 }
 
-/** Textarea and addon tweaks. Height, padding, and type size come from fieldSizeClass. */
+/** Textarea, addon and chip tweaks. Height, padding, and type size come from fieldSizeClass. */
 export const inputGroupSizeClass: Record<FieldSize, string> = {
-  xs: "[&_textarea]:min-h-16 [&_textarea]:py-1 [&>[data-slot=input-group-addon]]:py-0",
-  sm: "[&_textarea]:min-h-20 [&_textarea]:py-1.5 [&>[data-slot=input-group-addon]]:py-0.5",
-  default: "[&_textarea]:min-h-24 [&_textarea]:py-2",
-  lg: "[&_textarea]:min-h-32 [&_textarea]:py-3 [&>[data-slot=input-group-addon]]:py-2",
+  xs: "has-[ui-combobox-chips]:p-px [&_textarea]:min-h-16 [&_textarea]:py-1 [&>[data-slot=input-group-addon]]:py-0",
+  sm: "has-[ui-combobox-chips]:p-[3px] [&_textarea]:min-h-20 [&_textarea]:py-1.5 [&>[data-slot=input-group-addon]]:py-0.5",
+  default:
+    "has-[ui-combobox-chips]:p-[5px] [&_textarea]:min-h-24 [&_textarea]:py-2",
+  lg: "has-[ui-combobox-chips]:p-[7px] [&_textarea]:min-h-32 [&_textarea]:py-3 [&>[data-slot=input-group-addon]]:py-2",
 };

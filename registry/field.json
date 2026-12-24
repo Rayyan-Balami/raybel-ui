@@ -1,7 +1,10 @@
 {
   "name": "field",
+  "title": "Field",
+  "description": "Connects a form control to its label, description and errors, and groups related fields.",
   "registryDependencies": [
-    "theme"
+    "theme",
+    "utils"
   ],
   "dependencies": {
     "@ui-sdk/web": "0.1.0-beta.26"
@@ -17,7 +20,7 @@
     },
     {
       "path": "components/ui/field/FieldError.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"p\"> & {\n\t/** Which validation problem this error is for. \"true\" is an error from your own code. */\n\tmatch?: string | boolean;\n\t/** Names the field when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the error to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tmatch,\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-field-error\n\tdata-slot={asChild ? undefined : \"field-error\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tmatch={match === true ? \"true\" : match === false ? undefined : match}\n\thidden={match !== true}\n\tclass={className}\n\t{...rest}\n>\n\t<slot />\n</ui-field-error>\n\n<script>\nimport \"@ui-sdk/web/field\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"p\"> & {\n\t/** Which validation problem this error is for. \"true\" is an error from your own code. */\n\tmatch?: string | boolean;\n\t/** Names the field when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the error to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tmatch,\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-field-error\n\tdata-slot={asChild ? undefined : \"field-error\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tmatch={typeof match === \"boolean\" ? String(match) : match}\n\thidden={match !== true}\n\tclass={className}\n\t{...rest}\n>\n\t<slot />\n</ui-field-error>\n\n<script>\nimport \"@ui-sdk/web/field\";\n</script>\n"
     },
     {
       "path": "components/ui/field/FieldGroup.astro",
@@ -25,7 +28,7 @@
     },
     {
       "path": "components/ui/field/FieldLabel.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"label\"> & {\n\t/** Names the field when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the label to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-field-label\n\tdata-slot={asChild ? undefined : \"field-label\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={className}\n\t{...rest}\n>\n\t<slot />\n</ui-field-label>\n\n<script>\nimport \"@ui-sdk/web/field\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"label\"> & {\n\t/** Names the field when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the label to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-field-label\n\tdata-slot={asChild ? undefined : \"field-label\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(\n\t\t\"cursor-pointer has-data-disabled:cursor-default data-disabled:cursor-default\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</ui-field-label>\n\n<script>\nimport \"@ui-sdk/web/field\";\nimport { quietLabelFocus } from \"@/lib/ui/utils\";\n\nquietLabelFocus();\n</script>\n"
     },
     {
       "path": "components/ui/field/FieldLegend.astro",

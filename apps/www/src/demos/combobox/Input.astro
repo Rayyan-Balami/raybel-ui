@@ -1,0 +1,27 @@
+---
+import Combobox from "@/components/ui/combobox/Combobox.astro";
+import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
+import ComboboxEmpty from "@/components/ui/combobox/ComboboxEmpty.astro";
+import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
+import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+---
+
+<Field class="w-full max-w-xs">
+	<FieldLabel>Framework</FieldLabel>
+	<Combobox>
+		<ComboboxInput placeholder="Search frameworks" />
+		<ComboboxContent>
+			<ComboboxList>
+				<ComboboxEmpty>No framework found.</ComboboxEmpty>
+				<ComboboxItem value="astro">Astro</ComboboxItem>
+				<ComboboxItem value="next">Next.js</ComboboxItem>
+				<ComboboxItem value="remix">Remix</ComboboxItem>
+				<ComboboxItem value="sveltekit">SvelteKit</ComboboxItem>
+				<ComboboxItem value="nuxt" disabled>Nuxt</ComboboxItem>
+			</ComboboxList>
+		</ComboboxContent>
+	</Combobox>
+</Field>

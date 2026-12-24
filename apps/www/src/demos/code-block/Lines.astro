@@ -1,0 +1,30 @@
+---
+import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
+import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
+import CodeBlockHeader from "@/components/ui/code-block/CodeBlockHeader.astro";
+import CodeBlockTitle from "@/components/ui/code-block/CodeBlockTitle.astro";
+
+const code = `const greeting = "Hello";\nconsole.log(greeting);`;
+const change = `const greeting = "Hi";\nconst greeting = "Hello";`;
+---
+
+<div class="flex w-full max-w-xl flex-col gap-4">
+	<CodeBlock>
+		<CodeBlockHeader>
+			<CodeBlockTitle>Numbered from 12, one line highlighted</CodeBlockTitle>
+		</CodeBlockHeader>
+		<CodeBlockContent
+			code={code}
+			lang="ts"
+			lineNumbers
+			startLine={12}
+			highlight={[2]}
+		/>
+	</CodeBlock>
+	<CodeBlock>
+		<CodeBlockHeader>
+			<CodeBlockTitle>A change</CodeBlockTitle>
+		</CodeBlockHeader>
+		<CodeBlockContent code={change} lang="ts" removed={[1]} added={[2]} />
+	</CodeBlock>
+</div>

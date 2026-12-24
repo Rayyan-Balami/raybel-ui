@@ -1,0 +1,24 @@
+---
+import Menu from "@/components/ui/menu/Menu.astro";
+import MenuArrow from "@/components/ui/menu/MenuArrow.astro";
+import MenuContent from "@/components/ui/menu/MenuContent.astro";
+import MenuItem from "@/components/ui/menu/MenuItem.astro";
+import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
+---
+
+{(["top", "right", "bottom", "left"] as const).map((side) => (
+	<Menu>
+		<MenuTrigger>{side}</MenuTrigger>
+		<MenuContent side={side}>
+			<MenuItem value={side}>Opens on the {side}</MenuItem>
+		</MenuContent>
+	</Menu>
+))}
+<Menu>
+	<MenuTrigger>Arrow, aligned end</MenuTrigger>
+	<MenuContent align="end" sideOffset={10}>
+		<MenuArrow slot="arrow" />
+		<MenuItem value="rename">Rename</MenuItem>
+		<MenuItem value="share">Share</MenuItem>
+	</MenuContent>
+</Menu>

@@ -1,0 +1,14 @@
+---
+import InputClear from "@/components/ui/input/InputClear.astro";
+import InputGroup from "@/components/ui/input-group/InputGroup.astro";
+import InputGroupInput from "@/components/ui/input-group/InputGroupInput.astro";
+---
+
+<InputGroup class="max-w-sm">
+	<InputGroupInput
+		type="search"
+		aria-label="Search people"
+		defaultValue="Hollis Grant"
+	/>
+	<InputClear aria-label="Clear search" />
+</InputGroup>

@@ -1,0 +1,21 @@
+---
+import Tabs from "@/components/ui/tabs/Tabs.astro";
+import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
+import TabsList from "@/components/ui/tabs/TabsList.astro";
+import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
+import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+---
+
+<Tabs defaultValue="account" class="w-full max-w-md">
+	<TabsList aria-label="Settings">
+		<TabsTab value="account" defaultSelected>Account</TabsTab>
+		<TabsTab value="password">Password</TabsTab>
+		<TabsTab value="notifications">Notifications</TabsTab>
+		<TabsIndicator />
+	</TabsList>
+	<TabsPanel value="account" defaultSelected
+		>Change your name and email.</TabsPanel
+	>
+	<TabsPanel value="password">Choose a new password.</TabsPanel>
+	<TabsPanel value="notifications">Pick what we email you about.</TabsPanel>
+</Tabs>

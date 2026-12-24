@@ -1,0 +1,27 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import ThemeToggle from "@/components/ui/theme-toggle/ThemeToggle.astro";
+---
+
+<div class="flex items-center gap-2" data-demo="theme-set">
+	<ThemeToggle aria-label="Theme, set by script too" />
+	<Button variant="outline" data-theme-choice="light">Use light</Button>
+	<Button variant="outline" data-theme-choice="dark">Use dark</Button>
+	<Button variant="outline" data-theme-choice="system">Use system</Button>
+</div>
+
+<script>
+type Toggle = HTMLElement & {
+	api?: { setTheme: (value: string) => void };
+};
+
+for (const demo of document.querySelectorAll('[data-demo="theme-set"]')) {
+	const toggle = demo.querySelector<Toggle>("rb-theme-toggle");
+	for (const button of demo.querySelectorAll<HTMLElement>(
+		"[data-theme-choice]",
+	))
+		button.addEventListener("click", () =>
+			toggle?.api?.setTheme(button.dataset.themeChoice ?? "system"),
+		);
+}
+</script>

@@ -18,7 +18,7 @@ export const listSeparatorClass = "-mx-1.5 my-1.5 h-px shrink-0 bg-border";
 export type ListItemVariant = "default" | "destructive";
 
 const listItemBase =
-  "cursor-pointer rounded-sm data-disabled:cursor-default data-disabled:opacity-40 aria-disabled:cursor-default aria-disabled:opacity-40";
+  "cursor-pointer rounded-sm py-1 data-disabled:cursor-default data-disabled:opacity-40 aria-disabled:cursor-default aria-disabled:opacity-40";
 
 const listItemVariant: Record<ListItemVariant, string> = {
   default: "",

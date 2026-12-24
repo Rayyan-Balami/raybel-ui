@@ -1,0 +1,61 @@
+---
+title: Label
+description: Names a control, and passes a press on the text to it.
+group: Forms
+---
+
+<Demo name="label/Default" />
+
+## Installation
+
+<Install item="label" />
+
+## Usage
+
+```ts
+import Label from "@/components/ui/label/Label.astro";
+```
+
+```astro
+<Label for="name">Display name</Label>
+<Input id="name" name="name" />
+```
+
+## Anatomy
+
+Label is one part. It can name native controls and custom ones such as a switch or a radio group. Inside a `Field`, use `FieldLabel`, which also links the description and errors.
+
+```txt
+Label
+└─ <ui-label>    your classes and attributes land here
+```
+
+## Examples
+
+### Other controls
+
+Point `for` at the control's id, or wrap the control in the label.
+
+<Demo name="label/Controls" />
+
+### Disabled
+
+A label dims when a `peer` checkbox or switch before it is disabled.
+
+<Demo name="label/Disabled" />
+
+## API reference
+
+<PropsTable component="label" />
+
+## Styling
+
+Pass `class` to add or override classes. The label has `data-slot="label"`. A control's own hover styles do not follow this element's hover.
+
+## Keyboard and accessibility
+
+The label names its control, unless the control has an `aria-label` or `aria-labelledby` of its own. A press does what a native label does: it toggles a checkbox or switch, focuses the checked radio of a group, and focuses anything else.
+
+## Dependencies
+
+<Dependencies item="label" />

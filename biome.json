@@ -48,16 +48,6 @@
         "indentStyle": "tab",
         "indentWidth": 2
       }
-    },
-    {
-      "includes": ["apps/www/src/pages/playground.astro"],
-      "linter": {
-        "rules": {
-          "a11y": {
-            "noLabelWithoutControl": "off"
-          }
-        }
-      }
     }
   ]
 }

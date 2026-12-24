@@ -1,0 +1,33 @@
+---
+import DatePicker from "@/components/ui/date-picker/DatePicker.astro";
+import DatePickerContent from "@/components/ui/date-picker/DatePickerContent.astro";
+import DatePickerTrigger from "@/components/ui/date-picker/DatePickerTrigger.astro";
+---
+
+<div class="flex w-full max-w-xs flex-col gap-2" data-demo="date-picker-events">
+	<DatePicker>
+		<DatePickerTrigger aria-label="Meeting day"
+			>Pick a weekday</DatePickerTrigger
+		>
+		<DatePickerContent />
+	</DatePicker>
+	<output class="text-sm text-muted-foreground">Weekends are refused.</output>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll(
+	'[data-demo="date-picker-events"]',
+)) {
+	const output = demo.querySelector("output");
+	demo
+		.querySelector("ui-date-picker")
+		?.addEventListener("valuechange", (event) => {
+			const { value } = (event as CustomEvent<{ value: string | null }>).detail;
+			const day = value ? new Date(`${value}T00:00`).getDay() : 1;
+			if (day === 0 || day === 6) {
+				event.preventDefault();
+				if (output) output.value = `${value} is a weekend.`;
+			} else if (output) output.value = value ?? "Nothing chosen.";
+		});
+}
+</script>

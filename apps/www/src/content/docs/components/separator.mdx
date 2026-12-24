@@ -1,0 +1,61 @@
+---
+title: Separator
+description: A line that divides groups of content, across or down.
+group: Display
+---
+
+<Demo name="separator/Default" />
+
+## Installation
+
+<Install item="separator" />
+
+## Usage
+
+```ts
+import Separator from "@/components/ui/separator/Separator.astro";
+```
+
+```astro
+<Separator />
+<Separator orientation="vertical" />
+```
+
+## Anatomy
+
+Separator is one part: a `ui-separator` element that carries the role and orientation.
+
+```txt
+Separator
+└─ <ui-separator>    your classes and attributes land here
+```
+
+## Examples
+
+### Vertical
+
+A vertical line takes the height of its row, so give the row a height or let its items set one. The demo above shows both directions.
+
+### Decorative
+
+When the line says nothing new, set `decorative` so screen readers skip it.
+
+<Demo name="separator/Decorative" />
+
+## API reference
+
+<PropsTable component="separator" />
+
+## Styling
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-orientation", "the separator", "Always: horizontal or vertical."],
+]} />
+
+## Keyboard and accessibility
+
+A separator is announced with its orientation and never takes focus. A decorative one is hidden from screen readers.
+
+## Dependencies
+
+<Dependencies item="separator" />

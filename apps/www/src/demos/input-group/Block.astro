@@ -1,0 +1,49 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import InputGroup from "@/components/ui/input-group/InputGroup.astro";
+import InputGroupAddon from "@/components/ui/input-group/InputGroupAddon.astro";
+import InputGroupButton from "@/components/ui/input-group/InputGroupButton.astro";
+import InputGroupInput from "@/components/ui/input-group/InputGroupInput.astro";
+import InputGroupText from "@/components/ui/input-group/InputGroupText.astro";
+import InputGroupTextarea from "@/components/ui/input-group/InputGroupTextarea.astro";
+---
+
+<div class="flex w-full max-w-sm flex-col gap-4">
+	<Field>
+		<FieldLabel>File name</FieldLabel>
+		<InputGroup>
+			<InputGroupInput placeholder="notes.md" />
+			<InputGroupAddon align="block-start" class="border-b">
+				<InputGroupText>Documents</InputGroupText>
+			</InputGroupAddon>
+		</InputGroup>
+	</Field>
+	<Field>
+		<FieldLabel>Comment</FieldLabel>
+		<InputGroup>
+			<InputGroupTextarea
+				placeholder="Write a comment..."
+				maxlength={280}
+				data-demo="input-group-comment"
+			/>
+			<InputGroupAddon align="block-end" class="border-t">
+				<InputGroupText data-demo="input-group-count">0/280</InputGroupText>
+				<InputGroupButton class="ml-auto">Post</InputGroupButton>
+			</InputGroupAddon>
+		</InputGroup>
+	</Field>
+</div>
+
+<script>
+for (const textarea of document.querySelectorAll<HTMLTextAreaElement>(
+	'[data-demo="input-group-comment"]',
+)) {
+	const count = textarea
+		.closest("ui-input-group")
+		?.querySelector('[data-demo="input-group-count"]');
+	textarea.addEventListener("input", () => {
+		if (count) count.textContent = `${textarea.value.length}/280`;
+	});
+}
+</script>

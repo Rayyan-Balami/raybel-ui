@@ -1,0 +1,25 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Tooltip from "@/components/ui/tooltip/Tooltip.astro";
+import TooltipContent from "@/components/ui/tooltip/TooltipContent.astro";
+import TooltipTrigger from "@/components/ui/tooltip/TooltipTrigger.astro";
+---
+
+{(["top", "right", "bottom", "left"] as const).map((side) => (
+	<Tooltip>
+		<TooltipTrigger>
+			<Button variant="secondary">{side}</Button>
+		</TooltipTrigger>
+		<TooltipContent side={side}>On the {side}</TooltipContent>
+	</Tooltip>
+))}
+{(["start", "end"] as const).map((align) => (
+	<Tooltip>
+		<TooltipTrigger>
+			<Button variant="secondary">Align {align}</Button>
+		</TooltipTrigger>
+		<TooltipContent side="bottom" align={align} sideOffset={12}>
+			{align}, 12px away
+		</TooltipContent>
+	</Tooltip>
+))}

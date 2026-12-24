@@ -1,0 +1,36 @@
+---
+import Accordion from "@/components/ui/accordion/Accordion.astro";
+import AccordionHeader from "@/components/ui/accordion/AccordionHeader.astro";
+import AccordionItem from "@/components/ui/accordion/AccordionItem.astro";
+import AccordionPanel from "@/components/ui/accordion/AccordionPanel.astro";
+import AccordionTrigger from "@/components/ui/accordion/AccordionTrigger.astro";
+---
+
+<div class="w-full max-w-md">
+	<Accordion defaultValue="framework">
+		<AccordionItem value="framework">
+			<AccordionHeader as="h2">
+				<AccordionTrigger>Does it work without a framework?</AccordionTrigger>
+			</AccordionHeader>
+			<AccordionPanel defaultOpen>
+				Yes. Every component is a plain .astro file with a small script.
+			</AccordionPanel>
+		</AccordionItem>
+		<AccordionItem value="styles">
+			<AccordionHeader as="h2">
+				<AccordionTrigger>Can I change the styles?</AccordionTrigger>
+			</AccordionHeader>
+			<AccordionPanel>
+				The code is copied into your project, so edit the classes freely.
+			</AccordionPanel>
+		</AccordionItem>
+		<AccordionItem value="license">
+			<AccordionHeader as="h2">
+				<AccordionTrigger>What is the license?</AccordionTrigger>
+			</AccordionHeader>
+			<AccordionPanel>
+				MIT. Use it in personal and commercial projects.
+			</AccordionPanel>
+		</AccordionItem>
+	</Accordion>
+</div>

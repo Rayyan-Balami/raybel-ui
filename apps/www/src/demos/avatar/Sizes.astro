@@ -1,0 +1,27 @@
+---
+import Avatar from "@/components/ui/avatar/Avatar.astro";
+import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
+import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+---
+
+{(["xs", "sm", "default", "lg"] as const).map((size) => (
+	<div class="flex flex-col items-center gap-2">
+		<Avatar size={size}>
+			<AvatarImage src="/avatar-demo.svg" alt="Avery Lane" />
+			<AvatarFallback>AL</AvatarFallback>
+		</Avatar>
+		<Avatar size={size}>
+			<AvatarFallback>
+				<span aria-hidden="true">AL</span>
+				<span class="sr-only">Avery Lane</span>
+			</AvatarFallback>
+		</Avatar>
+		<Avatar size={size}>
+			<AvatarFallback>
+				<Icon name="user" aria-label="Guest" />
+			</AvatarFallback>
+		</Avatar>
+		<span class="text-xs text-muted-foreground">{size}</span>
+	</div>
+))}

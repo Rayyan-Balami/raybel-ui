@@ -1,0 +1,24 @@
+---
+import Badge from "@/components/ui/badge/Badge.astro";
+import Button from "@/components/ui/button/Button.astro";
+import Card from "@/components/ui/card/Card.astro";
+import CardAction from "@/components/ui/card/CardAction.astro";
+import CardContent from "@/components/ui/card/CardContent.astro";
+import CardDescription from "@/components/ui/card/CardDescription.astro";
+import CardFooter from "@/components/ui/card/CardFooter.astro";
+import CardHeader from "@/components/ui/card/CardHeader.astro";
+import CardTitle from "@/components/ui/card/CardTitle.astro";
+---
+
+<Card class="w-full max-w-sm border">
+	<CardHeader>
+		<CardTitle><h2>Team plan</h2></CardTitle>
+		<CardDescription>Billed every month.</CardDescription>
+		<CardAction><Badge variant="secondary">Current</Badge></CardAction>
+	</CardHeader>
+	<CardContent>Five seats, unlimited projects.</CardContent>
+	<CardFooter>
+		<Button size="sm">Upgrade</Button>
+		<Button size="sm" variant="outline">Compare plans</Button>
+	</CardFooter>
+</Card>

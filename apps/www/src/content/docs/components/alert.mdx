@@ -1,0 +1,68 @@
+---
+title: Alert
+description: A message that stands out on the page, with an icon and actions if you need them.
+group: Feedback
+---
+
+<Demo name="alert/Default" />
+
+## Installation
+
+<Install item="alert" />
+
+## Usage
+
+```ts
+import Alert from "@/components/ui/alert/Alert.astro";
+import AlertDescription from "@/components/ui/alert/AlertDescription.astro";
+import AlertTitle from "@/components/ui/alert/AlertTitle.astro";
+```
+
+```astro
+<Alert>
+  <AlertTitle>A new version is out</AlertTitle>
+  <AlertDescription>Reload when you finish editing.</AlertDescription>
+</Alert>
+```
+
+## Anatomy
+
+```txt
+Alert
+├─ Icon                optional, placed first
+├─ AlertTitle
+├─ AlertDescription
+└─ AlertAction         buttons or links
+```
+
+## Examples
+
+### Destructive
+
+<Demo name="alert/Destructive" />
+
+### Actions
+
+<Demo name="alert/Action" />
+
+### Without an icon
+
+An icon placed first gets its own column. Without one the text takes the full width.
+
+<Demo name="alert/Plain" />
+
+## API reference
+
+<PropsTable component="alert" />
+
+## Styling
+
+Pass `class` to any part. Each part has a `data-slot`, such as `alert-title`.
+
+## Keyboard and accessibility
+
+The box has the `alert` role, so screen readers announce it at once when you add it to the page. For a message that can wait, pass `role="status"`. The alert never takes focus.
+
+## Dependencies
+
+<Dependencies item="alert" />

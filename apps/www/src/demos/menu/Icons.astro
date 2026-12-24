@@ -1,0 +1,38 @@
+---
+import Icon from "@/components/ui/icon/Icon.astro";
+import Menu from "@/components/ui/menu/Menu.astro";
+import MenuContent from "@/components/ui/menu/MenuContent.astro";
+import MenuGroup from "@/components/ui/menu/MenuGroup.astro";
+import MenuGroupLabel from "@/components/ui/menu/MenuGroupLabel.astro";
+import MenuItem from "@/components/ui/menu/MenuItem.astro";
+import MenuItemIcon from "@/components/ui/menu/MenuItemIcon.astro";
+import MenuSeparator from "@/components/ui/menu/MenuSeparator.astro";
+import MenuShortcut from "@/components/ui/menu/MenuShortcut.astro";
+import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
+---
+
+<Menu>
+	<MenuTrigger>File</MenuTrigger>
+	<MenuContent class="min-w-56">
+		<MenuGroup>
+			<MenuGroupLabel>File</MenuGroupLabel>
+			<MenuItem value="new" shortcut="mod+n">
+				<MenuItemIcon><Icon name="plus" /></MenuItemIcon>
+				New
+			</MenuItem>
+			<MenuItem value="copy" shortcut="mod+d">
+				<MenuItemIcon><Icon name="copy" /></MenuItemIcon>
+				Duplicate
+			</MenuItem>
+			<MenuItem value="share">
+				<MenuItemIcon><Icon name="share" /></MenuItemIcon>
+				Share
+				<MenuShortcut>Soon</MenuShortcut>
+			</MenuItem>
+		</MenuGroup>
+		<MenuSeparator />
+		<MenuItem asChild value="home">
+			<a href="/">Open the home page</a>
+		</MenuItem>
+	</MenuContent>
+</Menu>

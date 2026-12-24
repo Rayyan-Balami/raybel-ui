@@ -1,0 +1,46 @@
+---
+import Icon from "@/components/ui/icon/Icon.astro";
+import Popover from "@/components/ui/popover/Popover.astro";
+import PopoverContent from "@/components/ui/popover/PopoverContent.astro";
+import PopoverTrigger from "@/components/ui/popover/PopoverTrigger.astro";
+
+const variants = [
+	["default", "Default"],
+	["brand", "Brand"],
+	["secondary", "Secondary"],
+	["secondary-outline", "Secondary outline"],
+	["outline", "Outline"],
+	["card", "Card"],
+	["link", "Link"],
+	["ghost", "Ghost"],
+	["ghost-strong", "Ghost strong"],
+	["destructive", "Destructive"],
+] as const;
+---
+
+{variants.map(([variant, label]) => (
+	<Popover>
+		<PopoverTrigger variant={variant}>{label}</PopoverTrigger>
+		<PopoverContent aria-label={label} class="w-44">
+			{label} popover.
+		</PopoverContent>
+	</Popover>
+))}
+<Popover>
+	<PopoverTrigger size="sm">Small</PopoverTrigger>
+	<PopoverContent aria-label="Small" class="w-44"
+		>Small trigger.</PopoverContent
+	>
+</Popover>
+<Popover>
+	<PopoverTrigger size="icon" aria-label="Details">
+		<Icon name="info" />
+	</PopoverTrigger>
+	<PopoverContent aria-label="Details" class="w-44"
+		>Icon trigger.</PopoverContent
+	>
+</Popover>
+<Popover>
+	<PopoverTrigger disabled>Disabled</PopoverTrigger>
+	<PopoverContent aria-label="Disabled">Never opens.</PopoverContent>
+</Popover>

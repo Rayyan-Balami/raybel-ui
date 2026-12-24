@@ -1,0 +1,84 @@
+---
+title: Theme toggle
+description: A menu that switches between light, dark and the system theme, and remembers the choice.
+group: Actions
+---
+
+<Demo name="theme-toggle/Default" />
+
+## Installation
+
+<Install item="theme-toggle" />
+
+## Usage
+
+Put `ThemeToggleScript` in the `head` of your layout. It applies the theme before the page is painted. Then place the toggle anywhere.
+
+```astro
+---
+import ThemeToggle from "@/components/ui/theme-toggle/ThemeToggle.astro";
+import ThemeToggleScript from "@/components/ui/theme-toggle/ThemeToggleScript.astro";
+---
+
+<html lang="en">
+  <head>
+    <ThemeToggleScript />
+  </head>
+  <body>
+    <ThemeToggle />
+  </body>
+</html>
+```
+
+## Anatomy
+
+```txt
+ThemeToggleScript        in the head, puts the dark class on the html element
+ThemeToggle
+└─ <rb-theme-toggle>
+   └─ Menu
+      ├─ MenuTrigger     sun or moon, your classes and attributes land here
+      └─ MenuContent     Light, Dark and System radio items
+```
+
+## Examples
+
+### Variants and sizes
+
+It is an outline icon button by default. Every toggle on a page shares one choice.
+
+<Demo name="theme-toggle/Variants" />
+
+### Setting the theme from a script
+
+Call `api.setTheme` on an `rb-theme-toggle` element with "light", "dark" or "system".
+
+<Demo name="theme-toggle/Script" />
+
+## API reference
+
+<PropsTable component="theme-toggle" />
+
+## Styling
+
+The choice is saved in local storage under `theme`. While the page is dark, the `html` element has the `dark` class. With "system" it follows the device setting.
+
+## Keyboard and accessibility
+
+The trigger is named "Toggle theme" unless you pass `aria-label`. The choices are radio items in a menu.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Enter or Space", "Opens the menu, or chooses the highlighted theme."],
+  ["Arrow keys", "Moves through the choices."],
+  ["Escape", "Closes the menu."],
+]} />
+
+## Events
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["theme-change", "none", "The choice changes. Listen on window."],
+]} />
+
+## Dependencies
+
+<Dependencies item="theme-toggle" />

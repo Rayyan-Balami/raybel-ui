@@ -1,5 +1,7 @@
 {
   "name": "copy-button",
+  "title": "Copy button",
+  "description": "Copies a piece of text to the clipboard and shows that it worked.",
   "registryDependencies": [
     "button",
     "icon",
@@ -12,7 +14,7 @@
   "files": [
     {
       "path": "components/ui/copy-button/CopyButton.astro",
-      "content": "---\nimport type { ComponentProps } from \"astro/types\";\nimport Button from \"@/components/ui/button/Button.astro\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\n\ntype Props = ComponentProps<typeof Button> & {\n\t/** The text to copy. */\n\tvalue: string;\n\t/** What a screen reader says before copying. Defaults to \"Copy\". */\n\tlabel?: string;\n};\n\nconst {\n\tvalue,\n\tlabel = \"Copy\",\n\tvariant = \"ghost\",\n\tsize = \"icon-xs\",\n\t...rest\n} = Astro.props;\n---\n\n<rb-copy-button data-slot=\"copy-button\" text={value} class=\"contents\">\n\t<Button {...rest} variant={variant} size={size} aria-label={label}>\n\t\t<slot>\n\t\t\t<Icon name=\"copy\" class=\"in-data-copied:hidden\" />\n\t\t\t<Icon name=\"check\" class=\"hidden in-data-copied:block\" />\n\t\t</slot>\n\t</Button>\n</rb-copy-button>\n\n<script>\nimport \"./copy-button\";\n</script>\n"
+      "content": "---\nimport type { ComponentProps } from \"astro/types\";\nimport Button from \"@/components/ui/button/Button.astro\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\n\ntype Props = ComponentProps<typeof Button> & {\n\t/** The text to copy. */\n\tvalue: string;\n\t/** What a screen reader says before copying. Defaults to \"Copy\", or to the slot's own text. */\n\tlabel?: string;\n};\n\n// Text in the slot already names the button, and a different name would hide it from voice control.\nconst text = (await Astro.slots.render(\"default\"))\n\t?.replace(/<[^>]*>/g, \"\")\n\t.trim();\n\nconst {\n\tvalue,\n\tlabel,\n\t\"aria-label\": ariaLabel = label ?? (text ? undefined : \"Copy\"),\n\tvariant = \"ghost\",\n\tsize = \"icon-xs\",\n\t...rest\n} = Astro.props;\n---\n\n<rb-copy-button data-slot=\"copy-button\" text={value} class=\"contents\">\n\t<Button {...rest} variant={variant} size={size} aria-label={ariaLabel}>\n\t\t<slot>\n\t\t\t<Icon name=\"copy\" class=\"in-data-copied:hidden\" />\n\t\t\t<Icon name=\"check\" class=\"hidden in-data-copied:block\" />\n\t\t</slot>\n\t</Button>\n</rb-copy-button>\n\n<script>\nimport \"./copy-button\";\n</script>\n"
     },
     {
       "path": "components/ui/copy-button/copy-button.ts",

@@ -20,3 +20,24 @@ const here = Astro.url.pathname.replace(/(.)\/$/, "$1");
 		</div>
 	))}
 </nav>
+
+<script is:inline>
+// Each page is a new document, so the list's place is carried over. It runs before first paint.
+{
+	const list = document.currentScript.closest("aside");
+	if (list) {
+		list.scrollTop = Number(sessionStorage.getItem("sidebar-scroll"));
+		// Arriving from search or a link, the current page may be out of view.
+		const current = list.querySelector("[aria-current=page]");
+		if (current) {
+			const view = list.getBoundingClientRect();
+			const at = current.getBoundingClientRect();
+			if (at.top < view.top || at.bottom > view.bottom)
+				list.scrollTop += at.top - view.top - view.height / 2;
+		}
+		addEventListener("pagehide", () =>
+			sessionStorage.setItem("sidebar-scroll", list.scrollTop),
+		);
+	}
+}
+</script>

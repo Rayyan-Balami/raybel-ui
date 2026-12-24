@@ -1,0 +1,21 @@
+---
+import Tabs from "@/components/ui/tabs/Tabs.astro";
+import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
+import TabsList from "@/components/ui/tabs/TabsList.astro";
+import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
+import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+---
+
+<Tabs defaultValue="overview" class="w-full max-w-sm">
+	<TabsList aria-label="Project">
+		<TabsTab value="overview" defaultSelected>Overview</TabsTab>
+		<TabsTab value="billing" disabled>Billing</TabsTab>
+		<TabsTab value="members">Members</TabsTab>
+		<TabsIndicator />
+	</TabsList>
+	<TabsPanel value="overview" defaultSelected
+		>Billing is not open yet.</TabsPanel
+	>
+	<TabsPanel value="billing">Plan and invoices.</TabsPanel>
+	<TabsPanel value="members">Three people can edit.</TabsPanel>
+</Tabs>

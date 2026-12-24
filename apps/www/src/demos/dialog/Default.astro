@@ -1,0 +1,33 @@
+---
+import Dialog from "@/components/ui/dialog/Dialog.astro";
+import DialogBackdrop from "@/components/ui/dialog/DialogBackdrop.astro";
+import DialogClose from "@/components/ui/dialog/DialogClose.astro";
+import DialogContent from "@/components/ui/dialog/DialogContent.astro";
+import DialogDescription from "@/components/ui/dialog/DialogDescription.astro";
+import DialogFooter from "@/components/ui/dialog/DialogFooter.astro";
+import DialogHeader from "@/components/ui/dialog/DialogHeader.astro";
+import DialogTitle from "@/components/ui/dialog/DialogTitle.astro";
+import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Input from "@/components/ui/input/Input.astro";
+---
+
+<Dialog>
+	<DialogTrigger>Edit profile</DialogTrigger>
+	<DialogBackdrop />
+	<DialogContent>
+		<DialogHeader>
+			<DialogTitle>Edit profile</DialogTitle>
+			<DialogDescription>Update the name other people see.</DialogDescription>
+		</DialogHeader>
+		<Field>
+			<FieldLabel>Display name</FieldLabel>
+			<Input name="dialog-display-name" placeholder="Satish" />
+		</Field>
+		<DialogFooter>
+			<DialogClose>Cancel</DialogClose>
+			<DialogClose variant="default">Save</DialogClose>
+		</DialogFooter>
+	</DialogContent>
+</Dialog>

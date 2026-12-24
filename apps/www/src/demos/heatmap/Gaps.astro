@@ -1,0 +1,21 @@
+---
+import Heatmap from "@/components/ui/heatmap/Heatmap.astro";
+
+// Five working days per column. The first two days of the month are missing.
+const values = [
+	null,
+	null,
+	...Array.from({ length: 43 }, (_, i) => ({
+		value: (i * 4) % 10,
+		label: `${(i * 4) % 10} tickets closed on working day ${i + 1}`,
+	})),
+];
+---
+
+<Heatmap
+	interactive
+	rows={5}
+	size="lg"
+	aria-label="Tickets closed per working day"
+	values={values}
+/>

@@ -1,0 +1,36 @@
+---
+import Menu from "@/components/ui/menu/Menu.astro";
+import MenuContent from "@/components/ui/menu/MenuContent.astro";
+import MenuItem from "@/components/ui/menu/MenuItem.astro";
+import MenuSub from "@/components/ui/menu/MenuSub.astro";
+import MenuSubContent from "@/components/ui/menu/MenuSubContent.astro";
+import MenuSubTrigger from "@/components/ui/menu/MenuSubTrigger.astro";
+import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
+---
+
+<Menu loop>
+	<MenuTrigger>Document</MenuTrigger>
+	<MenuContent>
+		<MenuItem value="rename">Rename</MenuItem>
+		<MenuSub>
+			<MenuSubTrigger>Share</MenuSubTrigger>
+			<MenuSubContent>
+				<MenuItem value="email">Email</MenuItem>
+				<MenuItem value="messages">Messages</MenuItem>
+				<MenuSub>
+					<MenuSubTrigger>More</MenuSubTrigger>
+					<MenuSubContent>
+						<MenuItem value="copy-link">Copy link</MenuItem>
+						<MenuItem value="embed">Embed</MenuItem>
+					</MenuSubContent>
+				</MenuSub>
+			</MenuSubContent>
+		</MenuSub>
+		<MenuSub>
+			<MenuSubTrigger disabled>Export</MenuSubTrigger>
+			<MenuSubContent>
+				<MenuItem value="pdf">PDF</MenuItem>
+			</MenuSubContent>
+		</MenuSub>
+	</MenuContent>
+</Menu>

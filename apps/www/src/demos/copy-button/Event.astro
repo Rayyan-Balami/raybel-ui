@@ -1,0 +1,23 @@
+---
+import CopyButton from "@/components/ui/copy-button/CopyButton.astro";
+---
+
+<div class="flex items-center gap-2" data-demo="copy-event">
+	<CopyButton
+		value="SAVE20"
+		label="Copy discount code"
+		variant="outline"
+		size="icon"
+	/>
+	<output class="text-sm text-muted-foreground">Nothing copied yet.</output>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll('[data-demo="copy-event"]')) {
+	const output = demo.querySelector("output");
+	demo.querySelector("rb-copy-button")?.addEventListener("copy", (event) => {
+		if (output && event instanceof CustomEvent)
+			output.textContent = `Copied ${event.detail.value}`;
+	});
+}
+</script>

@@ -1,0 +1,25 @@
+---
+import Avatar from "@/components/ui/avatar/Avatar.astro";
+import AvatarBadge from "@/components/ui/avatar/AvatarBadge.astro";
+import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
+import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+---
+
+{(["xs", "sm", "default", "lg"] as const).map((size) => (
+	<Avatar size={size}>
+		<AvatarImage src="/avatar-demo.svg" alt="Avery Lane" />
+		<AvatarFallback>AL</AvatarFallback>
+		<AvatarBadge>
+			<span class="sr-only">Online</span>
+		</AvatarBadge>
+	</Avatar>
+))}
+<Avatar size="lg">
+	<AvatarImage src="/avatar-demo.svg" alt="Avery Lane" />
+	<AvatarFallback>AL</AvatarFallback>
+	<AvatarBadge>
+		<Icon name="check" />
+		<span class="sr-only">Verified</span>
+	</AvatarBadge>
+</Avatar>

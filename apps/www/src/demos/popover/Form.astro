@@ -1,0 +1,25 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Input from "@/components/ui/input/Input.astro";
+import Popover from "@/components/ui/popover/Popover.astro";
+import PopoverClose from "@/components/ui/popover/PopoverClose.astro";
+import PopoverContent from "@/components/ui/popover/PopoverContent.astro";
+import PopoverTitle from "@/components/ui/popover/PopoverTitle.astro";
+import PopoverTrigger from "@/components/ui/popover/PopoverTrigger.astro";
+---
+
+<Popover modal>
+	<PopoverTrigger>Rename</PopoverTrigger>
+	<PopoverContent>
+		<PopoverTitle>Rename project</PopoverTitle>
+		<Field>
+			<FieldLabel>Project name</FieldLabel>
+			<Input name="popover-project-name" defaultValue="raybel-ui" />
+		</Field>
+		<div class="flex gap-2">
+			<PopoverClose variant="default">Save</PopoverClose>
+			<PopoverClose>Cancel</PopoverClose>
+		</div>
+	</PopoverContent>
+</Popover>

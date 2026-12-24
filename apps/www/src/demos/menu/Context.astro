@@ -1,0 +1,20 @@
+---
+import Menu from "@/components/ui/menu/Menu.astro";
+import MenuContent from "@/components/ui/menu/MenuContent.astro";
+import MenuContextTrigger from "@/components/ui/menu/MenuContextTrigger.astro";
+import MenuItem from "@/components/ui/menu/MenuItem.astro";
+---
+
+<Menu>
+	<MenuContextTrigger
+		tabindex="0"
+		class="flex h-32 w-full max-w-sm items-center justify-center rounded-md border border-dashed text-sm text-muted-foreground select-none"
+	>
+		Right-click or long-press here
+	</MenuContextTrigger>
+	<MenuContent>
+		<MenuItem value="back">Back</MenuItem>
+		<MenuItem value="forward" disabled>Forward</MenuItem>
+		<MenuItem value="reload">Reload</MenuItem>
+	</MenuContent>
+</Menu>

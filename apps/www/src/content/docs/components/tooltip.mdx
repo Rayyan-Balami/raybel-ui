@@ -1,0 +1,113 @@
+---
+title: Tooltip
+description: A short hint that shows when a control is hovered or focused.
+group: Overlays
+---
+
+<Demo name="tooltip/Default" />
+
+## Installation
+
+<Install item="tooltip" />
+
+## Usage
+
+```ts
+import Tooltip from "@/components/ui/tooltip/Tooltip.astro";
+import TooltipContent from "@/components/ui/tooltip/TooltipContent.astro";
+import TooltipTrigger from "@/components/ui/tooltip/TooltipTrigger.astro";
+import Button from "@/components/ui/button/Button.astro";
+```
+
+```astro
+<Tooltip>
+  <TooltipTrigger>
+    <Button variant="secondary">Copy link</Button>
+  </TooltipTrigger>
+  <TooltipContent>Copy the link to this page</TooltipContent>
+</Tooltip>
+```
+
+`TooltipTrigger` wraps your own button or link.
+
+## Anatomy
+
+```txt
+Tooltip                     holds the open state
+├─ TooltipTrigger           wraps the control
+└─ TooltipContent           the hint
+   ├─ TooltipArrow          points at the control
+   └─ TooltipShortcut       shows keys
+```
+
+## Examples
+
+### Sides and alignment
+
+<Demo name="tooltip/Sides" />
+
+### Arrow
+
+<Demo name="tooltip/Arrow" />
+
+### Shortcut
+
+`shortcut` on `Tooltip` shows the keys in `TooltipShortcut`. Your app handles the key press.
+
+<Demo name="tooltip/Shortcut" />
+
+### Delay
+
+<Demo name="tooltip/Delay" />
+
+### Icon buttons
+
+A button with no name of its own takes the tooltip's text as its name. Any other gets it as a description, and `type` sets this by hand. Still give an icon button an `aria-label`. Touch screens have no hover, so use `toggleable` for an info button whose only job is the tip.
+
+<Demo name="tooltip/Icon" />
+
+### Disabled and pressed
+
+A disabled button cannot take focus, so use `aria-disabled` when the tooltip explains why, and ignore presses yourself. Pressing closes a tooltip unless `closeOnPress` is false.
+
+<Demo name="tooltip/States" />
+
+## API reference
+
+<PropsTable component="tooltip" />
+
+## Styling
+
+Pass `class` to any part. The content has `data-slot="tooltip-content"` and these attributes:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-open", "content, arrow", "While the hint is open."],
+  ["data-side", "content, arrow", "The side it opened on."],
+  ["data-align", "content, arrow", "How it lines up with the control."],
+  ["data-starting-style", "content", "On the first frame, to animate from."],
+  ["data-ending-style", "content", "While it animates out."],
+  ["data-instant", "content", "While it should appear without motion."],
+]} />
+
+## Keyboard and accessibility
+
+The tooltip names or describes its control. It never takes focus, so do not put buttons or links in it, and do not hide anything important there.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Tab", "Focusing the control shows the hint at once. Moving away hides it."],
+  ["Escape", "Hides the hint and keeps focus on the control."],
+  ["Enter or Space", "Presses the control and hides the hint. On a toggleable one, shows and hides it."],
+]} />
+
+## Events
+
+Listen on the `ui-tooltip` element. Call `preventDefault()` on `openchange` to refuse it.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["openchange", "value, reason", "The tooltip is about to open or close."],
+  ["openchangecomplete", "value", "It has finished opening or closing."],
+]} />
+
+## Dependencies
+
+<Dependencies item="tooltip" />

@@ -1,0 +1,68 @@
+---
+title: Empty
+description: What a list or page shows when there is nothing in it yet.
+group: Feedback
+---
+
+<Demo name="empty/Default" />
+
+## Installation
+
+<Install item="empty" />
+
+## Usage
+
+```ts
+import Empty from "@/components/ui/empty/Empty.astro";
+import EmptyDescription from "@/components/ui/empty/EmptyDescription.astro";
+import EmptyHeader from "@/components/ui/empty/EmptyHeader.astro";
+import EmptyTitle from "@/components/ui/empty/EmptyTitle.astro";
+```
+
+```astro
+<Empty>
+  <EmptyHeader>
+    <EmptyTitle>No projects yet</EmptyTitle>
+    <EmptyDescription>Create a project to see it here.</EmptyDescription>
+  </EmptyHeader>
+</Empty>
+```
+
+## Anatomy
+
+```txt
+Empty
+├─ EmptyHeader
+│  ├─ EmptyMedia          an icon, avatar or picture
+│  ├─ EmptyTitle
+│  └─ EmptyDescription    a paragraph
+└─ EmptyContent           the next step, such as a button
+```
+
+## Examples
+
+### Avatar
+
+The `default` media variant leaves its content as it is. The `icon` variant, shown above, puts it in a tile.
+
+<Demo name="empty/Avatar" />
+
+### Without a border
+
+<Demo name="empty/Borderless" />
+
+## API reference
+
+<PropsTable component="empty" />
+
+## Styling
+
+Pass `class` to any part. Each part has a `data-slot`, such as `empty-title`.
+
+## Keyboard and accessibility
+
+The title is not a heading on its own. Put a heading element inside it if the page needs one. If the empty state appears after a search, announce the result from your own live region.
+
+## Dependencies
+
+<Dependencies item="empty" />

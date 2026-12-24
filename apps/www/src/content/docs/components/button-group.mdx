@@ -1,0 +1,83 @@
+---
+title: Button group
+description: Joins related buttons, text and fields into one control, across or down.
+group: Actions
+---
+
+<Demo name="button-group/Default" />
+
+## Installation
+
+<Install item="button-group" />
+
+## Usage
+
+```ts
+import Button from "@/components/ui/button/Button.astro";
+import ButtonGroup from "@/components/ui/button-group/ButtonGroup.astro";
+```
+
+```astro
+<ButtonGroup aria-label="View">
+  <Button variant="outline">Day</Button>
+  <Button variant="outline">Week</Button>
+</ButtonGroup>
+```
+
+## Anatomy
+
+```txt
+ButtonGroup                  role="group", holds the controls
+├─ ButtonGroupText           fixed text joined to the controls
+├─ Button                    or an input, a link or a menu trigger
+└─ ButtonGroupSeparator      a line between filled buttons
+```
+
+The group squares the corners where two controls meet and shares their border.
+
+## Examples
+
+### Vertical
+
+<Demo name="button-group/Vertical" />
+
+### Sizes
+
+The group has no size of its own. Give every button in it the same `size`.
+
+<Demo name="button-group/Sizes" />
+
+### Separator
+
+Filled buttons have no visible border between them, so put a `ButtonGroupSeparator` there. It turns with the group. The first group is a split button with a menu.
+
+<Demo name="button-group/Separator" />
+
+### Text and input
+
+<Demo name="button-group/Text" />
+
+## API reference
+
+<PropsTable component="button-group" />
+
+## Styling
+
+Pass `class` to any part.
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-orientation", "the group", "Always: horizontal or vertical."],
+]} />
+
+## Keyboard and accessibility
+
+The group has the group role. Name it with `aria-label` or `aria-labelledby`. Each control keeps its own tab stop.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Tab", "Moves to the next control."],
+  ["Enter or Space", "Presses the focused button."],
+]} />
+
+## Dependencies
+
+<Dependencies item="button-group" />

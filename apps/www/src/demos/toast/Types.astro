@@ -1,0 +1,28 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+---
+
+{(["success", "info", "warning", "error"] as const).map((type) => (
+	<Button variant="secondary" data-demo-toast-type={type} class="capitalize">
+		{type}
+	</Button>
+))}
+
+<script>
+import { type ToastOptions, toast } from "@/components/ui/toast/toast";
+
+const messages: Record<string, ToastOptions> = {
+	success: { title: "Changes saved", description: "Your deployment is live." },
+	info: { title: "Update ready", description: "Reload when you finish." },
+	warning: { title: "Storage almost full", description: "92% is in use." },
+	error: { title: "Could not save", description: "Check your connection." },
+};
+for (const button of document.querySelectorAll<HTMLElement>(
+	"[data-demo-toast-type]",
+)) {
+	const type = button.dataset.demoToastType as ToastOptions["type"] & string;
+	button.addEventListener("click", () =>
+		toast({ type, ...messages[type] } as Parameters<typeof toast>[0]),
+	);
+}
+</script>

@@ -1,0 +1,35 @@
+---
+import Heatmap from "@/components/ui/heatmap/Heatmap.astro";
+import HeatmapLegend from "@/components/ui/heatmap/HeatmapLegend.astro";
+
+const values = Array.from({ length: 16 * 7 }, (_, i) => (i * 3) % 8);
+---
+
+<div
+	class="flex max-w-full flex-col items-center gap-3"
+	data-demo="heatmap-events"
+>
+	<Heatmap
+		interactive
+		aria-label="Sign ups per day over 16 weeks"
+		values={values}
+	>
+		<HeatmapLegend slot="legend" class="self-end" />
+	</Heatmap>
+	<p class="text-sm text-muted-foreground" aria-live="polite">
+		No level pinned.
+	</p>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll('[data-demo="heatmap-events"]'))
+	demo
+		.querySelector("rb-heatmap")
+		?.addEventListener("pinnedchange", (event) => {
+			const { value } = (event as CustomEvent<{ value: number | null }>).detail;
+			const output = demo.querySelector("p");
+			if (output)
+				output.textContent =
+					value === null ? "No level pinned." : `Level ${value} pinned.`;
+		});
+</script>

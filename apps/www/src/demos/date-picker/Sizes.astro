@@ -1,0 +1,24 @@
+---
+import DatePicker from "@/components/ui/date-picker/DatePicker.astro";
+import DatePickerContent from "@/components/ui/date-picker/DatePickerContent.astro";
+import DatePickerTrigger from "@/components/ui/date-picker/DatePickerTrigger.astro";
+---
+
+<div class="flex w-full max-w-xs flex-col gap-3">
+	{(["xs", "sm", "default", "lg"] as const).map((size) => (
+		<DatePicker>
+			<DatePickerTrigger size={size} aria-label={`Date, ${size}`}>
+				Pick a date, {size}
+			</DatePickerTrigger>
+			<DatePickerContent />
+		</DatePicker>
+	))}
+	<div class="flex items-center gap-3">
+		{(["icon-xs", "icon-sm", "icon", "icon-lg"] as const).map((size) => (
+			<DatePicker>
+				<DatePickerTrigger size={size} aria-label={`Choose date, ${size}`} />
+				<DatePickerContent />
+			</DatePicker>
+		))}
+	</div>
+</div>

@@ -1,0 +1,156 @@
+---
+title: Select
+description: Chooses one value or several from a popup list, with search, groups and form support.
+group: Forms
+---
+
+<Demo name="select/Default" />
+
+## Installation
+
+<Install item="select" />
+
+## Usage
+
+```ts
+import Select from "@/components/ui/select/Select.astro";
+import SelectContent from "@/components/ui/select/SelectContent.astro";
+import SelectItem from "@/components/ui/select/SelectItem.astro";
+import SelectList from "@/components/ui/select/SelectList.astro";
+import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
+import SelectValue from "@/components/ui/select/SelectValue.astro";
+```
+
+```astro
+<Select name="role" placeholder="Choose a role">
+  <SelectTrigger aria-label="Role">
+    <SelectValue />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectList>
+      <SelectItem value="admin">Admin</SelectItem>
+      <SelectItem value="editor">Editor</SelectItem>
+    </SelectList>
+  </SelectContent>
+</Select>
+```
+
+## Anatomy
+
+```txt
+Select                    holds the value and the open state
+├─ SelectLabel            names the trigger outside a Field
+├─ SelectTrigger
+│  ├─ SelectValueIcon     the chosen item's icon
+│  └─ SelectValue         the chosen label, or the placeholder
+├─ SelectClear            back to nothing chosen
+└─ SelectContent          the popup
+   ├─ SelectInput         search field
+   ├─ SelectEmpty         shown when nothing matches
+   ├─ SelectStatus        loading and result counts
+   ├─ SelectList          the scrolling list
+   │  ├─ SelectScrollUpArrow
+   │  ├─ SelectSelectAll
+   │  ├─ SelectGroup
+   │  │  ├─ SelectGroupLabel
+   │  │  └─ SelectItem
+   │  │     ├─ SelectItemIcon
+   │  │     ├─ SelectItemText
+   │  │     └─ SelectItemIndicator
+   │  ├─ SelectSeparator
+   │  └─ SelectScrollDownArrow
+   ├─ SelectViewport      wraps the content when it presents as a sheet
+   └─ SelectArrow         points at the trigger
+```
+
+`SelectItem` adds its own `SelectItemText` and `SelectItemIndicator`. Use `asChild` to write them yourself.
+
+## Examples
+
+### Groups
+
+<Demo name="select/Groups" />
+
+### Sizes
+
+The trigger takes the same sizes as the other form fields.
+
+<Demo name="select/Sizes" />
+
+### Multiple
+
+With `multiple` the list stays open while you choose. `SelectSelectAll` picks or clears everything, and `maxLabels` keeps the trigger short.
+
+<Demo name="select/Multiple" />
+
+### Search
+
+Add `SelectInput` to filter the list by typing. Give each item a `label` so the search has plain text to match.
+
+<Demo name="select/Search" />
+
+### Clear button
+
+A button cannot hold another button, so `SelectClear` sits beside the trigger. It shows only while something is chosen.
+
+<Demo name="select/Clear" />
+
+### Scrolling
+
+The arrows scroll a long list while the mouse rests on them.
+
+<Demo name="select/Scrollable" />
+
+### Invalid and disabled
+
+Inside a `Field` the field's label names the trigger, and its error describes it.
+
+<Demo name="select/States" />
+
+## API reference
+
+<PropsTable component="select" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-open", "trigger, content", "While the list is open."],
+  ["data-placeholder", "trigger, value", "While nothing is chosen."],
+  ["data-highlighted", "item", "Under the pointer or keyboard focus."],
+  ["data-selected", "item", "While it is chosen."],
+  ["data-disabled", "trigger, item", "While it cannot be used."],
+  ["data-side", "content", "The side the list opened on."],
+]} />
+
+The content also has `--anchor-width` (the trigger's width) and `--available-height` (the room it has).
+
+## Keyboard and accessibility
+
+The trigger is a combobox and the list is a listbox. Name the trigger with a `FieldLabel`, a `SelectLabel` or `aria-label`.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Enter or Space", "Opens the list, or chooses the highlighted item."],
+  ["Arrow keys", "Opens the list and moves through it."],
+  ["Home and End", "Jumps to the first or last item."],
+  ["Escape", "Closes without choosing."],
+  ["Letters", "Jumps to the next item starting with them, even while closed."],
+]} />
+
+## Events
+
+Listen on the `ui-select` element. Call `preventDefault()` on a change event to refuse it.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["valuechange", "value, reason", "The chosen value is about to change."],
+  ["openchange", "value, reason", "The list is about to open or close."],
+  ["openchangecomplete", "value", "It has finished opening or closing."],
+  ["querychange", "value, reason", "The search text is about to change."],
+  ["highlight", "value, index", "The highlight moves."],
+  ["loadmore", "none", "The last item is reached."],
+]} />
+
+## Dependencies
+
+<Dependencies item="select" />

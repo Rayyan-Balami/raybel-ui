@@ -1,0 +1,15 @@
+---
+import CopyButton from "@/components/ui/copy-button/CopyButton.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+---
+
+<CopyButton
+	value="https://example.com/invite"
+	label="Copy link"
+	variant="outline"
+	size="sm"
+>
+	<Icon name="copy" class="in-data-copied:hidden" />
+	<Icon name="check" class="hidden in-data-copied:block" />
+	Copy link
+</CopyButton>

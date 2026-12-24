@@ -1,0 +1,30 @@
+---
+import Combobox from "@/components/ui/combobox/Combobox.astro";
+import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
+import ComboboxEmpty from "@/components/ui/combobox/ComboboxEmpty.astro";
+import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
+import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
+import ComboboxTrigger from "@/components/ui/combobox/ComboboxTrigger.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+---
+
+<Field class="w-full max-w-xs">
+	<FieldLabel>Country</FieldLabel>
+	<Combobox presentation="auto">
+		<ComboboxTrigger>Choose a country</ComboboxTrigger>
+		<ComboboxContent>
+			<ComboboxInput variant="panel" placeholder="Search countries" />
+			<ComboboxList>
+				<ComboboxEmpty>No country found.</ComboboxEmpty>
+				<ComboboxItem value="np">Nepal</ComboboxItem>
+				<ComboboxItem value="in">India</ComboboxItem>
+				<ComboboxItem value="lk">Sri Lanka</ComboboxItem>
+				<ComboboxItem value="nz">New Zealand</ComboboxItem>
+				<ComboboxItem value="au">Australia</ComboboxItem>
+				<ComboboxItem value="jp">Japan</ComboboxItem>
+			</ComboboxList>
+		</ComboboxContent>
+	</Combobox>
+</Field>

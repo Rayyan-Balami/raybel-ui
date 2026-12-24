@@ -1,5 +1,7 @@
 {
   "name": "dialog",
+  "title": "Dialog",
+  "description": "A window over the page for a task or a question, with focus kept inside.",
   "registryDependencies": [
     "button",
     "theme",

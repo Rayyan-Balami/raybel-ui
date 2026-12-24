@@ -1,0 +1,62 @@
+---
+import Combobox from "@/components/ui/combobox/Combobox.astro";
+import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
+import ComboboxEmpty from "@/components/ui/combobox/ComboboxEmpty.astro";
+import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
+import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
+import ComboboxStatus from "@/components/ui/combobox/ComboboxStatus.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+---
+
+<Field class="w-full max-w-xs">
+	<FieldLabel>Movie</FieldLabel>
+	<Combobox filter={false} data-demo="combobox-async">
+		<ComboboxInput placeholder="Search movies" />
+		<ComboboxContent>
+			<ComboboxStatus />
+			<ComboboxEmpty>No movie found.</ComboboxEmpty>
+			<ComboboxList />
+		</ComboboxContent>
+		<template>
+			<ComboboxItem value="" />
+		</template>
+	</Combobox>
+</Field>
+
+<script>
+const movies = ["Alien", "Arrival", "Casablanca", "Gladiator", "Inception"];
+
+type AsyncBox = HTMLElement & { items: { value: string; label: string }[] };
+
+for (const box of document.querySelectorAll<AsyncBox>(
+	'[data-demo="combobox-async"]',
+)) {
+	const status = box.querySelector("ui-combobox-status");
+	let timer = 0;
+	// Stands in for a request to your server.
+	const search = (query: string) => {
+		window.clearTimeout(timer);
+		box.setAttribute("status", "loading");
+		if (status) status.textContent = "Searching...";
+		timer = window.setTimeout(() => {
+			const found = movies.filter((title) =>
+				title.toLowerCase().includes(query.trim().toLowerCase()),
+			);
+			box.items = found.map((title) => ({ value: title, label: title }));
+			box.setAttribute("status", "idle");
+			if (status)
+				status.textContent = `${found.length} ${found.length === 1 ? "movie" : "movies"}`;
+		}, 500);
+	};
+	box.addEventListener("querychange", (event) => {
+		const { value, reason } = (
+			event as CustomEvent<{ value: string; reason: string }>
+		).detail;
+		// Choosing an item also changes the text: only typing searches.
+		if (reason === "input-change") search(value);
+	});
+	void customElements.whenDefined("ui-combobox").then(() => search(""));
+}
+</script>

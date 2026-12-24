@@ -1,0 +1,33 @@
+---
+import Timeline from "@/components/ui/timeline/Timeline.astro";
+import TimelineConnector from "@/components/ui/timeline/TimelineConnector.astro";
+import TimelineItem from "@/components/ui/timeline/TimelineItem.astro";
+import TimelineMarker from "@/components/ui/timeline/TimelineMarker.astro";
+import TimelineTime from "@/components/ui/timeline/TimelineTime.astro";
+import TimelineTitle from "@/components/ui/timeline/TimelineTitle.astro";
+
+const milestones = [
+	["Kickoff", "2026-01", "January"],
+	["Design", "2026-03", "March"],
+	["Beta", "2026-06", "June"],
+	["Launch", "2026-09", "September"],
+] as const;
+---
+
+<Timeline
+	orientation="horizontal"
+	loop={false}
+	aria-label="Roadmap"
+	class="w-full max-w-lg"
+>
+	{milestones.map(([title, date, time]) => (
+		<TimelineItem>
+			<TimelineMarker />
+			<TimelineConnector />
+			<TimelineTitle>{title}</TimelineTitle>
+			<TimelineTime>
+				<time datetime={date}>{time}</time>
+			</TimelineTime>
+		</TimelineItem>
+	))}
+</Timeline>

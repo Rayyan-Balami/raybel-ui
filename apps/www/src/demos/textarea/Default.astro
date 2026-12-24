@@ -1,0 +1,12 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Textarea from "@/components/ui/textarea/Textarea.astro";
+---
+
+<Field class="w-full max-w-sm">
+	<FieldLabel>Bio</FieldLabel>
+	<Textarea name="bio" placeholder="Write something..." />
+	<FieldDescription>A few sentences is fine.</FieldDescription>
+</Field>

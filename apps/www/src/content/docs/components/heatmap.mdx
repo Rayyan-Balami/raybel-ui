@@ -1,0 +1,112 @@
+---
+title: Heatmap
+description: A grid of coloured cells that shows how a value changes over many days or slots.
+group: Display
+---
+
+<Demo name="heatmap/Default" />
+
+## Installation
+
+<Install item="heatmap" />
+
+## Usage
+
+```ts
+import Heatmap from "@/components/ui/heatmap/Heatmap.astro";
+import HeatmapLegend from "@/components/ui/heatmap/HeatmapLegend.astro";
+```
+
+```astro
+<Heatmap aria-label="Deploys per day, busiest in March" values={[0, 3, 1, null, 8]}>
+  <HeatmapLegend slot="legend" />
+</Heatmap>
+```
+
+`values` fills each column from the top. An entry is a number, `null` for a gap, or an object with `value` and `label`.
+
+## Anatomy
+
+```txt
+Heatmap                  the grid and, when interactive, the readout
+└─ HeatmapLegend         goes in the legend slot
+```
+
+## Examples
+
+### Static
+
+Without `interactive` the chart is one image, named by its `aria-label`. A cell's `label` shows as hover text.
+
+<Demo name="heatmap/Static" />
+
+### Sizes
+
+Give the legend the same `size` as the grid. Cells shrink together when the screen is narrow.
+
+<Demo name="heatmap/Sizes" />
+
+### Levels and maximum
+
+`levels` sets the number of colour steps above empty, and `max` sets the value drawn at full strength. Give the legend the same `levels`. `less` and `more` change its text.
+
+<Demo name="heatmap/Levels" />
+
+### Gaps and rows
+
+`null` leaves a gap. `rows` sets the number of cells in each column.
+
+<Demo name="heatmap/Gaps" />
+
+### Colour
+
+Set `--heatmap` to change the full colour, and `--heatmap-empty` for the empty one.
+
+<Demo name="heatmap/Color" />
+
+### Pinned level
+
+The legend dims every other level. Hover previews a level, and a press pins it.
+
+<Demo name="heatmap/Events" />
+
+## API reference
+
+<PropsTable component="heatmap" />
+
+## Styling
+
+Pass `class` to either part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-level", "cell, legend step", "Always: 0 for empty, then 1 up to the number of levels."],
+  ["data-dim", "cell, legend step", "While another level is previewed or pinned."],
+  ["data-match", "cell, legend step", "While its level is previewed or pinned."],
+  ["data-active", "cell", "While it is the cell being read."],
+  ["data-state", "readout", "Always: open or closed."],
+]} />
+
+## Keyboard and accessibility
+
+Say what the chart shows and its headline in `aria-label`. An interactive grid takes focus, shows each cell in a readout and announces it. A finger can drag across the grid to read it.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Arrow keys", "Moves to the next cell, skipping gaps."],
+  ["Home and End", "Jumps to the first or last cell."],
+  ["Escape", "Closes the readout."],
+  ["Tab", "Moves to the grid, then through the legend steps."],
+  ["Enter or Space", "Pins the focused legend step, or lets it go."],
+]} />
+
+## Events
+
+Listen on the `rb-heatmap` element. Call `preventDefault()` to refuse the change.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["pinnedchange", "value, reason", "A level is about to be pinned or let go. The value is null when let go."],
+  ["activechange", "value, reason", "The cell being read is about to change. The value is its index, or null."],
+]} />
+
+## Dependencies
+
+<Dependencies item="heatmap" />

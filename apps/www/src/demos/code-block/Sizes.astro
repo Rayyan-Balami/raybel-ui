@@ -1,0 +1,12 @@
+---
+import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
+import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
+---
+
+<div class="flex w-full max-w-xl flex-col gap-4">
+	{(["default", "sm"] as const).map((size) => (
+		<CodeBlock size={size}>
+			<CodeBlockContent code={`const size = "${size}";`} lang="ts" />
+		</CodeBlock>
+	))}
+</div>

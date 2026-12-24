@@ -1,5 +1,7 @@
 {
   "name": "kbd",
+  "title": "Kbd",
+  "description": "Shows a key or a shortcut as keycaps.",
   "registryDependencies": [
     "theme",
     "utils"

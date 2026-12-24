@@ -1,5 +1,7 @@
 {
   "name": "popover",
+  "title": "Popover",
+  "description": "A panel beside its button for extra details, controls or a short form.",
   "registryDependencies": [
     "button",
     "popup",

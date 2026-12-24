@@ -5,15 +5,26 @@ import TableCell from "@/components/ui/table/TableCell.astro";
 import TableHead from "@/components/ui/table/TableHead.astro";
 import TableHeader from "@/components/ui/table/TableHeader.astro";
 import TableRow from "@/components/ui/table/TableRow.astro";
-import { parts } from "../../lib/props";
+import { note, parts } from "../../lib/props";
 
 type Props = {
 	/** Component folder name. */
 	component: string;
 };
+const found = parts(Astro.props.component);
+const shared = note(found);
 ---
 
-{parts(Astro.props.component).map((part) => (
+{shared && (
+	<p class="docs-block text-sm text-muted-foreground">
+		{shared
+			.split("`")
+			.map((text, i) =>
+				i % 2 ? <span class="font-mono text-xs">{text}</span> : text,
+			)}
+	</p>
+)}
+{found.map((part) => (
 	<section class="docs-block">
 		<h3
 			id={part.name.toLowerCase()}

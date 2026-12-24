@@ -1,5 +1,7 @@
 {
   "name": "spinner",
+  "title": "Spinner",
+  "description": "A turning icon for work in progress.",
   "registryDependencies": [
     "icon",
     "theme",

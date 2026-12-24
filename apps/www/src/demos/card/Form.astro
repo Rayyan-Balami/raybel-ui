@@ -1,0 +1,36 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Card from "@/components/ui/card/Card.astro";
+import CardContent from "@/components/ui/card/CardContent.astro";
+import CardDescription from "@/components/ui/card/CardDescription.astro";
+import CardFooter from "@/components/ui/card/CardFooter.astro";
+import CardHeader from "@/components/ui/card/CardHeader.astro";
+import CardTitle from "@/components/ui/card/CardTitle.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Input from "@/components/ui/input/Input.astro";
+---
+
+<Card class="w-full max-w-sm border">
+	<CardHeader>
+		<CardTitle><h3>Create project</h3></CardTitle>
+		<CardDescription>You can rename it later.</CardDescription>
+	</CardHeader>
+	<form class="contents" data-demo="card-form">
+		<CardContent>
+			<Field>
+				<FieldLabel>Project name</FieldLabel>
+				<Input name="project" placeholder="Website" />
+			</Field>
+		</CardContent>
+		<CardFooter class="justify-end">
+			<Button type="reset" variant="ghost" size="sm">Clear</Button>
+			<Button type="submit" size="sm">Create</Button>
+		</CardFooter>
+	</form>
+</Card>
+
+<script>
+for (const form of document.querySelectorAll('[data-demo="card-form"]'))
+	form.addEventListener("submit", (event) => event.preventDefault());
+</script>

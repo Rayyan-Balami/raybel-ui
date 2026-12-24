@@ -1,0 +1,46 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import InputGroup from "@/components/ui/input-group/InputGroup.astro";
+import InputGroupAddon from "@/components/ui/input-group/InputGroupAddon.astro";
+import InputGroupInput from "@/components/ui/input-group/InputGroupInput.astro";
+import InputGroupText from "@/components/ui/input-group/InputGroupText.astro";
+import Kbd from "@/components/ui/kbd/Kbd.astro";
+---
+
+<div class="flex w-full max-w-sm flex-col gap-4">
+	<Field>
+		<FieldLabel>Email</FieldLabel>
+		<InputGroup>
+			<InputGroupInput type="email" placeholder="you@example.com" />
+			<InputGroupAddon align="inline-end">
+				<Icon name="check" />
+			</InputGroupAddon>
+		</InputGroup>
+	</Field>
+	<Field>
+		<FieldLabel>Amount</FieldLabel>
+		<InputGroup>
+			<InputGroupInput inputmode="decimal" placeholder="0.00" />
+			<InputGroupAddon>
+				<InputGroupText>$</InputGroupText>
+			</InputGroupAddon>
+			<InputGroupAddon align="inline-end">
+				<InputGroupText>USD</InputGroupText>
+			</InputGroupAddon>
+		</InputGroup>
+	</Field>
+	<Field>
+		<FieldLabel>Command</FieldLabel>
+		<InputGroup>
+			<InputGroupInput placeholder="Search..." />
+			<InputGroupAddon>
+				<Icon name="search" />
+			</InputGroupAddon>
+			<InputGroupAddon align="inline-end">
+				<Kbd size="sm">⌘K</Kbd>
+			</InputGroupAddon>
+		</InputGroup>
+	</Field>
+</div>

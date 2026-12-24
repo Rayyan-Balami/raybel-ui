@@ -1,0 +1,37 @@
+---
+import Menu from "@/components/ui/menu/Menu.astro";
+import MenuCheckboxItem from "@/components/ui/menu/MenuCheckboxItem.astro";
+import MenuContent from "@/components/ui/menu/MenuContent.astro";
+import MenuItem from "@/components/ui/menu/MenuItem.astro";
+import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
+---
+
+<div data-demo="menu-events" class="flex flex-col items-center gap-2">
+	<Menu>
+		<MenuTrigger>Sort by</MenuTrigger>
+		<MenuContent>
+			<MenuItem value="name">Name</MenuItem>
+			<MenuItem value="date">Date modified</MenuItem>
+			<MenuCheckboxItem value="reverse">Reverse order</MenuCheckboxItem>
+		</MenuContent>
+	</Menu>
+	<p class="text-sm text-muted-foreground">
+		Chosen: <output>nothing yet</output>
+	</p>
+</div>
+
+<script>
+for (const demo of document.querySelectorAll('[data-demo="menu-events"]')) {
+	const output = demo.querySelector("output");
+	const menu = demo.querySelector("ui-menu");
+	if (!output || !menu) continue;
+	menu.addEventListener("action", (event) => {
+		output.textContent = (event as CustomEvent<{ value: string }>).detail.value;
+	});
+	const reverse = demo.querySelector("ui-menu-checkbox-item");
+	reverse?.addEventListener("checkedchange", (event) => {
+		const { value } = (event as CustomEvent<{ value: boolean }>).detail;
+		output.textContent = `reverse ${value ? "on" : "off"}`;
+	});
+}
+</script>

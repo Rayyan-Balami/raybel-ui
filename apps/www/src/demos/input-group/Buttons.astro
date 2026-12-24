@@ -1,0 +1,27 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import InputClear from "@/components/ui/input/InputClear.astro";
+import InputGroup from "@/components/ui/input-group/InputGroup.astro";
+import InputGroupAddon from "@/components/ui/input-group/InputGroupAddon.astro";
+import InputGroupButton from "@/components/ui/input-group/InputGroupButton.astro";
+import InputGroupInput from "@/components/ui/input-group/InputGroupInput.astro";
+import InputGroupText from "@/components/ui/input-group/InputGroupText.astro";
+---
+
+<Field class="w-full max-w-sm">
+	<FieldLabel>Website</FieldLabel>
+	<InputGroup>
+		<InputGroupInput placeholder="example.com" />
+		<InputGroupAddon>
+			<InputGroupText>https://</InputGroupText>
+		</InputGroupAddon>
+		<InputClear aria-label="Clear website" />
+		<InputGroupAddon align="inline-end">
+			<InputGroupButton size="icon-xs" aria-label="Save website">
+				<Icon name="check" />
+			</InputGroupButton>
+		</InputGroupAddon>
+	</InputGroup>
+</Field>

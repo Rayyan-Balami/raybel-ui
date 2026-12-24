@@ -1,0 +1,24 @@
+---
+import Tabs from "@/components/ui/tabs/Tabs.astro";
+import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
+import TabsList from "@/components/ui/tabs/TabsList.astro";
+import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
+import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+---
+
+<Tabs
+	defaultValue="summary"
+	activation="manual"
+	loop={false}
+	class="w-full max-w-sm"
+>
+	<TabsList aria-label="Report">
+		<TabsTab value="summary" defaultSelected>Summary</TabsTab>
+		<TabsTab value="traffic">Traffic</TabsTab>
+		<TabsTab value="sales">Sales</TabsTab>
+		<TabsIndicator />
+	</TabsList>
+	<TabsPanel value="summary" defaultSelected>The month in short.</TabsPanel>
+	<TabsPanel value="traffic">Where visitors came from.</TabsPanel>
+	<TabsPanel value="sales">What people bought.</TabsPanel>
+</Tabs>

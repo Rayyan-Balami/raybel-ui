@@ -1,5 +1,7 @@
 {
   "name": "input",
+  "title": "Input",
+  "description": "A single line text field that works with fields, forms and a clear button.",
   "registryDependencies": [
     "field",
     "icon",
@@ -17,7 +19,7 @@
     },
     {
       "path": "components/ui/input/InputClear.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { inputGroupIconButtonVariants } from \"@/components/ui/input-group/variants\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"button\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n};\n\nconst {\n\tclass: className,\n\ttype = \"button\",\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-input-clear for={htmlFor} class=\"contents\">\n\t<button\n\t\ttype={type}\n\t\taria-label=\"Clear value\"\n\t\tclass={cn(inputGroupIconButtonVariants(), className)}\n\t\t{...rest}\n\t>\n\t\t<slot>\n\t\t\t<Icon name=\"close\" />\n\t\t</slot>\n\t</button>\n</ui-input-clear>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { inputGroupIconButtonVariants } from \"@/components/ui/input-group/variants\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"button\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n};\n\nconst {\n\tclass: className,\n\ttype = \"button\",\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-input-clear for={htmlFor} class=\"contents\">\n\t<button\n\t\ttype={type}\n\t\taria-label={rest[\"aria-label\"] ?? \"Clear value\"}\n\t\tclass={cn(inputGroupIconButtonVariants(), className)}\n\t\t{...rest}\n\t>\n\t\t<slot>\n\t\t\t<Icon name=\"close\" />\n\t\t</slot>\n\t</button>\n</ui-input-clear>\n"
     }
   ]
 }

@@ -1,0 +1,53 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldError from "@/components/ui/field/FieldError.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import FieldLegend from "@/components/ui/field/FieldLegend.astro";
+import FieldSet from "@/components/ui/field/FieldSet.astro";
+import Label from "@/components/ui/label/Label.astro";
+import RadioGroup from "@/components/ui/radio-group/RadioGroup.astro";
+import RadioGroupItem from "@/components/ui/radio-group/RadioGroupItem.astro";
+---
+
+<div class="flex flex-col items-start gap-6">
+	<FieldSet disabled>
+		<FieldLegend>Disabled</FieldLegend>
+		<RadioGroup defaultValue="on" disabled>
+			<Label class="font-normal">
+				<RadioGroupItem value="on" />
+				On
+			</Label>
+			<Label class="font-normal">
+				<RadioGroupItem value="off" />
+				Off
+			</Label>
+		</RadioGroup>
+	</FieldSet>
+	<FieldSet>
+		<FieldLegend>Read only</FieldLegend>
+		<RadioGroup defaultValue="yearly" readOnly>
+			<Label class="font-normal">
+				<RadioGroupItem value="monthly" />
+				Monthly
+			</Label>
+			<Label class="font-normal">
+				<RadioGroupItem value="yearly" />
+				Yearly
+			</Label>
+		</RadioGroup>
+	</FieldSet>
+	<Field invalid>
+		<FieldLabel>Payment</FieldLabel>
+		<RadioGroup>
+			<Label class="font-normal">
+				<RadioGroupItem value="card" />
+				Card
+			</Label>
+			<Label class="font-normal">
+				<RadioGroupItem value="invoice" />
+				Invoice
+			</Label>
+		</RadioGroup>
+		<FieldError match="true">Choose how you want to pay.</FieldError>
+	</Field>
+</div>

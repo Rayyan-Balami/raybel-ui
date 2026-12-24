@@ -1,0 +1,81 @@
+---
+title: Card
+description: A surface that groups a title, content and actions.
+group: Display
+---
+
+<Demo name="card/Default" />
+
+## Installation
+
+<Install item="card" />
+
+## Usage
+
+```ts
+import Card from "@/components/ui/card/Card.astro";
+import CardContent from "@/components/ui/card/CardContent.astro";
+import CardDescription from "@/components/ui/card/CardDescription.astro";
+import CardHeader from "@/components/ui/card/CardHeader.astro";
+import CardTitle from "@/components/ui/card/CardTitle.astro";
+```
+
+```astro
+<Card>
+  <CardHeader>
+    <CardTitle>Team plan</CardTitle>
+    <CardDescription>Billed every month.</CardDescription>
+  </CardHeader>
+  <CardContent>Five seats, unlimited projects.</CardContent>
+</Card>
+```
+
+## Anatomy
+
+```txt
+Card
+├─ CardHeader
+│  ├─ CardTitle
+│  ├─ CardDescription
+│  └─ CardAction       the end corner of the header
+├─ CardContent
+└─ CardFooter
+```
+
+## Examples
+
+### Form
+
+<Demo name="card/Form" />
+
+### With an image
+
+An image placed first can reach the top edge. Remove the top padding with `pt-0`.
+
+<Demo name="card/WithImage" />
+
+### With a dialog
+
+Ask before an action that is hard to undo.
+
+<Demo name="card/WithDialog" />
+
+## API reference
+
+<PropsTable component="card" />
+
+## Styling
+
+Pass `class` to any part. A card has a background and rounded corners but no border, so add `border` when it sits on the same color.
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-slot", "every part", "Always: card, card-header, card-title and so on."],
+]} />
+
+## Keyboard and accessibility
+
+A card adds no role and takes no focus. `CardTitle` is not a heading on its own, so put an `h2` or `h3` inside it when the card starts a section.
+
+## Dependencies
+
+<Dependencies item="card" />

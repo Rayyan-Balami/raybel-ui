@@ -1,0 +1,40 @@
+---
+import Accordion from "@/components/ui/accordion/Accordion.astro";
+import AccordionHeader from "@/components/ui/accordion/AccordionHeader.astro";
+import AccordionItem from "@/components/ui/accordion/AccordionItem.astro";
+import AccordionPanel from "@/components/ui/accordion/AccordionPanel.astro";
+import AccordionTrigger from "@/components/ui/accordion/AccordionTrigger.astro";
+---
+
+<div class="flex w-full max-w-md flex-col gap-8">
+	<Accordion>
+		<AccordionItem value="profile">
+			<AccordionHeader>
+				<AccordionTrigger>Profile</AccordionTrigger>
+			</AccordionHeader>
+			<AccordionPanel> Your name, avatar and time zone. </AccordionPanel>
+		</AccordionItem>
+		<AccordionItem value="billing" disabled>
+			<AccordionHeader>
+				<AccordionTrigger>Billing (owners only)</AccordionTrigger>
+			</AccordionHeader>
+			<AccordionPanel> Only workspace owners can see billing. </AccordionPanel>
+		</AccordionItem>
+		<AccordionItem value="security">
+			<AccordionHeader>
+				<AccordionTrigger>Security</AccordionTrigger>
+			</AccordionHeader>
+			<AccordionPanel>
+				Password, two-factor codes and active sessions.
+			</AccordionPanel>
+		</AccordionItem>
+	</Accordion>
+	<Accordion disabled>
+		<AccordionItem value="archive">
+			<AccordionHeader>
+				<AccordionTrigger>The whole accordion is disabled</AccordionTrigger>
+			</AccordionHeader>
+			<AccordionPanel> Nothing opens. </AccordionPanel>
+		</AccordionItem>
+	</Accordion>
+</div>

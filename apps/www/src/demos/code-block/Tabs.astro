@@ -1,0 +1,40 @@
+---
+import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
+import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro";
+import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
+import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
+import CodeBlockHeader from "@/components/ui/code-block/CodeBlockHeader.astro";
+import Tabs from "@/components/ui/tabs/Tabs.astro";
+import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
+import TabsList from "@/components/ui/tabs/TabsList.astro";
+import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
+import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+
+const commands = [
+	["pnpm", "pnpm dlx raybel add code-block"],
+	["npm", "npx raybel add code-block"],
+] as const;
+---
+
+<CodeBlock class="w-full max-w-xl">
+	<Tabs defaultValue="pnpm">
+		<CodeBlockHeader>
+			<TabsList aria-label="Package manager" variant="ghost">
+				{commands.map(([name], i) => (
+					<TabsTab value={name} defaultSelected={i === 0}>
+						{name}
+					</TabsTab>
+				))}
+				<TabsIndicator />
+			</TabsList>
+		</CodeBlockHeader>
+		{commands.map(([name, command], i) => (
+			<TabsPanel value={name} defaultSelected={i === 0} class="relative">
+				<CodeBlockContent code={command} lang="bash" />
+				<CodeBlockActions>
+					<CodeBlockCopyButton value={command} label={`Copy ${name} command`} />
+				</CodeBlockActions>
+			</TabsPanel>
+		))}
+	</Tabs>
+</CodeBlock>

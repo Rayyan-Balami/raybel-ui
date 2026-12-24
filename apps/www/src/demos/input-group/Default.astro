@@ -1,0 +1,18 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import InputGroup from "@/components/ui/input-group/InputGroup.astro";
+import InputGroupAddon from "@/components/ui/input-group/InputGroupAddon.astro";
+import InputGroupInput from "@/components/ui/input-group/InputGroupInput.astro";
+---
+
+<Field class="w-full max-w-sm">
+	<FieldLabel>Search</FieldLabel>
+	<InputGroup>
+		<InputGroupInput placeholder="Search..." />
+		<InputGroupAddon>
+			<Icon name="search" />
+		</InputGroupAddon>
+	</InputGroup>
+</Field>

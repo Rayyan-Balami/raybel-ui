@@ -133,6 +133,8 @@ const wire = (root: ComboboxRoot, signal: AbortSignal) => {
   // Set when the popup was closed by the user going somewhere else.
   let left = false;
   let otherPopup = false;
+  // Set when a pointer closed it, so focus goes back without the keyboard's ring.
+  let pointer = false;
 
   type OpenChangeDetail = {
     value: boolean;
@@ -153,6 +155,11 @@ const wire = (root: ComboboxRoot, signal: AbortSignal) => {
         );
         return;
       }
+      // A click made by Enter or Space counts no presses.
+      const { event: cause } = detail;
+      pointer =
+        cause instanceof MouseEvent &&
+        (cause.type !== "click" || cause.detail > 0);
       left = detail.reason === "outside-press" || detail.reason === "focus-out";
       // Another popup's button may not take focus on a press, so it is named here.
       otherPopup = left && isOtherPopupTrigger(detail.event?.target ?? null);
@@ -167,7 +174,8 @@ const wire = (root: ComboboxRoot, signal: AbortSignal) => {
       // Leave focus where the user has since put it.
       const at = document.activeElement;
       const elsewhere = at && at !== document.body && !root.contains(at);
-      if (!(left && (otherPopup || elsewhere))) button.focus();
+      if (!(left && (otherPopup || elsewhere)))
+        button.focus({ focusVisible: !pointer });
     },
     { signal },
   );

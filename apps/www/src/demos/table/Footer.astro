@@ -1,0 +1,36 @@
+---
+import Table from "@/components/ui/table/Table.astro";
+import TableBody from "@/components/ui/table/TableBody.astro";
+import TableCell from "@/components/ui/table/TableCell.astro";
+import TableFooter from "@/components/ui/table/TableFooter.astro";
+import TableHead from "@/components/ui/table/TableHead.astro";
+import TableHeader from "@/components/ui/table/TableHeader.astro";
+import TableRow from "@/components/ui/table/TableRow.astro";
+---
+
+<div class="w-full max-w-sm">
+	<Table aria-label="Order total">
+		<TableHeader>
+			<TableRow>
+				<TableHead>Item</TableHead>
+				<TableHead class="text-end">Price</TableHead>
+			</TableRow>
+		</TableHeader>
+		<TableBody>
+			<TableRow>
+				<TableCell>Keyboard</TableCell>
+				<TableCell class="text-end tabular-nums">$120.00</TableCell>
+			</TableRow>
+			<TableRow>
+				<TableCell>Mouse</TableCell>
+				<TableCell class="text-end tabular-nums">$60.00</TableCell>
+			</TableRow>
+		</TableBody>
+		<TableFooter>
+			<TableRow>
+				<TableCell>Total</TableCell>
+				<TableCell class="text-end tabular-nums">$180.00</TableCell>
+			</TableRow>
+		</TableFooter>
+	</Table>
+</div>

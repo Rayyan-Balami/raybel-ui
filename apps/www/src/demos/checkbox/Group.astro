@@ -1,0 +1,31 @@
+---
+import Checkbox from "@/components/ui/checkbox/Checkbox.astro";
+import CheckboxGroup from "@/components/ui/checkbox/CheckboxGroup.astro";
+import FieldLegend from "@/components/ui/field/FieldLegend.astro";
+import FieldSet from "@/components/ui/field/FieldSet.astro";
+import Label from "@/components/ui/label/Label.astro";
+---
+
+<FieldSet>
+	<FieldLegend>Notifications</FieldLegend>
+	<CheckboxGroup allValues="comments,mentions,invites" defaultValue="comments">
+		<Label class="font-normal">
+			<Checkbox parent />
+			All notifications
+		</Label>
+		<div class="flex flex-col items-start gap-3 pl-6">
+			<Label class="font-normal">
+				<Checkbox value="comments" />
+				Comments
+			</Label>
+			<Label class="font-normal">
+				<Checkbox value="mentions" />
+				Mentions
+			</Label>
+			<Label class="font-normal">
+				<Checkbox value="invites" />
+				Invites
+			</Label>
+		</div>
+	</CheckboxGroup>
+</FieldSet>

@@ -1,0 +1,103 @@
+---
+title: Checkbox
+description: Turns an option on or off, alone or in a group with a parent checkbox.
+group: Forms
+---
+
+<Demo name="checkbox/Default" />
+
+## Installation
+
+<Install item="checkbox" />
+
+## Usage
+
+```ts
+import Label from "@/components/ui/label/Label.astro";
+import Checkbox from "@/components/ui/checkbox/Checkbox.astro";
+import CheckboxGroup from "@/components/ui/checkbox/CheckboxGroup.astro";
+```
+
+```astro
+<Label class="font-normal">
+  <Checkbox name="newsletter" />
+  Send me the newsletter
+</Label>
+```
+
+## Anatomy
+
+`Checkbox` adds its own `CheckboxIndicator`. Pass children to draw your own.
+
+```txt
+CheckboxGroup               holds the checked values
+└─ Checkbox                 the control
+   └─ CheckboxIndicator     check or minus icon
+```
+
+## Examples
+
+### States
+
+`defaultChecked="indeterminate"` starts in the mixed state.
+
+<Demo name="checkbox/States" />
+
+### In a field
+
+A field links the description and error to the checkbox.
+
+<Demo name="checkbox/Field" />
+
+### Group with a parent
+
+A `parent` checkbox checks or clears the whole group and shows mixed in between. Pass `allValues` so it is right on first render.
+
+<Demo name="checkbox/Group" />
+
+### Form
+
+A checkbox needs a `name` to be sent. It sends its `value` while checked.
+
+<Demo name="checkbox/Form" />
+
+## API reference
+
+<PropsTable component="checkbox" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-checked", "checkbox, indicator", "While checked."],
+  ["data-unchecked", "checkbox, indicator", "While not checked."],
+  ["data-indeterminate", "checkbox, indicator", "While mixed."],
+  ["data-disabled", "checkbox, indicator, group", "While disabled."],
+  ["data-readonly", "checkbox, indicator", "While read only."],
+  ["data-required", "checkbox, indicator, group", "While required."],
+  ["data-invalid", "checkbox", "While its field shows as invalid."],
+]} />
+
+## Keyboard and accessibility
+
+Name each checkbox with a label or `aria-label`. Name a group with a `FieldLegend`, a `FieldLabel` or `aria-label`.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Space", "Checks or unchecks. A mixed checkbox becomes checked."],
+  ["Enter", "Submits the form."],
+  ["Tab", "Moves to the next checkbox."],
+]} />
+
+## Events
+
+Events fire on their own element and do not bubble. Call `preventDefault()` to refuse the change.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["checkedchange", "value, reason", "A ui-checkbox is about to change."],
+  ["valuechange", "value, reason", "The checked values of a ui-checkbox-group are about to change."],
+]} />
+
+## Dependencies
+
+<Dependencies item="checkbox" />

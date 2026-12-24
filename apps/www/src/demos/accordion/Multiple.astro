@@ -1,0 +1,36 @@
+---
+import Accordion from "@/components/ui/accordion/Accordion.astro";
+import AccordionHeader from "@/components/ui/accordion/AccordionHeader.astro";
+import AccordionItem from "@/components/ui/accordion/AccordionItem.astro";
+import AccordionPanel from "@/components/ui/accordion/AccordionPanel.astro";
+import AccordionTrigger from "@/components/ui/accordion/AccordionTrigger.astro";
+---
+
+<div class="w-full max-w-md">
+	<Accordion multiple defaultValue="shipping,returns">
+		<AccordionItem value="shipping">
+			<AccordionHeader>
+				<AccordionTrigger>Shipping</AccordionTrigger>
+			</AccordionHeader>
+			<AccordionPanel defaultOpen>
+				Orders leave the warehouse within two working days.
+			</AccordionPanel>
+		</AccordionItem>
+		<AccordionItem value="returns">
+			<AccordionHeader>
+				<AccordionTrigger>Returns</AccordionTrigger>
+			</AccordionHeader>
+			<AccordionPanel defaultOpen>
+				Send anything back within 30 days for a full refund.
+			</AccordionPanel>
+		</AccordionItem>
+		<AccordionItem value="warranty">
+			<AccordionHeader>
+				<AccordionTrigger>Warranty</AccordionTrigger>
+			</AccordionHeader>
+			<AccordionPanel>
+				Two years, covering faults in materials and assembly.
+			</AccordionPanel>
+		</AccordionItem>
+	</Accordion>
+</div>

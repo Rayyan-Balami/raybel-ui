@@ -1,0 +1,25 @@
+---
+import Combobox from "@/components/ui/combobox/Combobox.astro";
+import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
+import ComboboxEmpty from "@/components/ui/combobox/ComboboxEmpty.astro";
+import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
+import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+---
+
+<Field class="w-full max-w-xs">
+	<FieldLabel>Job title</FieldLabel>
+	<Combobox allowCustomValue>
+		<ComboboxInput placeholder="Type any title" />
+		<ComboboxContent>
+			<ComboboxList>
+				<ComboboxEmpty>Press Enter to use what you typed.</ComboboxEmpty>
+				<ComboboxItem value="Designer">Designer</ComboboxItem>
+				<ComboboxItem value="Engineer">Engineer</ComboboxItem>
+				<ComboboxItem value="Researcher">Researcher</ComboboxItem>
+			</ComboboxList>
+		</ComboboxContent>
+	</Combobox>
+</Field>

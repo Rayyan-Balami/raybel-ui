@@ -1,0 +1,13 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Tooltip from "@/components/ui/tooltip/Tooltip.astro";
+import TooltipContent from "@/components/ui/tooltip/TooltipContent.astro";
+import TooltipTrigger from "@/components/ui/tooltip/TooltipTrigger.astro";
+---
+
+<Tooltip>
+	<TooltipTrigger>
+		<Button variant="secondary">Copy link</Button>
+	</TooltipTrigger>
+	<TooltipContent>Copy the link to this page</TooltipContent>
+</Tooltip>

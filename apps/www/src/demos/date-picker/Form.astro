@@ -1,0 +1,58 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import DatePicker from "@/components/ui/date-picker/DatePicker.astro";
+import DatePickerContent from "@/components/ui/date-picker/DatePickerContent.astro";
+import DatePickerTrigger from "@/components/ui/date-picker/DatePickerTrigger.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldError from "@/components/ui/field/FieldError.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+---
+
+<form
+	class="flex w-full max-w-xs flex-col items-start gap-4"
+	data-demo="date-picker-form"
+>
+	<Field class="w-full">
+		<FieldLabel>Due date</FieldLabel>
+		<DatePicker name="due" required>
+			<DatePickerTrigger aria-label="Due date">Pick a date</DatePickerTrigger>
+			<DatePickerContent />
+		</DatePicker>
+		<FieldError match="valueMissing">Pick a due date.</FieldError>
+	</Field>
+	<Field class="w-full">
+		<FieldLabel>Stay</FieldLabel>
+		<DatePicker
+			mode="range"
+			startName="arrival"
+			endName="departure"
+			defaultValue="2027-03-08,2027-03-12"
+		>
+			<DatePickerTrigger aria-label="Stay">Pick dates</DatePickerTrigger>
+			<DatePickerContent />
+		</DatePicker>
+	</Field>
+	<div class="flex gap-3">
+		<Button type="submit" size="sm">Save</Button>
+		<Button type="reset" size="sm" variant="secondary">Reset</Button>
+	</div>
+	<output class="text-sm text-muted-foreground"></output>
+</form>
+
+<script>
+for (const form of document.querySelectorAll<HTMLFormElement>(
+	'[data-demo="date-picker-form"]',
+)) {
+	const output = form.querySelector("output");
+	form.addEventListener("submit", (event) => {
+		event.preventDefault();
+		const data = new URLSearchParams(
+			new FormData(form) as unknown as Record<string, string>,
+		);
+		if (output) output.value = `Sent: ${data.toString()}`;
+	});
+	form.addEventListener("reset", () => {
+		if (output) output.value = "";
+	});
+}
+</script>

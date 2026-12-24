@@ -1,0 +1,66 @@
+---
+title: Browser frame
+description: A browser window drawn around a screenshot or a video.
+group: Display
+---
+
+<Demo name="browser-frame/Default" />
+
+## Installation
+
+<Install item="browser-frame" />
+
+## Usage
+
+```ts
+import BrowserFrame from "@/components/ui/browser-frame/BrowserFrame.astro";
+```
+
+```astro
+<BrowserFrame url="example.com">
+  <img src="/screenshot.webp" alt="The dashboard" />
+</BrowserFrame>
+```
+
+## Anatomy
+
+```txt
+BrowserFrame
+├─ title bar     drawn for you, hidden from screen readers
+└─ your content  an image or video fills the width
+```
+
+## Examples
+
+### Empty address bar
+
+Leave out `url`. The title bar scales with the width of the frame.
+
+<Demo name="browser-frame/NoUrl" />
+
+### Open large
+
+Wrap the frame in a `LightboxTrigger` to open it large.
+
+<Demo name="browser-frame/Lightbox" />
+
+## API reference
+
+<PropsTable component="browser-frame" />
+
+## Styling
+
+Pass `class` to size the frame or change its border.
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-fluid", "the frame", "Always. It tells the lightbox to lay the frame out at the larger size instead of scaling it."],
+  ["data-part", "the title bar", "Always: header."],
+]} />
+
+## Keyboard and accessibility
+
+The title bar is decoration and screen readers skip it, including the address. Describe what matters in the image's `alt`.
+
+## Dependencies
+
+<Dependencies item="browser-frame" />

@@ -1,0 +1,41 @@
+---
+import Dialog from "@/components/ui/dialog/Dialog.astro";
+import DialogBackdrop from "@/components/ui/dialog/DialogBackdrop.astro";
+import DialogClose from "@/components/ui/dialog/DialogClose.astro";
+import DialogContent from "@/components/ui/dialog/DialogContent.astro";
+import DialogDescription from "@/components/ui/dialog/DialogDescription.astro";
+import DialogFooter from "@/components/ui/dialog/DialogFooter.astro";
+import DialogHeader from "@/components/ui/dialog/DialogHeader.astro";
+import DialogTitle from "@/components/ui/dialog/DialogTitle.astro";
+import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
+
+// A scrolling area takes a tab stop, so the keyboard can scroll it.
+const terms = Array.from({ length: 12 }, (_, i) => i + 1);
+---
+
+<Dialog>
+	<DialogTrigger>Scrolling content</DialogTrigger>
+	<DialogBackdrop />
+	<DialogContent initialFocus="content">
+		<DialogHeader>
+			<DialogTitle>Terms of use</DialogTitle>
+			<DialogDescription>The title and buttons stay in view.</DialogDescription>
+		</DialogHeader>
+		<section
+			class="max-h-60 overflow-y-auto text-sm text-muted-foreground"
+			tabindex={0}
+			aria-label="Terms"
+		>
+			{terms.map((n) => (
+				<p class="mb-3">
+					Section {n}. Keep your account safe and tell us if someone else uses
+					it.
+				</p>
+			))}
+		</section>
+		<DialogFooter>
+			<DialogClose>Decline</DialogClose>
+			<DialogClose variant="default">Accept</DialogClose>
+		</DialogFooter>
+	</DialogContent>
+</Dialog>

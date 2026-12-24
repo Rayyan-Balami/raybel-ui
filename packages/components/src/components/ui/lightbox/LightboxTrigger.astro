@@ -14,7 +14,7 @@ const { class: className, ...rest } = Astro.props;
 		data-slot="lightbox-trigger"
 		aria-haspopup="dialog"
 		class={cn(
-			"block cursor-zoom-in text-start outline-none",
+			"block max-w-full cursor-zoom-in text-start outline-none",
 			"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
 			"data-active:[&>*]:invisible",
 			className,

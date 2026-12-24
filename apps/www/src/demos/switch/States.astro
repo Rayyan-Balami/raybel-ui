@@ -1,0 +1,27 @@
+---
+import Label from "@/components/ui/label/Label.astro";
+import Switch from "@/components/ui/switch/Switch.astro";
+---
+
+<div class="flex flex-col items-start gap-4">
+	<Label class="font-normal">
+		<Switch />
+		Off
+	</Label>
+	<Label class="font-normal">
+		<Switch defaultChecked />
+		On
+	</Label>
+	<Label class="font-normal">
+		<Switch disabled />
+		Disabled
+	</Label>
+	<Label class="font-normal">
+		<Switch disabled defaultChecked />
+		Disabled and on
+	</Label>
+	<Label class="font-normal">
+		<Switch readOnly defaultChecked />
+		Read only
+	</Label>
+</div>

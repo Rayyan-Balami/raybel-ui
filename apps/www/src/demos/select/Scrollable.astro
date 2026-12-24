@@ -1,0 +1,26 @@
+---
+import Select from "@/components/ui/select/Select.astro";
+import SelectContent from "@/components/ui/select/SelectContent.astro";
+import SelectItem from "@/components/ui/select/SelectItem.astro";
+import SelectList from "@/components/ui/select/SelectList.astro";
+import SelectScrollDownArrow from "@/components/ui/select/SelectScrollDownArrow.astro";
+import SelectScrollUpArrow from "@/components/ui/select/SelectScrollUpArrow.astro";
+import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
+import SelectValue from "@/components/ui/select/SelectValue.astro";
+---
+
+<Select name="hour" placeholder="Choose a time" class="max-w-xs">
+	<SelectTrigger aria-label="Time">
+		<SelectValue />
+	</SelectTrigger>
+	<SelectContent>
+		<SelectList class="max-h-56">
+			<SelectScrollUpArrow />
+			{Array.from({ length: 24 }, (_, hour) => {
+				const time = `${String(hour).padStart(2, "0")}:00`;
+				return <SelectItem value={time}>{time}</SelectItem>;
+			})}
+			<SelectScrollDownArrow />
+		</SelectList>
+	</SelectContent>
+</Select>

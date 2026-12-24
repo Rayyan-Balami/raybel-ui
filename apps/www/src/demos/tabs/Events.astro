@@ -1,0 +1,34 @@
+---
+import Tabs from "@/components/ui/tabs/Tabs.astro";
+import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
+import TabsList from "@/components/ui/tabs/TabsList.astro";
+import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
+import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+---
+
+<div class="flex w-full max-w-sm flex-col gap-3">
+	<Tabs defaultValue="inbox" data-demo="tabs-events">
+		<TabsList aria-label="Mail">
+			<TabsTab value="inbox" defaultSelected>Inbox</TabsTab>
+			<TabsTab value="sent">Sent</TabsTab>
+			<TabsIndicator />
+		</TabsList>
+		<TabsPanel value="inbox" defaultSelected>3 unread messages.</TabsPanel>
+		<TabsPanel value="sent">12 messages sent.</TabsPanel>
+	</Tabs>
+	<output data-demo="tabs-events-output" class="text-sm text-muted-foreground">
+		No change yet.
+	</output>
+</div>
+
+<script>
+for (const tabs of document.querySelectorAll('[data-demo="tabs-events"]')) {
+	const output = tabs.parentElement?.querySelector(
+		'[data-demo="tabs-events-output"]',
+	);
+	tabs.addEventListener("valuechange", (event) => {
+		if (!output || !(event instanceof CustomEvent)) return;
+		output.textContent = `${event.detail.value} (${event.detail.reason})`;
+	});
+}
+</script>

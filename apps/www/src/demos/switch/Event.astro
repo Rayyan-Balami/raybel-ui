@@ -1,0 +1,25 @@
+---
+import Label from "@/components/ui/label/Label.astro";
+import Switch from "@/components/ui/switch/Switch.astro";
+---
+
+<div class="flex flex-col items-center gap-3">
+	<Label class="font-normal">
+		<Switch data-demo="switch-event" />
+		Airplane mode
+	</Label>
+	<output class="text-sm text-muted-foreground" aria-live="polite">
+		Airplane mode is off.
+	</output>
+</div>
+
+<script>
+for (const control of document.querySelectorAll('[data-demo="switch-event"]')) {
+	const output = control.closest("div")?.querySelector("output");
+	control.addEventListener("checkedchange", (event) => {
+		const { value } = (event as CustomEvent<{ value: boolean }>).detail;
+		if (output)
+			output.textContent = `Airplane mode is ${value ? "on" : "off"}.`;
+	});
+}
+</script>

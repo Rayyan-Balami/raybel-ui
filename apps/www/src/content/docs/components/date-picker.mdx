@@ -1,0 +1,191 @@
+---
+title: Date picker
+description: A button that opens a calendar to choose a date or a range, with presets, limits and form support.
+group: Forms
+---
+
+<Demo name="date-picker/Default" />
+
+## Installation
+
+<Install item="date-picker" />
+
+## Usage
+
+```ts
+import DatePicker from "@/components/ui/date-picker/DatePicker.astro";
+import DatePickerContent from "@/components/ui/date-picker/DatePickerContent.astro";
+import DatePickerTrigger from "@/components/ui/date-picker/DatePickerTrigger.astro";
+```
+
+```astro
+<DatePicker name="due">
+  <DatePickerTrigger aria-label="Due date">Pick a date</DatePickerTrigger>
+  <DatePickerContent />
+</DatePicker>
+```
+
+Dates are strings such as `2027-03-18`. A range is written as `start,end` in `defaultValue`. The trigger shows the chosen date in the page's language, or in `locale`. There is no text field to type a date into.
+
+## Anatomy
+
+```txt
+DatePicker                        holds the value and the open state
+├─ DatePickerTrigger              shows the value and opens the calendar
+├─ DatePickerClear                removes the value
+├─ DatePickerHint                 shows the date format
+└─ DatePickerContent              the popup
+   ├─ DatePickerViewport          wraps the content when it presents as a sheet
+   ├─ DatePickerHeading           month name, for screen readers
+   ├─ DatePickerPrevious
+   ├─ DatePickerMonthSelect
+   ├─ DatePickerYearSelect
+   ├─ DatePickerNext
+   ├─ DatePickerGrid              one month
+   │  ├─ DatePickerWeekdays
+   │  │  └─ DatePickerWeekday
+   │  └─ DatePickerWeeks
+   │     └─ DatePickerWeek
+   │        └─ DatePickerDay
+   └─ DatePickerPresets           your content, beside the calendar
+      └─ DatePickerPreset
+```
+
+`DatePickerContent` builds the calendar for you. Put only presets or your own extras inside it.
+
+## Examples
+
+### Range
+
+With `mode="range"` you pick a start and an end. Set `months={2}` on both the root and the content to show two months. A narrow screen shows one.
+
+<Demo name="date-picker/Range" />
+
+### Presets
+
+`DatePickerPresets` adds quick options counted from today. Give it the same `mode` as the picker. On a narrow screen they become a searchable list.
+
+<Demo name="date-picker/Presets" />
+
+### Your own presets
+
+Each `DatePickerPreset` writes its `value`.
+
+<Demo name="date-picker/CustomPresets" />
+
+### Limits
+
+`min`, `max` and `unavailable` block dates. `unavailable` takes dates separated by commas.
+
+<Demo name="date-picker/Limits" />
+
+### Range length
+
+`minDays` and `maxDays` count both ends. `allowUnavailable` lets a range pass over blocked dates.
+
+<Demo name="date-picker/RangeLimits" />
+
+### Sizes
+
+A text trigger takes the field sizes. An icon size shows only the calendar icon, so give it an `aria-label`.
+
+<Demo name="date-picker/Sizes" />
+
+### Trigger variants
+
+The trigger takes every button variant. The default is `outline`.
+
+<Demo name="date-picker/Variants" />
+
+### Clear button
+
+<Demo name="date-picker/Clear" />
+
+### Language and week
+
+`locale` sets the language of the date on the trigger and the weekday names. `weekStartsOn` and `weekdayFormat` change the week. The month list and the preset names are in English.
+
+<Demo name="date-picker/Language" />
+
+### Calendar options
+
+<Demo name="date-picker/Calendar" />
+
+### Sheet
+
+With `presentation="auto"` the calendar slides up as a sheet on small touch screens.
+
+<Demo name="date-picker/Sheet" />
+
+### Disabled, read only and invalid
+
+<Demo name="date-picker/States" />
+
+### Forms
+
+A date is sent under `name`. For a range, set `startName` and `endName`. A reset restores `defaultValue`.
+
+<Demo name="date-picker/Form" />
+
+### Events
+
+Call `preventDefault()` on `valuechange` to refuse a date.
+
+<Demo name="date-picker/Events" />
+
+## API reference
+
+<PropsTable component="date-picker" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-open", "root, trigger, content", "While the calendar is open."],
+  ["data-placeholder", "trigger label", "While no date is chosen."],
+  ["data-disabled", "root, trigger, day", "While it cannot be used."],
+  ["data-readonly", "root", "While the date cannot be changed."],
+  ["data-selected", "day, preset", "While it is chosen."],
+  ["data-today", "day", "On today's date."],
+  ["data-unavailable", "day", "On a blocked date."],
+  ["data-outside", "day", "On a day from another month."],
+  ["data-range-start", "day", "On the first day of a range."],
+  ["data-range-middle", "day", "Between the two ends."],
+  ["data-range-end", "day", "On the last day of a range."],
+  ["data-preview", "day", "In the range being picked."],
+  ["data-side", "content", "The side the calendar opened on."],
+]} />
+
+The day styles are in `date-picker.css`, next to the components.
+
+## Keyboard and accessibility
+
+The trigger opens a dialog with focus on the chosen date, or else on today. Name the trigger with `aria-label`; the chosen date is added after the name.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Enter or Space", "Opens the calendar, or picks the focused date."],
+  ["Arrow left and right", "Moves one day."],
+  ["Arrow up and down", "Moves one week."],
+  ["Home and End", "Jumps to the start or end of the week."],
+  ["Page Up and Page Down", "Moves one month."],
+  ["Shift and Page Up or Page Down", "Moves one year."],
+  ["Escape", "Cancels an unfinished range, otherwise closes."],
+  ["Tab", "Moves through the controls."],
+]} />
+
+## Events
+
+Listen on the `ui-date-picker` element. Events do not bubble. Call `preventDefault()` on a change event to refuse it.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["valuechange", "value, reason", "The date is about to change. A range changes once both ends are set."],
+  ["monthchange", "value, reason", "The calendar is about to show another month."],
+  ["openchange", "value, reason", "The calendar is about to open or close."],
+  ["openchangecomplete", "value", "It has finished opening or closing."],
+  ["dismissattempt", "reason", "A close was refused because dismissible is false."],
+]} />
+
+## Dependencies
+
+<Dependencies item="date-picker" />

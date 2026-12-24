@@ -1,5 +1,7 @@
 {
   "name": "empty",
+  "title": "Empty",
+  "description": "What a list or page shows when there is nothing in it yet.",
   "registryDependencies": [
     "theme",
     "utils"

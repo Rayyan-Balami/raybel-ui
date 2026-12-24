@@ -1,0 +1,31 @@
+---
+import Menu from "@/components/ui/menu/Menu.astro";
+import MenuCheckboxItem from "@/components/ui/menu/MenuCheckboxItem.astro";
+import MenuContent from "@/components/ui/menu/MenuContent.astro";
+import MenuGroup from "@/components/ui/menu/MenuGroup.astro";
+import MenuGroupLabel from "@/components/ui/menu/MenuGroupLabel.astro";
+import MenuRadioGroup from "@/components/ui/menu/MenuRadioGroup.astro";
+import MenuRadioItem from "@/components/ui/menu/MenuRadioItem.astro";
+import MenuSeparator from "@/components/ui/menu/MenuSeparator.astro";
+import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
+---
+
+<Menu>
+	<MenuTrigger>View</MenuTrigger>
+	<MenuContent>
+		<MenuGroup>
+			<MenuGroupLabel>Show</MenuGroupLabel>
+			<MenuCheckboxItem value="toolbar" defaultChecked
+				>Toolbar</MenuCheckboxItem
+			>
+			<MenuCheckboxItem value="sidebar">Sidebar</MenuCheckboxItem>
+			<MenuCheckboxItem value="status" disabled>Status bar</MenuCheckboxItem>
+		</MenuGroup>
+		<MenuSeparator />
+		<MenuRadioGroup defaultValue="comfortable" aria-label="Density">
+			<MenuRadioItem value="compact">Compact</MenuRadioItem>
+			<MenuRadioItem value="comfortable">Comfortable</MenuRadioItem>
+			<MenuRadioItem value="spacious">Spacious</MenuRadioItem>
+		</MenuRadioGroup>
+	</MenuContent>
+</Menu>

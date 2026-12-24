@@ -1,0 +1,85 @@
+---
+import Image from "@/components/ui/image/Image.astro";
+import Lightbox from "@/components/ui/lightbox/Lightbox.astro";
+import LightboxTrigger from "@/components/ui/lightbox/LightboxTrigger.astro";
+---
+
+<Lightbox
+	defaultSidebarOpen
+	thumbnailRatio="16/9"
+	class="flex flex-wrap items-start justify-center gap-4"
+>
+	<LightboxTrigger>
+		<Image
+			src="/lightbox/chipin-ai.webp"
+			alt="Chipin AI assistant screen"
+			class="w-28 rounded-md border"
+		/>
+	</LightboxTrigger>
+	<LightboxTrigger>
+		<Image
+			src="/lightbox/balami-about.webp"
+			alt="Balami Clothing about page"
+			class="w-28 rounded-md border"
+		/>
+	</LightboxTrigger>
+	<LightboxTrigger>
+		<Image
+			src="/lightbox/chipin-mobile.webp"
+			alt="Chipin mobile screen"
+			class="w-28 rounded-md border"
+		/>
+	</LightboxTrigger>
+</Lightbox>
+<Lightbox
+	counter={false}
+	class="flex flex-wrap items-start justify-center gap-4"
+>
+	<LightboxTrigger>
+		<Image
+			src="/lightbox/chipin-ai.webp"
+			alt="Chipin AI assistant screen"
+			class="w-28 rounded-md border"
+		/>
+	</LightboxTrigger>
+	<LightboxTrigger>
+		<Image
+			src="/lightbox/balami-about.webp"
+			alt="Balami Clothing about page"
+			class="w-28 rounded-md border"
+		/>
+	</LightboxTrigger>
+	<LightboxTrigger>
+		<Image
+			src="/lightbox/chipin-mobile.webp"
+			alt="Chipin mobile screen"
+			class="w-28 rounded-md border"
+		/>
+	</LightboxTrigger>
+</Lightbox>
+<Lightbox
+	sidebar={false}
+	class="flex flex-wrap items-start justify-center gap-4"
+>
+	<LightboxTrigger>
+		<Image
+			src="/lightbox/chipin-ai.webp"
+			alt="Chipin AI assistant screen"
+			class="w-28 rounded-md border"
+		/>
+	</LightboxTrigger>
+	<LightboxTrigger>
+		<Image
+			src="/lightbox/balami-about.webp"
+			alt="Balami Clothing about page"
+			class="w-28 rounded-md border"
+		/>
+	</LightboxTrigger>
+	<LightboxTrigger>
+		<Image
+			src="/lightbox/chipin-mobile.webp"
+			alt="Chipin mobile screen"
+			class="w-28 rounded-md border"
+		/>
+	</LightboxTrigger>
+</Lightbox>

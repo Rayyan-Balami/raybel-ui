@@ -1,0 +1,79 @@
+---
+title: Copy button
+description: Copies a piece of text to the clipboard and shows that it worked.
+group: Actions
+---
+
+<Demo name="copy-button/Default" />
+
+## Installation
+
+<Install item="copy-button" />
+
+## Usage
+
+```ts
+import CopyButton from "@/components/ui/copy-button/CopyButton.astro";
+```
+
+```astro
+<CopyButton value="pnpm add @ui-sdk/web" label="Copy command" />
+```
+
+## Anatomy
+
+```txt
+CopyButton
+└─ <rb-copy-button>     copies the text, carries data-copied
+   └─ Button            your classes and attributes land here
+      └─ copy and check icons, or your content
+```
+
+## Examples
+
+### Variants and sizes
+
+It is a ghost, extra small icon button unless you say otherwise. It takes every [button](/docs/components/button) variant and size.
+
+<Demo name="copy-button/Variants" />
+
+### With text
+
+Your content replaces both icons, so add them back and switch them with `in-data-copied:`. Set `label` to the same words, since it names the button.
+
+<Demo name="copy-button/WithText" />
+
+### Copy event
+
+<Demo name="copy-button/Event" />
+
+## API reference
+
+<PropsTable component="copy-button" />
+
+## Styling
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-copied", "rb-copy-button", "For two seconds after a copy."],
+]} />
+
+## Keyboard and accessibility
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Enter or Space", "Copies the text."],
+  ["Tab", "Moves to the next control."],
+]} />
+
+The `label` prop is the accessible name, and it defaults to "Copy". After a copy, screen readers hear "Copied". The browser only allows copying on a secure page. If it refuses, the button does not change.
+
+## Events
+
+Listen on the `rb-copy-button` element around the button. The event does not bubble.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["copy", "value", "The text is on the clipboard."],
+]} />
+
+## Dependencies
+
+<Dependencies item="copy-button" />

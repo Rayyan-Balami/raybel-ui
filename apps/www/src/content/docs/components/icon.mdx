@@ -1,0 +1,73 @@
+---
+title: Icon
+description: Draws a named icon inline, sized and coloured like the text around it.
+group: Display
+---
+
+<Demo name="icon/Default" />
+
+## Installation
+
+<Install item="icon" />
+
+## Usage
+
+```ts
+import Icon from "@/components/ui/icon/Icon.astro";
+```
+
+```astro
+<Icon name="search" />
+<Icon name="lock" aria-label="Private" />
+```
+
+## Anatomy
+
+Icon is one part: an inline `svg`. The names live in `registry.ts` next to it.
+
+```txt
+Icon
+└─ <svg>    your classes and attributes land here
+```
+
+## Examples
+
+### All icons
+
+<Demo name="icon/All" />
+
+To add one, import its 24 by 24 SVG in `registry.ts` and give it a plain name in `icons`.
+
+### Sizes and colours
+
+An icon is `size-4` unless you say otherwise, and takes the current text colour.
+
+<Demo name="icon/Sizes" />
+
+### With a label
+
+An icon that carries meaning on its own needs an `aria-label`.
+
+<Demo name="icon/Label" />
+
+### In a button
+
+Name the button, not the icon. `data-icon` marks which side of the text the icon is on.
+
+<Demo name="icon/InButton" />
+
+## API reference
+
+<PropsTable component="icon" />
+
+## Styling
+
+Pass `class` to set the size and colour.
+
+## Keyboard and accessibility
+
+Without an `aria-label` the icon is hidden from screen readers. With one it is announced as an image with that name. It never takes focus.
+
+## Dependencies
+
+<Dependencies item="icon" />

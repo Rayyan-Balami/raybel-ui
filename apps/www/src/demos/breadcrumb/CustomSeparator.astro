@@ -1,0 +1,24 @@
+---
+import Breadcrumb from "@/components/ui/breadcrumb/Breadcrumb.astro";
+import BreadcrumbItem from "@/components/ui/breadcrumb/BreadcrumbItem.astro";
+import BreadcrumbLink from "@/components/ui/breadcrumb/BreadcrumbLink.astro";
+import BreadcrumbList from "@/components/ui/breadcrumb/BreadcrumbList.astro";
+import BreadcrumbPage from "@/components/ui/breadcrumb/BreadcrumbPage.astro";
+import BreadcrumbSeparator from "@/components/ui/breadcrumb/BreadcrumbSeparator.astro";
+---
+
+<Breadcrumb aria-label="Breadcrumb with slashes">
+	<BreadcrumbList>
+		<BreadcrumbItem>
+			<BreadcrumbLink href="/">Home</BreadcrumbLink>
+		</BreadcrumbItem>
+		<BreadcrumbSeparator>/</BreadcrumbSeparator>
+		<BreadcrumbItem>
+			<BreadcrumbLink href="/docs/components/button">Components</BreadcrumbLink>
+		</BreadcrumbItem>
+		<BreadcrumbSeparator>/</BreadcrumbSeparator>
+		<BreadcrumbItem>
+			<BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+		</BreadcrumbItem>
+	</BreadcrumbList>
+</Breadcrumb>

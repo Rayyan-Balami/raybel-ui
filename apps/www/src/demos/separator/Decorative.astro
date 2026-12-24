@@ -1,0 +1,14 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Separator from "@/components/ui/separator/Separator.astro";
+---
+
+<div class="flex w-full max-w-xs flex-col gap-3">
+	<Button>Sign in with passkey</Button>
+	<div class="flex items-center gap-3 text-sm text-muted-foreground">
+		<Separator decorative class="flex-1" />
+		or
+		<Separator decorative class="flex-1" />
+	</div>
+	<Button variant="outline">Email me a link</Button>
+</div>

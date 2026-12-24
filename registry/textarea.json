@@ -1,5 +1,7 @@
 {
   "name": "textarea",
+  "title": "Textarea",
+  "description": "A multiline text field with auto resize and a submit shortcut.",
   "registryDependencies": [
     "field",
     "theme",

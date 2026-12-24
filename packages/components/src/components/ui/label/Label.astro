@@ -15,6 +15,8 @@ const { class: className, for: htmlFor, debug, ...rest } = Astro.props;
 	for={htmlFor}
 	class={cn(
 		"text-sm font-medium text-foreground",
+		// Every label does something when clicked, unless its control is off.
+		"cursor-pointer has-data-disabled:cursor-default data-disabled:cursor-default",
 		"peer-disabled:cursor-default peer-disabled:opacity-40",
 		className,
 	)}
@@ -26,4 +28,7 @@ const { class: className, for: htmlFor, debug, ...rest } = Astro.props;
 
 <script>
 import "@ui-sdk/web/label";
+import { quietLabelFocus } from "@/lib/ui/utils";
+
+quietLabelFocus();
 </script>

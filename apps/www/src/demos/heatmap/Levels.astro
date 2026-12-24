@@ -1,0 +1,16 @@
+---
+import Heatmap from "@/components/ui/heatmap/Heatmap.astro";
+import HeatmapLegend from "@/components/ui/heatmap/HeatmapLegend.astro";
+
+const values = Array.from({ length: 16 * 7 }, (_, i) => (i * 7) % 13);
+---
+
+<Heatmap
+	interactive
+	levels={2}
+	max={8}
+	aria-label="Hours of focus per day, full colour from 8 hours"
+	values={values}
+>
+	<HeatmapLegend slot="legend" levels={2} less="0 h" more="8 h or more" />
+</Heatmap>

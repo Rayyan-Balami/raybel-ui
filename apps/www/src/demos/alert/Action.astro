@@ -1,0 +1,18 @@
+---
+import Alert from "@/components/ui/alert/Alert.astro";
+import AlertAction from "@/components/ui/alert/AlertAction.astro";
+import AlertDescription from "@/components/ui/alert/AlertDescription.astro";
+import AlertTitle from "@/components/ui/alert/AlertTitle.astro";
+import Button from "@/components/ui/button/Button.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+---
+
+<Alert class="max-w-md">
+	<Icon name="refresh" />
+	<AlertTitle>Update ready</AlertTitle>
+	<AlertDescription>Reload to get the new version.</AlertDescription>
+	<AlertAction>
+		<Button size="sm" variant="secondary">Reload</Button>
+		<Button size="sm" variant="ghost">Later</Button>
+	</AlertAction>
+</Alert>

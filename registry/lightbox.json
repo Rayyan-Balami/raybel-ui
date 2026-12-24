@@ -1,5 +1,7 @@
 {
   "name": "lightbox",
+  "title": "Lightbox",
+  "description": "Enlarges pictures or any content in place, with zoom, swipe and thumbnails.",
   "registryDependencies": [
     "button",
     "dialog",
@@ -20,7 +22,7 @@
     },
     {
       "path": "components/ui/lightbox/LightboxTrigger.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = Omit<HTMLAttributes<\"button\">, \"type\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* The thumbnail, as a button, so it opens with Enter and Space. Its name is its image's alt text, or aria-label. While its copy is enlarged the original stays in place but invisible, and the copy grows from exactly where it sits. */}\n<rb-lightbox-trigger class=\"contents\">\n\t<button\n\t\ttype=\"button\"\n\t\tdata-slot=\"lightbox-trigger\"\n\t\taria-haspopup=\"dialog\"\n\t\tclass={cn(\n\t\t\t\"block cursor-zoom-in text-start outline-none\",\n\t\t\t\"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n\t\t\t\"data-active:[&>*]:invisible\",\n\t\t\tclassName,\n\t\t)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</button>\n</rb-lightbox-trigger>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = Omit<HTMLAttributes<\"button\">, \"type\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* The thumbnail, as a button, so it opens with Enter and Space. Its name is its image's alt text, or aria-label. While its copy is enlarged the original stays in place but invisible, and the copy grows from exactly where it sits. */}\n<rb-lightbox-trigger class=\"contents\">\n\t<button\n\t\ttype=\"button\"\n\t\tdata-slot=\"lightbox-trigger\"\n\t\taria-haspopup=\"dialog\"\n\t\tclass={cn(\n\t\t\t\"block max-w-full cursor-zoom-in text-start outline-none\",\n\t\t\t\"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n\t\t\t\"data-active:[&>*]:invisible\",\n\t\t\tclassName,\n\t\t)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</button>\n</rb-lightbox-trigger>\n"
     },
     {
       "path": "components/ui/lightbox/content.ts",

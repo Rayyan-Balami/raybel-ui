@@ -1,0 +1,38 @@
+---
+import Accordion from "@/components/ui/accordion/Accordion.astro";
+import AccordionHeader from "@/components/ui/accordion/AccordionHeader.astro";
+import AccordionItem from "@/components/ui/accordion/AccordionItem.astro";
+import AccordionPanel from "@/components/ui/accordion/AccordionPanel.astro";
+import AccordionTrigger from "@/components/ui/accordion/AccordionTrigger.astro";
+---
+
+<div class="flex w-full max-w-md flex-col gap-3">
+	<Accordion data-demo="accordion-events">
+		<AccordionItem value="email">
+			<AccordionHeader>
+				<AccordionTrigger>Email</AccordionTrigger>
+			</AccordionHeader>
+			<AccordionPanel> Weekly summary and security alerts. </AccordionPanel>
+		</AccordionItem>
+		<AccordionItem value="push">
+			<AccordionHeader>
+				<AccordionTrigger>Push</AccordionTrigger>
+			</AccordionHeader>
+			<AccordionPanel> Mentions and replies. </AccordionPanel>
+		</AccordionItem>
+	</Accordion>
+	<p class="text-sm text-muted-foreground" aria-live="polite">
+		Open: <output>none</output>
+	</p>
+</div>
+
+<script>
+for (const accordion of document.querySelectorAll(
+	'[data-demo="accordion-events"]',
+))
+	accordion.addEventListener("valuechange", (event) => {
+		const { value } = (event as CustomEvent<{ value: string[] }>).detail;
+		const output = accordion.parentElement?.querySelector("output");
+		if (output) output.textContent = value.join(", ") || "none";
+	});
+</script>

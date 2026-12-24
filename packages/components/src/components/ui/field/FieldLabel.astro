@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
 
 type Props = HTMLAttributes<"label"> & {
 	/** Names the field when this part sits outside it. */
@@ -20,7 +21,10 @@ const {
 	data-slot={asChild ? undefined : "field-label"}
 	for={htmlFor}
 	as-child={asChild || undefined}
-	class={className}
+	class={cn(
+		"cursor-pointer has-data-disabled:cursor-default data-disabled:cursor-default",
+		className,
+	)}
 	{...rest}
 >
 	<slot />
@@ -28,4 +32,7 @@ const {
 
 <script>
 import "@ui-sdk/web/field";
+import { quietLabelFocus } from "@/lib/ui/utils";
+
+quietLabelFocus();
 </script>

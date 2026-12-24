@@ -1,0 +1,19 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Tooltip from "@/components/ui/tooltip/Tooltip.astro";
+import TooltipContent from "@/components/ui/tooltip/TooltipContent.astro";
+import TooltipTrigger from "@/components/ui/tooltip/TooltipTrigger.astro";
+---
+
+<Tooltip delay={0} closeDelay={0}>
+	<TooltipTrigger>
+		<Button variant="secondary">No delay</Button>
+	</TooltipTrigger>
+	<TooltipContent>Opens at once</TooltipContent>
+</Tooltip>
+<Tooltip delay={1000}>
+	<TooltipTrigger>
+		<Button variant="secondary">Slow</Button>
+	</TooltipTrigger>
+	<TooltipContent>Opens after one second</TooltipContent>
+</Tooltip>

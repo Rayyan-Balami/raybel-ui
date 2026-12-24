@@ -1,0 +1,19 @@
+---
+import Tabs from "@/components/ui/tabs/Tabs.astro";
+import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
+import TabsList from "@/components/ui/tabs/TabsList.astro";
+import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
+import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+---
+
+<Tabs defaultValue="general" orientation="vertical" class="w-full max-w-md">
+	<TabsList aria-label="Preferences">
+		<TabsTab value="general" defaultSelected>General</TabsTab>
+		<TabsTab value="security">Security</TabsTab>
+		<TabsTab value="billing">Billing</TabsTab>
+		<TabsIndicator />
+	</TabsList>
+	<TabsPanel value="general" defaultSelected>Language and time zone.</TabsPanel>
+	<TabsPanel value="security">Password and sign-in.</TabsPanel>
+	<TabsPanel value="billing">Plan and invoices.</TabsPanel>
+</Tabs>

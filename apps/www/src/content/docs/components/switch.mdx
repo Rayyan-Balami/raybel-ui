@@ -1,0 +1,98 @@
+---
+title: Switch
+description: Turns a setting on or off at once.
+group: Forms
+---
+
+<Demo name="switch/Default" />
+
+## Installation
+
+<Install item="switch" />
+
+## Usage
+
+```ts
+import Label from "@/components/ui/label/Label.astro";
+import Switch from "@/components/ui/switch/Switch.astro";
+```
+
+```astro
+<Label class="font-normal">
+  <Switch name="notifications" defaultChecked />
+  Email notifications
+</Label>
+```
+
+## Anatomy
+
+`Switch` adds its own `SwitchThumb`. Pass children to write it yourself.
+
+```txt
+Switch              the control
+└─ SwitchThumb      the moving dot
+```
+
+## Examples
+
+### States
+
+
+<Demo name="switch/States" />
+
+### In a field
+
+A field links the description and error to the switch.
+
+<Demo name="switch/Field" />
+
+### Form
+
+A switch needs a `name` to be sent. It sends its `value` while on, and nothing while off.
+
+<Demo name="switch/Form" />
+
+### Reacting to changes
+
+Listen for `checkedchange` to act on the new state.
+
+<Demo name="switch/Event" />
+
+## API reference
+
+<PropsTable component="switch" />
+
+## Styling
+
+Pass `class` to any part. These attributes reflect state:
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-checked", "switch, thumb", "While on."],
+  ["data-unchecked", "switch, thumb", "While off."],
+  ["data-disabled", "switch, thumb", "While disabled."],
+  ["data-readonly", "switch, thumb", "While read only."],
+  ["data-required", "switch, thumb", "While required."],
+  ["data-invalid", "switch", "While its field shows as invalid."],
+]} />
+
+## Keyboard and accessibility
+
+It is announced as a switch. Name it with a label or `aria-label`.
+
+<Table head={["Key", "What it does"]} rows={[
+  ["Space", "Turns it on or off."],
+  ["Enter", "Submits the form."],
+  ["Tab", "Moves to the next control."],
+]} />
+
+## Events
+
+Listen on the `ui-switch` element. Call `preventDefault()` to refuse the change.
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["checkedchange", "value, reason", "The switch is about to turn on or off."],
+]} />
+
+## Dependencies
+
+<Dependencies item="switch" />

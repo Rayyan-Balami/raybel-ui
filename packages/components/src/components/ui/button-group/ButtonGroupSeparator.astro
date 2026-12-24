@@ -12,7 +12,7 @@ const { class: className, ...rest } = Astro.props;
 	data-slot="button-group-separator"
 	aria-hidden="true"
 	class={cn(
-		"block z-1 w-px self-stretch bg-background in-data-[orientation=vertical]:h-px in-data-[orientation=vertical]:w-full",
+		"block z-1 w-px self-stretch bg-background [[data-slot=button-group][data-orientation=vertical]>&]:h-px [[data-slot=button-group][data-orientation=vertical]>&]:w-full",
 		className,
 	)}
 	{...rest}

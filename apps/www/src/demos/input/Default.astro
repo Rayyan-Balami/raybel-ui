@@ -1,0 +1,12 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Input from "@/components/ui/input/Input.astro";
+---
+
+<Field class="w-full max-w-sm">
+	<FieldLabel>Username</FieldLabel>
+	<Input name="username" placeholder="hollis" autocomplete="username" />
+	<FieldDescription>Letters and numbers only.</FieldDescription>
+</Field>

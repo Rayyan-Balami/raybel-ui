@@ -1,0 +1,44 @@
+---
+import Combobox from "@/components/ui/combobox/Combobox.astro";
+import ComboboxClear from "@/components/ui/combobox/ComboboxClear.astro";
+import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
+import ComboboxEmpty from "@/components/ui/combobox/ComboboxEmpty.astro";
+import ComboboxGroup from "@/components/ui/combobox/ComboboxGroup.astro";
+import ComboboxGroupLabel from "@/components/ui/combobox/ComboboxGroupLabel.astro";
+import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
+import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
+import ComboboxSeparator from "@/components/ui/combobox/ComboboxSeparator.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import InputGroup from "@/components/ui/input-group/InputGroup.astro";
+import InputGroupAddon from "@/components/ui/input-group/InputGroupAddon.astro";
+---
+
+<Field class="w-full max-w-xs">
+	<FieldLabel>Food</FieldLabel>
+	<Combobox defaultValue="carrot">
+		<InputGroup>
+			<ComboboxInput variant="grouped" placeholder="Search food" />
+			<InputGroupAddon align="inline-end">
+				<ComboboxClear />
+			</InputGroupAddon>
+		</InputGroup>
+		<ComboboxContent>
+			<ComboboxList>
+				<ComboboxEmpty>No food found.</ComboboxEmpty>
+				<ComboboxGroup>
+					<ComboboxGroupLabel>Fruit</ComboboxGroupLabel>
+					<ComboboxItem value="apple">Apple</ComboboxItem>
+					<ComboboxItem value="banana">Banana</ComboboxItem>
+				</ComboboxGroup>
+				<ComboboxSeparator />
+				<ComboboxGroup>
+					<ComboboxGroupLabel>Vegetables</ComboboxGroupLabel>
+					<ComboboxItem value="carrot">Carrot</ComboboxItem>
+					<ComboboxItem value="leek">Leek</ComboboxItem>
+				</ComboboxGroup>
+			</ComboboxList>
+		</ComboboxContent>
+	</Combobox>
+</Field>

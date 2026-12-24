@@ -1,0 +1,22 @@
+---
+import Field from "@/components/ui/field/Field.astro";
+import FieldError from "@/components/ui/field/FieldError.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import Input from "@/components/ui/input/Input.astro";
+---
+
+<div class="flex w-full max-w-sm flex-col gap-4">
+	<Field invalid>
+		<FieldLabel>Email</FieldLabel>
+		<Input name="email-error" type="email" defaultValue="not-an-email" />
+		<FieldError match="true">Enter a valid email address.</FieldError>
+	</Field>
+	<Field>
+		<FieldLabel>Team</FieldLabel>
+		<Input name="team" defaultValue="Acme Inc" readOnly />
+	</Field>
+	<Field disabled>
+		<FieldLabel>Invite</FieldLabel>
+		<Input name="invite" defaultValue="locked" disabled />
+	</Field>
+</div>

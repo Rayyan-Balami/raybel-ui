@@ -20,7 +20,7 @@ const {
 <ui-date-picker-clear for={htmlFor} class="contents">
 	<button
 		type={type}
-		aria-label="Clear value"
+		aria-label={rest["aria-label"] ?? "Clear value"}
 		class={cn(inputGroupIconButtonVariants(), "data-empty:hidden", className)}
 		{...rest}
 	>

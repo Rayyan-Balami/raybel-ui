@@ -12,6 +12,13 @@ export type Prop = {
 /** The props of one part, and what else it accepts. */
 export type Part = { name: string; props: Prop[]; inherits: string[] };
 
+/** Props that mean the same on every part: explained once, then only named. */
+export const COMMON: Record<string, string> = {
+  for: "names the root when the part sits outside it",
+  asChild: "binds the part to its first child",
+  debug: "logs state changes to the console, in development builds",
+};
+
 const astro = import.meta.glob<string>(
   "../../../../packages/components/src/components/ui/*/*.astro",
   { eager: true, query: "?raw", import: "default" },
@@ -129,7 +136,20 @@ function read(path: string, source: string): Part {
         }
       }
 
+  for (const key of Object.keys(COMMON))
+    if (props.delete(key)) inherits.push(key);
+
   return { name, props: [...props.values()], inherits };
+}
+
+/** One sentence for the common props that these parts take. */
+export function note(found: Part[]) {
+  const used = Object.entries(COMMON).filter(([key]) =>
+    found.some((part) => part.inherits.includes(key)),
+  );
+  return used.length
+    ? `Shared by many parts: ${used.map(([key, text]) => `\`${key}\` ${text}`).join("; ")}.`
+    : "";
 }
 
 /** Every part of a component, the root first. */

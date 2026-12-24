@@ -1,0 +1,25 @@
+---
+import Dialog from "@/components/ui/dialog/Dialog.astro";
+import DialogBackdrop from "@/components/ui/dialog/DialogBackdrop.astro";
+import DialogClose from "@/components/ui/dialog/DialogClose.astro";
+import DialogContent from "@/components/ui/dialog/DialogContent.astro";
+import DialogDescription from "@/components/ui/dialog/DialogDescription.astro";
+import DialogFooter from "@/components/ui/dialog/DialogFooter.astro";
+import DialogTitle from "@/components/ui/dialog/DialogTitle.astro";
+import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
+---
+
+<Dialog dismissible={false}>
+	<DialogTrigger>Accept the update</DialogTrigger>
+	<DialogBackdrop />
+	<DialogContent>
+		<DialogTitle>Update required</DialogTitle>
+		<DialogDescription>
+			Escape and outside presses do nothing here. Use a button.
+		</DialogDescription>
+		<DialogFooter>
+			<DialogClose>Later</DialogClose>
+			<DialogClose variant="default">Update</DialogClose>
+		</DialogFooter>
+	</DialogContent>
+</Dialog>

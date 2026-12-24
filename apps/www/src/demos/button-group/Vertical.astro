@@ -1,0 +1,14 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import ButtonGroup from "@/components/ui/button-group/ButtonGroup.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+---
+
+<ButtonGroup orientation="vertical" aria-label="Zoom">
+	<Button variant="outline" size="icon" aria-label="Zoom in">
+		<Icon name="plus" />
+	</Button>
+	<Button variant="outline" size="icon" aria-label="Zoom out">
+		<Icon name="minus" />
+	</Button>
+</ButtonGroup>

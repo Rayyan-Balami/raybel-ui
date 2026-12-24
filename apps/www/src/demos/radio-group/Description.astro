@@ -1,0 +1,40 @@
+---
+import FieldLegend from "@/components/ui/field/FieldLegend.astro";
+import FieldSet from "@/components/ui/field/FieldSet.astro";
+import Label from "@/components/ui/label/Label.astro";
+import RadioGroup from "@/components/ui/radio-group/RadioGroup.astro";
+import RadioGroupItem from "@/components/ui/radio-group/RadioGroupItem.astro";
+---
+
+<FieldSet>
+	<FieldLegend>Shipping</FieldLegend>
+	<RadioGroup defaultValue="standard">
+		<Label class="font-normal">
+			<RadioGroupItem value="standard" />
+			<span>
+				Standard
+				<span class="block text-muted-foreground"
+					>Arrives in 4 to 6 working days.</span
+				>
+			</span>
+		</Label>
+		<Label class="font-normal">
+			<RadioGroupItem value="express" />
+			<span>
+				Express
+				<span class="block text-muted-foreground"
+					>Arrives the next working day.</span
+				>
+			</span>
+		</Label>
+		<Label class="font-normal">
+			<RadioGroupItem value="pickup" disabled />
+			<span>
+				Pick up in store
+				<span class="block text-muted-foreground"
+					>Not available in your area yet.</span
+				>
+			</span>
+		</Label>
+	</RadioGroup>
+</FieldSet>
