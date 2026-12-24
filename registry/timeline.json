@@ -30,7 +30,7 @@
     },
     {
       "path": "components/ui/timeline/TimelineTime.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<ui-timeline-time\n\tclass={cn(\"block text-xs text-muted-foreground\", className)}\n\t{...rest}\n>\n\t<slot />\n</ui-timeline-time>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<ui-timeline-time\n\tdata-slot=\"timeline-time\"\n\tclass={cn(\"block text-xs text-muted-foreground\", className)}\n\t{...rest}\n>\n\t<slot />\n</ui-timeline-time>\n"
     },
     {
       "path": "components/ui/timeline/TimelineTitle.astro",

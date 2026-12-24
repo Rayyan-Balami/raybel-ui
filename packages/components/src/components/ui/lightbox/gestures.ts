@@ -24,7 +24,7 @@ export const CONTENT = '[data-slot="lightbox-frame"]';
 export const PANELS =
   '[data-slot="lightbox-sidebar"], [data-slot="lightbox-toolbar"], [data-slot="lightbox-nav"]';
 /** The controls: a press on them is theirs, not a gesture on the content. */
-export const CONTROLS = `[data-part$="-trigger"], ${PANELS}, [data-slot="lightbox-sidebar-backdrop"]`;
+export const CONTROLS = `[data-part$="-trigger"], ${PANELS}, [data-slot="lightbox-sidebar-backdrop"], [data-slot="lightbox-count"]`;
 
 type Options = {
   zoom: Zoom;

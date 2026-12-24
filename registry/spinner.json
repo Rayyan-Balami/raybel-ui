@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "components/ui/spinner/Spinner.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** What a screen reader says. Defaults to \"Loading\". */\n\t\"aria-label\"?: string;\n};\n\nconst {\n\t\"aria-label\": ariaLabel = \"Loading\",\n\tclass: className,\n\t...rest\n} = Astro.props;\n---\n\n<rb-spinner\n\tdata-slot=\"spinner\"\n\trole=\"status\"\n\taria-label={ariaLabel}\n\tclass={cn(\"inline-flex size-4 shrink-0 text-muted-foreground\", className)}\n\t{...rest}\n>\n\t<Icon\n\t\tname=\"spinner\"\n\t\tclass=\"size-full animate-spin motion-reduce:animate-none\"\n\t/>\n</rb-spinner>\n\n<script>\nimport \"./spinner\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** What a screen reader says. Defaults to \"Loading\". */\n\t\"aria-label\"?: string;\n};\n\nconst {\n\t\"aria-label\": ariaLabel = \"Loading\",\n\tclass: className,\n\t...rest\n} = Astro.props;\n---\n\n<rb-spinner\n\tdata-slot=\"spinner\"\n\trole=\"status\"\n\tclass={cn(\"inline-flex size-4 shrink-0 text-muted-foreground\", className)}\n\t{...rest}\n>\n\t<Icon\n\t\tname=\"spinner\"\n\t\tclass=\"size-full animate-spin motion-reduce:animate-none\"\n\t/>\n\t<span class=\"sr-only\">{ariaLabel}</span>\n</rb-spinner>\n\n<script>\nimport \"./spinner\";\n</script>\n"
     },
     {
       "path": "components/ui/spinner/spinner.ts",

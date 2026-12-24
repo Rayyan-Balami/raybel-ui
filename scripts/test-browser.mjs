@@ -174,3 +174,106 @@ test("lightbox: a dialog that moves through its items", async () => {
   );
   await done();
 });
+
+test("lightbox: the api waits for it to open, and a cancelled move stays put", async () => {
+  const { page, done } = await playground();
+  const group = page
+    .locator("rb-lightbox")
+    .filter({ has: page.locator("rb-lightbox-trigger").nth(2) })
+    .first();
+  const result = await group.evaluate(async (el) => {
+    const wait = () => new Promise((resolve) => setTimeout(resolve, 600));
+    const open = () => el.querySelector('[data-part="content"][data-open]');
+    const current = () =>
+      el.querySelectorAll("rb-lightbox-trigger > [data-active]").length;
+    const trigger = el.querySelector("rb-lightbox-trigger button");
+    trigger.click();
+    await wait();
+    el.api.close();
+    await wait();
+    el.api.next();
+    const whileClosed = current();
+
+    const events = [];
+    for (const type of ["openchange", "indexchange"])
+      el.addEventListener(type, (event) => {
+        if (event.target !== el) return;
+        events.push(`${type} ${event.detail.value}`);
+        if (type === "indexchange") event.preventDefault();
+      });
+    trigger.click();
+    await wait();
+    el.api.next();
+    await wait();
+    const stayed = el.querySelector("rb-lightbox-count")?.textContent;
+    el.api.close();
+    await wait();
+    // Opening another item is refused before anything says the lightbox opened.
+    el.querySelectorAll("rb-lightbox-trigger button")[1].click();
+    await wait();
+    return { whileClosed, stayed, events, open: !!open() };
+  });
+  assert.equal(result.whileClosed, 0);
+  if (result.stayed) assert.match(result.stayed, /^1 \//);
+  assert.deepEqual(result.events, [
+    "openchange true",
+    "indexchange 1",
+    "openchange false",
+    "indexchange 1",
+  ]);
+  assert.equal(result.open, false);
+  await done();
+});
+
+test("combobox: the trigger follows the value, also after a move", async () => {
+  const { page, done } = await playground();
+  const box = page
+    .locator("ui-combobox")
+    .filter({ has: page.locator("[data-combobox-label]") })
+    .first();
+  const label = box.locator("[data-combobox-label]").first();
+  const placeholder = await label.textContent();
+  const value = await box
+    .locator("ui-combobox-item")
+    .first()
+    .getAttribute("value");
+  await box.evaluate((el, next) => el.setAttribute("value", next), value);
+  await page.waitForFunction(
+    ([node, empty]) => node.textContent !== empty,
+    [await label.elementHandle(), placeholder],
+  );
+  // Out of the page and back, then cleared: the first placeholder returns.
+  await box.evaluate((el) => {
+    const parent = el.parentElement;
+    el.remove();
+    return new Promise((resolve) =>
+      setTimeout(() => resolve(parent.append(el)), 100),
+    );
+  });
+  await page.waitForTimeout(200);
+  await box.evaluate((el) => {
+    el.value = null;
+  });
+  await page.waitForTimeout(100);
+  assert.equal((await label.textContent()).trim(), placeholder.trim());
+  await done();
+});
+
+test("switch and table: focus shows, and only an overflowing table takes it", async () => {
+  const { page, done } = await playground();
+  const toggle = page.locator("ui-switch[data-checked]:not([data-disabled])");
+  await toggle.first().focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  assert.equal(
+    await toggle.first().evaluate((el) => getComputedStyle(el).outlineStyle),
+    "solid",
+  );
+  const scroller = page.locator("rb-table-scroller").first();
+  assert.equal(await scroller.getAttribute("tabindex"), null);
+  await scroller.evaluate((el) => {
+    el.style.width = "80px";
+  });
+  await page.locator("rb-table-scroller[tabindex='0']").first().waitFor();
+  await done();
+});

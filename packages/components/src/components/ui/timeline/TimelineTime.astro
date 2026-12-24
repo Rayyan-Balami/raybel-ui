@@ -8,6 +8,7 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 <ui-timeline-time
+	data-slot="timeline-time"
 	class={cn("block text-xs text-muted-foreground", className)}
 	{...rest}
 >

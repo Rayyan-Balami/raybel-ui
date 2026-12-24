@@ -209,9 +209,12 @@ export function createStage(
       size = { width: box.width, height: box.height };
   };
 
-  // Put trigger `i` in the frame. False when it has no size to start from (it is hidden),
-  // or when `indexchange` was cancelled.
-  const show = (i: number) => {
+  /** Whether `indexchange` lets item `i` come up. */
+  const announceIndex = (i: number) =>
+    i === store.get().index || change("index", i, { reason: "imperative" });
+
+  // Put trigger `i` in the frame: "hidden" when it has no size to start from.
+  const show = (i: number): "shown" | "hidden" | "cancelled" => {
     const el = contentOf(triggers[i]);
     // The frame returns to the original on close, so bring it on screen.
     el.scrollIntoView({
@@ -220,11 +223,10 @@ export function createStage(
       behavior: "instant",
     });
     const box = el.getBoundingClientRect();
-    if (!box.width || !box.height) return false;
+    if (!box.width || !box.height) return "hidden";
 
     const was = store.get().index;
-    if (i !== was && !change("index", i, { reason: "imperative" }))
-      return false;
+    if (!announceIndex(i)) return "cancelled";
     triggers[was]?.removeAttribute("data-active");
     triggers[i].toggleAttribute("data-active", true);
     source = el;
@@ -243,7 +245,7 @@ export function createStage(
         },
         { once: true },
       );
-    return true;
+    return "shown";
   };
 
   // On a narrow screen there is no room beside the content, so the sidebar opens on top of it.
@@ -291,8 +293,11 @@ export function createStage(
     if (!wire() || !host || host.open) return;
     readTriggers();
     const i = triggers.indexOf(trigger);
-    if (i < 0 || !change("open", true, { reason: "trigger-press", event }))
-      return;
+    if (i < 0) return;
+    // Asked before `openchange`, which must not report an opening that then does not happen.
+    const box = contentOf(triggers[i]).getBoundingClientRect();
+    if (!box.width || !box.height || !announceIndex(i)) return;
+    if (!change("open", true, { reason: "trigger-press", event })) return;
     zoom.reset();
     opener = document.activeElement as HTMLElement | null;
     // Locking page scroll can shift the page, so measure once the dialog is open.
@@ -300,12 +305,7 @@ export function createStage(
     // The frame still remembers where the last item closed to. Without this, it would first
     // travel from there to this item's start, and open from the wrong place.
     frame.toggleAttribute("data-instant", true);
-    if (!show(i)) {
-      frame.removeAttribute("data-instant");
-      store.set({ open: false });
-      host.open = false;
-      return;
-    }
+    show(i);
     window.addEventListener("resize", layout);
     if (options.defaultSidebarOpen && !alone() && !compact.matches)
       setSidebar(true);
@@ -329,7 +329,7 @@ export function createStage(
   // side (x, y) points to, each -1, 0 or 1. Both frames move that far over: the old one fades
   // out first, then the new one fades in. A change that comes while another is moving does not
   // wait: the moving item turns to leave from where it is, so the motion keeps up with the
-  // presses. False when `i` is hidden.
+  // presses. Returns what `show` did.
   const swap = (i: number, x: number, y: number) => {
     const out = frame;
     const into = out === a ? b : a;
@@ -337,10 +337,11 @@ export function createStage(
     into.toggleAttribute("data-instant", true);
     into.removeAttribute("data-leaving");
     frame = into;
-    if (!show(i)) {
+    const shown = show(i);
+    if (shown !== "shown") {
       frame = out;
       into.removeAttribute("data-instant");
-      return false;
+      return shown;
     }
     const sx = x * TRAVEL;
     const sy = y * TRAVEL;
@@ -352,7 +353,7 @@ export function createStage(
     slide(out, -sx, -sy, 0);
     zoom.reset();
     void settle(into, out);
-    return true;
+    return shown;
   };
 
   // The next visible trigger in that direction, wrapping around. Sideways, it slides in from
@@ -362,20 +363,21 @@ export function createStage(
     swap(i, axis === "x" ? side : 0, axis === "y" ? side : 0);
 
   const step = (by: number, axis: "x" | "y" = "x") => {
-    if (closing || alone()) return;
+    if (!host?.open || closing || alone()) return;
     const n = triggers.length;
     const side = axis === "x" ? by * dir() : by;
     for (let k = 1; k < n; k++) {
       const at = store.get().index + by * k;
       if (!(options.loop ?? true) && (at < 0 || at >= n)) return;
       const i = ((at % n) + n) % n;
-      if (swapAlong(i, axis, side)) return;
+      // A hidden item is passed over; a cancelled change stays where it is.
+      if (swapAlong(i, axis, side) !== "hidden") return;
     }
   };
 
   const jump = (i: number) => {
     const { index } = store.get();
-    if (closing || i === index || !triggers[i]) return;
+    if (!host?.open || closing || i === index || !triggers[i]) return;
     const by = i > index ? 1 : -1;
     swapAlong(i, pickAxis, pickAxis === "x" ? by * dir() : by);
   };

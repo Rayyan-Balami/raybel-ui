@@ -11,13 +11,20 @@ export function uid(prefix: string) {
   return `${prefix}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-/** Run `after` whenever code sets `element[property]`, which fires no event. */
+/**
+ * Runs `after` now and whenever code sets `element[property]`, which fires no event.
+ * Returns what undoes it.
+ */
 export function onPropertySet(
   element: HTMLElement,
   property: string,
   after: () => void,
 ) {
+  let stopped = false;
+  let undo = () => {};
   void customElements.whenDefined(element.localName).then(() => {
+    if (stopped) return;
+    const own = Object.getOwnPropertyDescriptor(element, property);
     let owner = element;
     let found: PropertyDescriptor | undefined;
     while (!found && owner) {
@@ -34,6 +41,14 @@ export function onPropertySet(
         after();
       },
     });
+    undo = () => {
+      if (own) Object.defineProperty(element, property, own);
+      else delete (element as unknown as Record<string, unknown>)[property];
+    };
     after();
   });
+  return () => {
+    stopped = true;
+    undo();
+  };
 }

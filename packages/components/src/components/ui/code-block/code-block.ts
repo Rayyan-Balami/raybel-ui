@@ -50,15 +50,23 @@ const codeBlock = definePrimitive({
       bind: (el, part) => {
         if (!part.props.collapsible) return;
         // It has no height yet inside a closed tab or <details>.
-        const fit = new ResizeObserver(() => {
+        const measure = () => {
           if (part.store.get().expanded) return;
           part.store.set({
             fits: el.clientHeight > 0 && el.scrollHeight <= el.clientHeight + 1,
           });
-        });
+        };
+        const fit = new ResizeObserver(measure);
         fit.observe(el);
+        // Short code that started expanded keeps its size on "Show less", so it is measured here.
+        let was = part.store.get().expanded;
         const stop = part.store.subscribe(() => {
-          if (!part.store.get().expanded) el.scrollTop = 0;
+          const { expanded } = part.store.get();
+          if (was && !expanded) {
+            el.scrollTop = 0;
+            requestAnimationFrame(measure);
+          }
+          was = expanded;
         });
         return () => {
           fit.disconnect();

@@ -18,7 +18,6 @@ const {
 <rb-spinner
 	data-slot="spinner"
 	role="status"
-	aria-label={ariaLabel}
 	class={cn("inline-flex size-4 shrink-0 text-muted-foreground", className)}
 	{...rest}
 >
@@ -26,6 +25,7 @@ const {
 		name="spinner"
 		class="size-full animate-spin motion-reduce:animate-none"
 	/>
+	<span class="sr-only">{ariaLabel}</span>
 </rb-spinner>
 
 <script>

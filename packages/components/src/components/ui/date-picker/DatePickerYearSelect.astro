@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
 import DatePickerHeaderCombobox from "./DatePickerHeaderCombobox.astro";
 
 type Props = HTMLAttributes<"div">;
@@ -13,4 +14,9 @@ const { ...rest } = Astro.props;
 	triggerLabel="Year"
 	searchPlaceholder="Search year"
 	emptyLabel="No year found."
-/>
+>
+	{/* One row, copied for each year. */}
+	<template data-date-picker-item>
+		<ComboboxItem value="" label="" />
+	</template>
+</DatePickerHeaderCombobox>

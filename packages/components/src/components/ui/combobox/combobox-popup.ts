@@ -41,9 +41,12 @@ const wireTriggerLabel = (
 ) => {
   const label = button.querySelector<HTMLElement>("[data-combobox-label]");
   if (!label) return;
-  const placeholder = label.textContent?.trim() ?? "";
+  // Kept on the element: after a reconnect the label already shows a value.
+  label.dataset.emptyText ??= label.textContent?.trim() ?? "";
+  const placeholder = label.dataset.emptyText;
   // A trigger with a name of its own keeps it, followed by the value it would otherwise hide.
-  const name = button.getAttribute("aria-label");
+  button.dataset.ownName ??= button.getAttribute("aria-label") ?? "";
+  const name = button.dataset.ownName;
   const paint = (value: ComboboxRoot["value"] = root.value) => {
     const text = [value ?? []]
       .flat()
@@ -63,7 +66,14 @@ const wireTriggerLabel = (
     },
     { signal },
   );
-  onPropertySet(root, "value", () => paint());
+  signal.addEventListener(
+    "abort",
+    onPropertySet(root, "value", () => paint()),
+  );
+  // Nor does setting the attribute.
+  const attribute = new MutationObserver(() => paint());
+  attribute.observe(root, { attributeFilter: ["value"] });
+  signal.addEventListener("abort", () => attribute.disconnect());
 };
 
 const wire = (root: ComboboxRoot, signal: AbortSignal) => {

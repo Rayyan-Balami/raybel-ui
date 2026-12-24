@@ -59,9 +59,12 @@ const wire = (root: DatePickerRoot) => {
   );
   const label = button?.querySelector<HTMLElement>("[data-date-picker-label]");
   if (!button || !label) return cleanup;
-  const placeholder = label.textContent?.trim() ?? "";
+  // Kept on the element: after a reconnect the label already shows a value.
+  label.dataset.emptyText ??= label.textContent?.trim() ?? "";
+  const placeholder = label.dataset.emptyText;
   // A trigger with a name of its own keeps it, followed by the date it would otherwise hide.
-  const name = button.getAttribute("aria-label");
+  button.dataset.ownName ??= button.getAttribute("aria-label") ?? "";
+  const name = button.dataset.ownName;
   const paint = (value: unknown = root.value) => {
     const text = labelForValue(root, value);
     label.textContent = text || placeholder;
@@ -77,7 +80,14 @@ const wire = (root: DatePickerRoot) => {
     },
     { signal },
   );
-  onPropertySet(root, "value", () => paint());
+  signal.addEventListener(
+    "abort",
+    onPropertySet(root, "value", () => paint()),
+  );
+  // Nor does setting the attribute.
+  const attribute = new MutationObserver(() => paint());
+  attribute.observe(root, { attributeFilter: ["value"] });
+  signal.addEventListener("abort", () => attribute.disconnect());
   return cleanup;
 };
 

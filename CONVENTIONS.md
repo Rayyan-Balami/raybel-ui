@@ -2,7 +2,7 @@
 
 Every component in `packages/components/src/components/ui` follows these rules, so that each one reads, installs and behaves like the others. When a component needs an exception, its code says why in a comment.
 
-`pnpm check` enforces every rule a script can test (`scripts/check-conventions.mjs`): file names, UI-SDK imports, a primitive for every custom component, prop docs, `{...rest}` order, `-trigger` button parts, icon use, `variants.ts` exports, import paths, doc comments on exports, and `<style>` scoping. The rest is for review.
+`pnpm check` enforces every rule a script can test (`scripts/check-conventions.mjs`): file names, UI-SDK imports, the name of each custom primitive, prop docs, `{...rest}` order, `-trigger` button parts, icon use, `variants.ts` exports, import paths, doc comments on exports, and `<style>` scoping. The rest is for review.
 
 ## One way only
 
@@ -11,7 +11,7 @@ The kit is still changing fast and each user owns their copy, so nothing is kept
 ## UI-SDK first
 
 1. Use `@ui-sdk/web` for every component the kit ships that UI-SDK already has: Button, Dialog, Select, and the rest of that set. Import the matching `@ui-sdk/web/<name>` entry so the custom elements register in the browser.
-2. `@ui-sdk/core` is the peer package. It holds the behaviours those elements run, `layer.css`, and the primitives (`definePrimitive`, `createParts`) for a component UI-SDK does not ship yet. (see Scripts).
+2. `@ui-sdk/core` is the peer package. It holds the behaviours those elements run, `layer.css`, and the primitives (`definePrimitive`, `createParts`) for a component UI-SDK does not ship yet..
 3. A component UI-SDK does not ship (Heatmap, Lightbox, Image, BrowserFrame, Kbd, Card, Badge, Alert, Table, Skeleton, Spinner, Empty, ButtonGroup, Breadcrumb, CodeBlock, CopyButton, ThemeToggle) is still a UI-SDK primitive of its own.
 4. Style the native control or the UI-SDK part. Put classes on the inner `button` or `input` when the part wraps one.
 5. Compose the exact parts in the UI-SDK docs. Field is `Field`, `FieldLabel`, the control, `FieldDescription` and `FieldError`. Related fields go in `FieldSet`, `FieldLegend`, and `FieldGroup`. Checkbox, Switch and Radio are the control only; wrap them in a label at the call site. Group labels are their own parts: `SelectGroupLabel`, `ComboboxGroupLabel`, `MenuGroupLabel`.
@@ -78,13 +78,13 @@ The markup is the interface between a component, UI-SDK, and anyone styling it.
 | `data-open`, `data-checked`, `data-highlighted`, `data-selected` | State UI-SDK writes. Style with `data-open:`, `data-checked:`, and the rest.                                                       |                               |
 | `--anchor-width`, `--available-height`                           | Popup size hooks from UI-SDK.                                                                                                      |                               |
 
-On `Kbd`, `Image` and `Table`, `class` and the other attributes go on the native element (`<kbd>`, `<img>`), not the `rb-` wrapper.
+Where an `rb-` element wraps a native one (`<kbd>`, `<img>`, `<table>`, a list, a link or a paragraph), `class` and the other attributes go on the native element.
 
 Triggers and closes wrap a native `<button>` or link. Standalone Button wraps `ui-button`. Accordion open state starts as `defaultValue`. Avatar takes a direct child `img`. Menus divide groups with `MenuSeparator`. Selects and comboboxes put items in `SelectList` and `ComboboxList`. `TabsList` is `ui-tabs-list`; compose `TabsIndicator` inside it. Calendar weeks keep the SDK table layout.
 
 ## Scripts
 
-Every custom component is a UI-SDK primitive: `<name>.ts` calls `definePrimitive` and `createParts`, and the component's `<script>` imports it, `import "./<name>"`. There is no wrapper of our own around either.
+Every custom component with an element of its own is a UI-SDK primitive (Icon and PanelButton only compose others): `<name>.ts` calls `definePrimitive` and `createParts`, and the component's `<script>` imports it, `import "./<name>"`. There is no wrapper of our own around either.
 
 ```ts
 const card = definePrimitive({

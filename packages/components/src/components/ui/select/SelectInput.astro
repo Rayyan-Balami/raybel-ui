@@ -7,11 +7,23 @@ type Props = HTMLAttributes<"input"> & {
 	for?: string;
 };
 
-const { class: className, for: htmlFor, ...rest } = Astro.props;
+const {
+	class: className,
+	for: htmlFor,
+	placeholder,
+	"aria-label": ariaLabel,
+	...rest
+} = Astro.props;
 ---
 
-<ui-select-input for={htmlFor} class="contents">
+<ui-select-input
+	for={htmlFor}
+	class="flex w-full min-w-0 shrink-0 border-b border-border"
+>
 	<input
+		// A search row has no label of its own.
+		aria-label={ariaLabel ?? placeholder}
+		placeholder={placeholder}
 		class={cn(
 			"w-full bg-transparent px-2.5 py-1.5 text-sm outline-none placeholder:text-muted-foreground",
 			className,

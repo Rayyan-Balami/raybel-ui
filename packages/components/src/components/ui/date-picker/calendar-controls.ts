@@ -2,7 +2,6 @@ import "@ui-sdk/web/combobox";
 import "@ui-sdk/web/date-picker";
 import { definePrimitive } from "@ui-sdk/core";
 import { createParts } from "@ui-sdk/web";
-import { listItemVariants } from "@/lib/ui/popup";
 import { onPropertySet } from "@/lib/ui/utils";
 import { defaultCalendarYearSpan } from "./months";
 
@@ -67,12 +66,17 @@ const ensureYearItems = (
     return;
   for (const item of list.querySelectorAll("ui-combobox-item")) item.remove();
 
+  const row = yearBox.querySelector<HTMLTemplateElement>(
+    "template[data-date-picker-item]",
+  )?.content.firstElementChild;
+  if (!row) return;
+
   for (const year of yearsForPicker(picker, focusYear)) {
-    const item = document.createElement("ui-combobox-item");
+    const item = row.cloneNode(true) as HTMLElement;
     item.setAttribute("value", year);
     item.setAttribute("label", year);
-    item.className = listItemVariants();
-    item.textContent = year;
+    const text = item.querySelector("ui-combobox-item-text");
+    if (text) text.textContent = year;
     list.append(item);
   }
 };
@@ -118,11 +122,14 @@ const wire = (content: HTMLElement, signal: AbortSignal) => {
   );
 
   // Setting the month in code fires no monthchange.
-  onPropertySet(picker, "month", () => {
-    const month = monthFromPicker(picker);
-    ensureYearItems(yearBox, picker, parseYear(month, focusYear));
-    syncComboboxes(monthBox, yearBox as ValueElement, month);
-  });
+  signal.addEventListener(
+    "abort",
+    onPropertySet(picker, "month", () => {
+      const month = monthFromPicker(picker);
+      ensureYearItems(yearBox, picker, parseYear(month, focusYear));
+      syncComboboxes(monthBox, yearBox as ValueElement, month);
+    }),
+  );
 
   monthBox.addEventListener(
     "valuechange",

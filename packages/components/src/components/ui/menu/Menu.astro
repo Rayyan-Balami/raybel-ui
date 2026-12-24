@@ -20,9 +20,9 @@ type Props = HTMLAttributes<"div"> & {
 	/** Run the shortcuts of a data menu's items while the menu is closed. */
 	itemShortcuts?: boolean | string | number;
 	/** Wrap arrow keys from the last to the first. */
-	loop?: boolean | string | number;
+	loop?: boolean;
 	/** Let Escape, an outside press or a swipe close the menu. Defaults to true. */
-	dismissible?: boolean | string | number;
+	dismissible?: boolean;
 	/** Logs every state change with its reason to the console, in development builds. */
 	debug?: boolean;
 };

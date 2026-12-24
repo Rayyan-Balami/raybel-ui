@@ -59,6 +59,8 @@ const on = checked ?? defaultChecked;
 		"outline-none",
 		fieldFocusClass,
 		"data-checked:border-foreground data-checked:bg-foreground",
+		// Checked, the border is already strong, so focus is an outline.
+		"data-checked:focus-visible:outline-2 data-checked:focus-visible:outline-offset-2 data-checked:focus-visible:outline-ring data-checked:focus-visible:outline-solid",
 		"aria-invalid:border-destructive data-disabled:cursor-default data-disabled:opacity-40 data-readonly:cursor-default",
 		className,
 	)}

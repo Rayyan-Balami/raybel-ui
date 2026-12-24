@@ -59,6 +59,9 @@ const {
 		<a
 			id={id}
 			href={disabled ? undefined : href}
+			// Without an href it is no longer a link to anyone, so it says it is one.
+			role={disabled ? "link" : undefined}
+			tabindex={disabled && focusableWhenDisabled ? 0 : undefined}
 			aria-disabled={disabled || undefined}
 			data-disabled={disabled || undefined}
 			class={classes}

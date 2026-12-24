@@ -44,9 +44,9 @@ type Props = HTMLAttributes<"div"> & {
 	/** A hint for the browser's autofill, such as "country". */
 	autoComplete?: string;
 	/** Wrap arrow keys from the last to the first. */
-	loop?: boolean | string | number;
+	loop?: boolean;
 	/** Let Escape, an outside press or a swipe close the list. Defaults to true. */
-	dismissible?: boolean | string | number;
+	dismissible?: boolean;
 	/** Logs every state change with its reason to the console, in development builds. */
 	debug?: boolean;
 };
@@ -85,7 +85,7 @@ const {
 	read-only={readOnly || undefined}
 	form={form}
 	placeholder={placeholder}
-	class={cn("contents", className)}
+	class={cn("flex w-full flex-col gap-2", className)}
 	open={open === false ? "false" : open}
 	default-open={defaultOpen === false ? "false" : defaultOpen}
 	default-query={defaultQuery}

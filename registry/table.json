@@ -11,7 +11,7 @@
   "files": [
     {
       "path": "components/ui/table/Table.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"table\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* `class` and the other attributes go on the <table>. */}\n<rb-table class=\"contents\">\n\t<rb-table-scroller\n\t\tdata-slot=\"table-scroller\"\n\t\tclass=\"block w-full overflow-x-auto scrollbar-thin\"\n\t>\n\t\t<table\n\t\t\tdata-slot=\"table\"\n\t\t\tclass={cn(\"w-full caption-bottom border-collapse text-sm\", className)}\n\t\t\t{...rest}\n\t\t>\n\t\t\t<slot />\n\t\t</table>\n\t</rb-table-scroller>\n</rb-table>\n\n<script>\nimport \"./table\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"table\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* `class` and the other attributes go on the <table>. */}\n<rb-table class=\"contents\">\n\t<rb-table-scroller\n\t\tdata-slot=\"table-scroller\"\n\t\tclass=\"block w-full overflow-x-auto outline-ring scrollbar-thin focus-visible:outline-2\"\n\t>\n\t\t<table\n\t\t\tdata-slot=\"table\"\n\t\t\tclass={cn(\"w-full caption-bottom border-collapse text-sm\", className)}\n\t\t\t{...rest}\n\t\t>\n\t\t\t<slot />\n\t\t</table>\n\t</rb-table-scroller>\n</rb-table>\n\n<script>\nimport \"./table\";\n</script>\n"
     },
     {
       "path": "components/ui/table/TableBody.astro",
@@ -43,7 +43,7 @@
     },
     {
       "path": "components/ui/table/table.ts",
-      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts, wrappedChild } from \"@ui-sdk/web\";\n\n/** A table that scrolls sideways when it is wider than its place. */\nconst table = definePrimitive({\n  name: \"table\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}), scroller: slot({}) }),\n});\n\ncreateParts(table, {\n  root: { tag: \"rb-table\", target: wrappedChild(\"table\"), display: \"contents\" },\n  scroller: \"rb-table-scroller\",\n});\n"
+      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts, wrappedChild } from \"@ui-sdk/web\";\n\n/** A table that scrolls sideways when it is wider than its place. */\nconst table = definePrimitive({\n  name: \"table\",\n  state: () => ({ scrolls: false }),\n  api: () => ({}),\n  slots: (slot) => ({\n    root: slot({}),\n    // Only a table that overflows takes focus, so the arrow keys can scroll it.\n    scroller: slot({\n      attrs: (state) => ({\n        tabindex: state.scrolls ? \"0\" : undefined,\n        role: state.scrolls ? \"region\" : undefined,\n        \"aria-label\": state.scrolls ? \"Scrollable table\" : undefined,\n      }),\n      bind: (el, part) => {\n        const watch = new ResizeObserver(() =>\n          part.store.set({ scrolls: el.scrollWidth > el.clientWidth + 1 }),\n        );\n        watch.observe(el);\n        if (el.firstElementChild) watch.observe(el.firstElementChild);\n        return () => watch.disconnect();\n      },\n    }),\n  }),\n});\n\ncreateParts(table, {\n  root: { tag: \"rb-table\", target: wrappedChild(\"table\"), display: \"contents\" },\n  scroller: \"rb-table-scroller\",\n});\n"
     }
   ]
 }
