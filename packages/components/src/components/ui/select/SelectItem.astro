@@ -21,7 +21,6 @@ type Props = HTMLAttributes<"div"> & {
 };
 
 const {
-	value,
 	disabled = false,
 	asChild = false,
 	class: className,
@@ -31,7 +30,6 @@ const {
 
 <ui-select-item
 	data-slot={asChild ? undefined : "select-item"}
-	value={value}
 	disabled={disabled || undefined}
 	as-child={asChild || undefined}
 	class={cn(listItemVariants({ class: "justify-between gap-3" }), className)}

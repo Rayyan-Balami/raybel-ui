@@ -13,7 +13,6 @@ type Props = HTMLAttributes<"div"> & {
 };
 
 const {
-	value,
 	disabled = false,
 	asChild = false,
 	class: className,
@@ -24,7 +23,6 @@ const {
 
 <ui-accordion-item
 	data-slot={asChild ? undefined : "accordion-item"}
-	value={value}
 	disabled={disabled || undefined}
 	for={htmlFor}
 	as-child={asChild || undefined}

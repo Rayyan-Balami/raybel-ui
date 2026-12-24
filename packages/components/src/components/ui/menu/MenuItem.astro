@@ -24,13 +24,10 @@ type Props = HTMLAttributes<"div"> & {
 };
 
 const {
-	value,
 	asChild = false,
 	disabled = false,
 	variant = "default",
 	closeOnSelect,
-	shortcut,
-	label,
 	class: className,
 	for: htmlFor,
 	...rest
@@ -41,9 +38,6 @@ const {
 	data-slot={asChild ? undefined : "menu-item"}
 	for={htmlFor}
 	as-child={asChild || undefined}
-	value={value}
-	label={label}
-	shortcut={shortcut}
 	disabled={disabled || undefined}
 	destructive={variant === "destructive" || undefined}
 	close-on-select={closeOnSelect === false

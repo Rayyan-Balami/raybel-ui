@@ -36,7 +36,6 @@ const {
 	itemShortcuts,
 	loop,
 	dismissible,
-	debug,
 	...rest
 } = Astro.props;
 ---
@@ -49,7 +48,6 @@ const {
 	item-shortcuts={itemShortcuts === false ? "false" : itemShortcuts}
 	loop={loop === false ? "false" : loop}
 	dismissible={dismissible === false ? "false" : dismissible}
-	debug={debug}
 	modal={modal === false ? "false" : modal}
 	{...rest}
 >

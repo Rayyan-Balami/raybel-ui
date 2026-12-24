@@ -30,7 +30,6 @@ const {
 	class: className,
 	readOnly,
 	required,
-	debug,
 	...rest
 } = Astro.props;
 ---
@@ -43,7 +42,6 @@ const {
 	class={cn("flex flex-col items-start gap-3", className)}
 	read-only={readOnly || undefined}
 	required={required || undefined}
-	debug={debug}
 	{...rest}
 >
 	<slot />

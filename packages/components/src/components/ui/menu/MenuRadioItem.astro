@@ -21,7 +21,6 @@ type Props = HTMLAttributes<"div"> & {
 };
 
 const {
-	value,
 	disabled = false,
 	closeOnSelect,
 	asChild = false,
@@ -34,7 +33,6 @@ const closeOnSelectAttr =
 
 <ui-menu-radio-item
 	data-slot={asChild ? undefined : "menu-radio-item"}
-	value={value}
 	disabled={disabled || undefined}
 	close-on-select={closeOnSelectAttr}
 	as-child={asChild || undefined}

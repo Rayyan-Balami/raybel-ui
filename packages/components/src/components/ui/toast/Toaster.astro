@@ -46,7 +46,6 @@ const {
 	pendingAnnouncement,
 	pauseOnHover,
 	pauseOnWindowBlur,
-	debug,
 	progress = false,
 	...rest
 } = Astro.props;
@@ -99,7 +98,6 @@ const toastIcons = [
 	pause-on-window-blur={pauseOnWindowBlur === false
 		? "false"
 		: pauseOnWindowBlur}
-	debug={debug}
 	{...rest}
 >
 	<template>

@@ -23,7 +23,6 @@ type Props = HTMLAttributes<"div"> & {
 };
 
 const {
-	value,
 	disabled = false,
 	asChild = false,
 	class: className,
@@ -33,7 +32,6 @@ const {
 
 <ui-combobox-item
 	data-slot={asChild ? undefined : "combobox-item"}
-	value={value}
 	disabled={disabled || undefined}
 	as-child={asChild || undefined}
 	class={cn(listItemVariants({ class: "justify-between gap-3" }), className)}

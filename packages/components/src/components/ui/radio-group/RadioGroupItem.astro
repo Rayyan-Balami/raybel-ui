@@ -15,7 +15,6 @@ type Props = HTMLAttributes<"div"> & {
 };
 
 const {
-	value,
 	disabled = false,
 	asChild = false,
 	class: className,
@@ -25,7 +24,6 @@ const {
 
 <ui-radio
 	data-slot={asChild ? undefined : "radio"}
-	value={value}
 	disabled={disabled || undefined}
 	as-child={asChild || undefined}
 	class={cn(

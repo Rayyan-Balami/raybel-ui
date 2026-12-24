@@ -28,31 +28,25 @@ type Props = HTMLAttributes<"div"> & {
 };
 
 const {
-	delay,
 	closeDelay,
 	disabled = false,
-	shortcut,
 	class: className,
 	open,
 	defaultOpen,
 	toggleable,
 	closeOnPress,
-	debug,
 	...rest
 } = Astro.props;
 ---
 
 <ui-tooltip
-	delay={delay}
 	close-delay={closeDelay}
 	disabled={disabled || undefined}
-	shortcut={shortcut}
 	class={cn("contents", className)}
 	open={open === false ? "false" : open}
 	default-open={defaultOpen === false ? "false" : defaultOpen}
 	toggleable={toggleable === false ? "false" : toggleable}
 	close-on-press={closeOnPress === false ? "false" : closeOnPress}
-	debug={debug}
 	{...rest}
 >
 	<slot />

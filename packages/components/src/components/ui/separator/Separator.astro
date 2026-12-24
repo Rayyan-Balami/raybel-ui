@@ -14,7 +14,6 @@ const {
 	orientation = "horizontal",
 	class: className,
 	decorative,
-	debug,
 	...rest
 } = Astro.props;
 ---
@@ -25,7 +24,6 @@ const {
 	data-orientation={orientation}
 	class={className}
 	decorative={decorative === false ? "false" : decorative}
-	debug={debug}
 	{...rest}
 ></ui-separator>
 

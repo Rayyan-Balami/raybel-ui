@@ -78,15 +78,10 @@ type Props = HTMLAttributes<"div"> & {
 const {
 	mode = "single",
 	defaultValue,
-	name,
 	startName,
 	endName,
-	form,
 	disabled = false,
 	required = false,
-	min,
-	max,
-	months,
 	class: className,
 	defaultMonth,
 	readOnly,
@@ -104,7 +99,6 @@ const {
 	showOutsideDays,
 	closeOnSelect,
 	dismissible,
-	debug,
 	...rest
 } = Astro.props;
 ---
@@ -113,15 +107,10 @@ const {
 	data-slot="date-picker"
 	mode={mode}
 	default-value={defaultValue}
-	name={name}
 	start-name={startName}
 	end-name={endName}
-	form={form}
 	disabled={disabled || undefined}
 	required={required || undefined}
-	min={min}
-	max={max}
-	months={months}
 	class={cn("flex flex-col gap-2", className)}
 	default-month={defaultMonth}
 	read-only={readOnly || undefined}
@@ -139,7 +128,6 @@ const {
 	show-outside-days={showOutsideDays === false ? "false" : showOutsideDays}
 	close-on-select={closeOnSelect === false ? "false" : closeOnSelect}
 	dismissible={dismissible === false ? "false" : dismissible}
-	debug={debug}
 	{...rest}
 >
 	<slot />

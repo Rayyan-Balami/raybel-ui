@@ -56,7 +56,6 @@ const {
 	initialFocus,
 	finalFocus,
 	keepMounted,
-	inline,
 	asChild,
 	...rest
 } = Astro.props;
@@ -80,7 +79,6 @@ const {
 	initial-focus={initialFocus}
 	final-focus={finalFocus}
 	keep-mounted={keepMounted === false ? "false" : keepMounted}
-	inline={inline}
 	as-child={asChild || undefined}
 	{...rest}
 >

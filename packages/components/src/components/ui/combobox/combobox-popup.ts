@@ -3,8 +3,8 @@ import { definePrimitive } from "@ui-sdk/core";
 import { createParts } from "@ui-sdk/web";
 import { onPropertySet, uid } from "@/lib/ui/utils";
 
-// What the combobox docs ask the page to do in popup mode: anchor the content, clear the
-// query on open, give focus back on close and name the chosen values.
+// What popup mode leaves to the page: anchor the content, move focus in and back, and name
+// the chosen values on the trigger. The SDK clears the query and labels its input itself.
 
 /** True when the event target is a button that opens another popup (combobox, select, menu, …). */
 function isOtherPopupTrigger(target: EventTarget | null) {
@@ -18,8 +18,6 @@ function isOtherPopupTrigger(target: EventTarget | null) {
 
 type ComboboxRoot = HTMLElement & {
   value?: string | string[] | null;
-  query?: string;
-  itemToLabel?: (value: string) => string;
 };
 
 const labelOf = (root: HTMLElement, value: string) => {
@@ -77,7 +75,6 @@ const wireTriggerLabel = (
 };
 
 const wire = (root: ComboboxRoot, signal: AbortSignal) => {
-  root.itemToLabel = (value) => labelOf(root, value);
   const content = root.querySelector<HTMLElement>("ui-combobox-content");
   if (!content) return;
 
@@ -149,7 +146,6 @@ const wire = (root: ComboboxRoot, signal: AbortSignal) => {
       const detail = (event as CustomEvent<OpenChangeDetail>).detail;
       if (detail.value) {
         if (!popupInput) return;
-        root.query = "";
         queueMicrotask(() =>
           root
             .querySelector<HTMLInputElement>("ui-combobox-content input")

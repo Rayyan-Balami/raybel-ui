@@ -13,18 +13,11 @@ type Props = HTMLAttributes<"span"> & {
 	asChild?: boolean;
 };
 
-const {
-	placeholder,
-	class: className,
-	maxLabels,
-	asChild,
-	...rest
-} = Astro.props;
+const { class: className, maxLabels, asChild, ...rest } = Astro.props;
 ---
 
 <ui-select-value
 	data-slot={asChild ? undefined : "select-value"}
-	placeholder={placeholder}
 	class={cn("truncate data-placeholder:text-muted-foreground", className)}
 	max-labels={maxLabels}
 	as-child={asChild || undefined}

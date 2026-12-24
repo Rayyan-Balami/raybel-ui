@@ -16,7 +16,6 @@ const {
 	invalid = false,
 	disabled = false,
 	class: className,
-	debug,
 	...rest
 } = Astro.props;
 ---
@@ -26,7 +25,6 @@ const {
 	invalid={invalid || undefined}
 	disabled={disabled || undefined}
 	class={className}
-	debug={debug}
 	{...rest}
 >
 	<slot />

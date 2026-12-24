@@ -56,12 +56,10 @@ type Props = HTMLAttributes<"div"> & {
 };
 
 const {
-	name,
 	defaultValue,
 	disabled = false,
 	required = false,
 	readOnly = false,
-	form,
 	autoHighlight,
 	multiple = false,
 	modal = false,
@@ -76,7 +74,6 @@ const {
 	allowCustomValue,
 	loop,
 	dismissible,
-	debug,
 	...rest
 } = Astro.props;
 const autoHighlightAttr =
@@ -89,12 +86,10 @@ const autoHighlightAttr =
 
 <ui-combobox
 	data-slot="combobox"
-	name={name}
 	default-value={defaultValue}
 	disabled={disabled || undefined}
 	required={required || undefined}
 	read-only={readOnly || undefined}
-	form={form}
 	auto-highlight={autoHighlightAttr}
 	multiple={multiple || undefined}
 	class={cn("flex w-full flex-col gap-2", className)}
@@ -108,7 +103,6 @@ const autoHighlightAttr =
 	allow-custom-value={allowCustomValue === false ? "false" : allowCustomValue}
 	loop={loop === false ? "false" : loop}
 	dismissible={dismissible === false ? "false" : dismissible}
-	debug={debug}
 	modal={modal === false ? "false" : modal}
 	{...rest}
 >

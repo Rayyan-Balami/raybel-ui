@@ -34,7 +34,6 @@ const {
 	persistentElements,
 	pendingAnnouncement,
 	modal,
-	debug,
 	...rest
 } = Astro.props;
 ---
@@ -48,7 +47,6 @@ const {
 	persistent-elements={persistentElements}
 	pending-announcement={pendingAnnouncement}
 	modal={modal === false ? "false" : modal}
-	debug={debug}
 	{...rest}
 >
 	<slot />

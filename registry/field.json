@@ -9,7 +9,7 @@
   "files": [
     {
       "path": "components/ui/field/Field.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Marks the field invalid and shows its error. */\n\tinvalid?: boolean;\n\t/** Disables the control inside the field. */\n\tdisabled?: boolean;\n\t/** Name the value is sent under with the form. */\n\tname?: string;\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\tinvalid = false,\n\tdisabled = false,\n\tclass: className,\n\tdebug,\n\t...rest\n} = Astro.props;\n---\n\n<ui-field\n\tdata-slot=\"field\"\n\tinvalid={invalid || undefined}\n\tdisabled={disabled || undefined}\n\tclass={className}\n\tdebug={debug}\n\t{...rest}\n>\n\t<slot />\n</ui-field>\n\n<script>\nimport \"@ui-sdk/web/field\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Marks the field invalid and shows its error. */\n\tinvalid?: boolean;\n\t/** Disables the control inside the field. */\n\tdisabled?: boolean;\n\t/** Name the value is sent under with the form. */\n\tname?: string;\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\tinvalid = false,\n\tdisabled = false,\n\tclass: className,\n\t...rest\n} = Astro.props;\n---\n\n<ui-field\n\tdata-slot=\"field\"\n\tinvalid={invalid || undefined}\n\tdisabled={disabled || undefined}\n\tclass={className}\n\t{...rest}\n>\n\t<slot />\n</ui-field>\n\n<script>\nimport \"@ui-sdk/web/field\";\n</script>\n"
     },
     {
       "path": "components/ui/field/FieldDescription.astro",
@@ -21,7 +21,7 @@
     },
     {
       "path": "components/ui/field/FieldGroup.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the field when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the group to its first child. */\n\tasChild?: boolean;\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\tdebug,\n\t...rest\n} = Astro.props;\n---\n\n<ui-field-group\n\tdata-slot={asChild ? undefined : \"field-group\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={className}\n\tdebug={debug}\n\t{...rest}\n>\n\t<slot />\n</ui-field-group>\n\n<script>\nimport \"@ui-sdk/web/field\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the field when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the group to its first child. */\n\tasChild?: boolean;\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-field-group\n\tdata-slot={asChild ? undefined : \"field-group\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={className}\n\t{...rest}\n>\n\t<slot />\n</ui-field-group>\n\n<script>\nimport \"@ui-sdk/web/field\";\n</script>\n"
     },
     {
       "path": "components/ui/field/FieldLabel.astro",

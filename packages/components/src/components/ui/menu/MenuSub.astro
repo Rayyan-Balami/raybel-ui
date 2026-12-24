@@ -23,7 +23,6 @@ const {
 	defaultOpen,
 	pendingAnnouncement,
 	loop,
-	debug,
 	...rest
 } = Astro.props;
 ---
@@ -34,7 +33,6 @@ const {
 	default-open={defaultOpen === false ? "false" : defaultOpen}
 	pending-announcement={pendingAnnouncement}
 	loop={loop === false ? "false" : loop}
-	debug={debug}
 	{...rest}
 >
 	<slot />

@@ -15,7 +15,6 @@ const {
 	class: className,
 	asChild = false,
 	for: htmlFor,
-	value,
 	...rest
 } = Astro.props;
 ---
@@ -27,7 +26,6 @@ const {
 		"inline-flex items-center gap-1 rounded-sm bg-secondary px-1.5 py-0.5 text-xs",
 		className,
 	)}
-	value={value}
 	{...rest}
 >
 	<slot />

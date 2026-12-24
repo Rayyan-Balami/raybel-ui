@@ -25,7 +25,6 @@ type Props = HTMLAttributes<"div"> & {
 };
 
 const {
-	value,
 	defaultChecked = false,
 	disabled = false,
 	closeOnSelect,
@@ -40,7 +39,6 @@ const closeOnSelectAttr =
 
 <ui-menu-checkbox-item
 	data-slot={asChild ? undefined : "menu-checkbox-item"}
-	value={value}
 	default-checked={defaultChecked || undefined}
 	disabled={disabled || undefined}
 	close-on-select={closeOnSelectAttr}

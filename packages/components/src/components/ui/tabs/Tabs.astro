@@ -26,7 +26,6 @@ const {
 	class: className,
 	hiddenUntilFound,
 	loop,
-	debug,
 	...rest
 } = Astro.props;
 ---
@@ -43,7 +42,6 @@ const {
 	)}
 	hidden-until-found={hiddenUntilFound === false ? "false" : hiddenUntilFound}
 	loop={loop === false ? "false" : loop}
-	debug={debug}
 	{...rest}
 >
 	<slot />

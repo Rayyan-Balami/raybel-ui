@@ -52,13 +52,10 @@ type Props = HTMLAttributes<"div"> & {
 };
 
 const {
-	name,
 	defaultValue,
 	disabled = false,
 	required = false,
 	readOnly = false,
-	form,
-	placeholder,
 	multiple = false,
 	modal = false,
 	class: className,
@@ -70,21 +67,17 @@ const {
 	autoComplete,
 	loop,
 	dismissible,
-	debug,
 	...rest
 } = Astro.props;
 ---
 
 <ui-select
 	data-slot="select"
-	name={name}
 	default-value={defaultValue}
 	multiple={multiple || undefined}
 	disabled={disabled || undefined}
 	required={required || undefined}
 	read-only={readOnly || undefined}
-	form={form}
-	placeholder={placeholder}
 	class={cn("flex w-full flex-col gap-2", className)}
 	open={open === false ? "false" : open}
 	default-open={defaultOpen === false ? "false" : defaultOpen}
@@ -94,7 +87,6 @@ const {
 	auto-complete={autoComplete}
 	loop={loop === false ? "false" : loop}
 	dismissible={dismissible === false ? "false" : dismissible}
-	debug={debug}
 	modal={modal === false ? "false" : modal}
 	{...rest}
 >

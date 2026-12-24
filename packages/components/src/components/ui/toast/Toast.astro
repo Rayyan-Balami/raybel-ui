@@ -15,7 +15,6 @@ const {
 	class: className,
 	asChild = false,
 	for: htmlFor,
-	debug,
 	...rest
 } = Astro.props;
 ---
@@ -24,7 +23,6 @@ const {
 	for={htmlFor}
 	as-child={asChild || undefined}
 	class={cn("overflow-hidden rounded-md", className)}
-	debug={debug}
 	{...rest}
 >
 	<slot />

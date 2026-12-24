@@ -39,7 +39,6 @@ const {
 	checked,
 	disabled,
 	required,
-	debug,
 	...rest
 } = Astro.props;
 const checkedAttr =
@@ -70,7 +69,6 @@ const state = checked ?? defaultChecked;
 	checked={checked === false ? "false" : checked}
 	disabled={disabled || undefined}
 	required={required || undefined}
-	debug={debug}
 	{...rest}
 >
 	<slot>

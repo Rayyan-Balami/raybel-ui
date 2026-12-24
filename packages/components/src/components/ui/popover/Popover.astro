@@ -33,7 +33,6 @@ const {
 	open,
 	openOnHover,
 	closeDelay,
-	debug,
 	...rest
 } = Astro.props;
 ---
@@ -46,7 +45,6 @@ const {
 	open={open === false ? "false" : open}
 	open-on-hover={openOnHover === false ? "false" : openOnHover}
 	close-delay={closeDelay}
-	debug={debug}
 	{...rest}
 >
 	<slot />

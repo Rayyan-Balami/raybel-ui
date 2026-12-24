@@ -23,30 +23,24 @@ type Props = HTMLAttributes<"div"> & {
 };
 
 const {
-	name,
 	defaultValue,
 	disabled = false,
 	required = false,
 	readOnly = false,
-	form,
 	class: className,
 	loop,
-	debug,
 	...rest
 } = Astro.props;
 ---
 
 <ui-radio-group
 	data-slot="radio-group"
-	name={name}
 	default-value={defaultValue}
 	disabled={disabled || undefined}
 	required={required || undefined}
 	read-only={readOnly || undefined}
-	form={form}
 	class={className}
 	loop={loop === false ? "false" : loop}
-	debug={debug}
 	{...rest}
 >
 	<slot />

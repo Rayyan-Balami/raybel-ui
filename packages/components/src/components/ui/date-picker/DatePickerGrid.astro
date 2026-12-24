@@ -14,7 +14,6 @@ const {
 	class: className,
 	asChild = false,
 	for: htmlFor,
-	offset,
 	...rest
 } = Astro.props;
 ---
@@ -24,7 +23,6 @@ const {
 	for={htmlFor}
 	as-child={asChild || undefined}
 	class={className}
-	offset={offset}
 	{...rest}
 >
 	<slot />

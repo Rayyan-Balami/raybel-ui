@@ -15,7 +15,6 @@ const {
 	class: className,
 	asChild = false,
 	for: htmlFor,
-	shortcut,
 	...rest
 } = Astro.props;
 ---
@@ -24,7 +23,6 @@ const {
 	for={htmlFor}
 	as-child={asChild || undefined}
 	class={cn("text-xs tracking-widest text-muted-foreground", className)}
-	shortcut={shortcut}
 	{...rest}
 >
 	<slot />
