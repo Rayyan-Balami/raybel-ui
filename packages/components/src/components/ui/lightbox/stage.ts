@@ -44,7 +44,7 @@ function focusQuietly(el: HTMLElement | null) {
   window.removeEventListener("focusin", hush, true);
 }
 
-/** Pixels an item travels when you move to another, as in Material's shared axis: a short move, with a fade. */
+/** Pixels an item travels when you move to another: a short move, with a fade. */
 const TRAVEL = 30;
 /** Pixels a press may move and still count as a click. */
 const CLICK = 12;

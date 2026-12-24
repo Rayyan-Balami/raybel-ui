@@ -95,7 +95,7 @@ const chrome = cn(
 						"[transform:translate(var(--lightbox-x),var(--lightbox-y))_scale(var(--lightbox-from,1))]",
 						"group-data-shown/lightbox-content:[transform:translate(calc(var(--lightbox-slide-x,0px)_+_var(--lightbox-inset,0px)/2),var(--lightbox-slide-y,0px))_scale(var(--lightbox-scale))]",
 						"opacity-(--lightbox-fade,1) transition-[transform,width,height,opacity] duration-(--duration-lightbox) ease-[var(--ease-in)]",
-						// Material's shared axis: the old item leaves quickly (it speeds up and fades out), then the new one arrives (it slows down and fades in).
+						// A shared axis: the old item leaves quickly (it speeds up and fades out), then the new one arrives (it slows down and fades in).
 						"[&:not([data-leaving])]:[transition-delay:0s,0s,0s,var(--duration-ui)] [&:not([data-leaving])]:[transition-duration:var(--duration-lightbox),var(--duration-lightbox),var(--duration-lightbox),calc(var(--duration-lightbox)-var(--duration-ui))]",
 						"data-leaving:[transition-duration:var(--duration-lightbox),var(--duration-lightbox),var(--duration-lightbox),var(--duration-ui)] data-leaving:ease-[var(--ease-out)]",
 						"data-instant:transition-none motion-reduce:transition-none",
