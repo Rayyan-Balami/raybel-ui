@@ -27,9 +27,11 @@ import InputGroupTextarea from "@/components/ui/input-group/InputGroupTextarea.a
 				maxlength={280}
 				data-demo="input-group-comment"
 			/>
-			<InputGroupAddon align="block-end" class="border-t">
-				<InputGroupText data-demo="input-group-count">0/280</InputGroupText>
-				<InputGroupButton class="ml-auto">Post</InputGroupButton>
+			<InputGroupAddon align="block-end" class="justify-between">
+				<InputGroupText class="font-normal" data-demo="input-group-count"
+					>0/280</InputGroupText
+				>
+				<InputGroupButton variant="default">Post</InputGroupButton>
 			</InputGroupAddon>
 		</InputGroup>
 	</Field>

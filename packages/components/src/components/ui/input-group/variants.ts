@@ -34,14 +34,21 @@ export function inputGroupIconButtonVariants(
 export type InputGroupAlign =
   "inline-start" | "inline-end" | "block-start" | "block-end";
 
+// A button at either end of a block addon sits closer to the edge. Only the addon's own first and
+// last child count: a Button is wrapped, so every one of them is the first child of something.
+const blockButtonNudge =
+  "[&>:first-child>button]:-ms-1 [&>:last-child>button]:-me-1 [&>button:first-child]:-ms-1 [&>button:last-child]:-me-1";
+
 /** Layout for each addon position. */
 export const inputGroupAddonAlignClass: Record<InputGroupAlign, string> = {
   "inline-start": "order-first has-[button]:-ms-2 has-[>kbd]:-ms-1",
   "inline-end": "order-last has-[button]:-me-2 has-[>kbd]:-me-1",
   "block-start":
-    "order-first w-full justify-start px-3 pt-2 [.border-b]:pb-2 [&_button:first-child]:-ms-1 [&_button:last-child]:-me-1",
+    "order-first w-full justify-start px-3 pt-2 [.border-b]:pb-2 " +
+    blockButtonNudge,
   "block-end":
-    "order-last w-full justify-start px-3 pb-2 [.border-t]:pt-2 [&_button:first-child]:-ms-1 [&_button:last-child]:-me-1",
+    "order-last w-full justify-start px-3 pb-2 [.border-t]:pt-2 " +
+    blockButtonNudge,
 };
 
 /** Width of a vertical separator between controls (matches icon button footprint). */
