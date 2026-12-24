@@ -26,7 +26,7 @@ import Image from "@/components/ui/image/Image.astro";
 </Lightbox>
 ```
 
-`Lightbox` adds no box of its own. Every `LightboxTrigger` inside it joins one group, in page order.
+`Lightbox` adds no box of its own. Every `LightboxTrigger` inside it joins one group, in page order. For a row of pictures of one height that scrolls sideways, as in the examples, give `Lightbox` a flex row and each picture a height.
 
 ## Anatomy
 
@@ -67,7 +67,7 @@ The enlarged copy is square, without a border, and fills the screen. `rounded` a
 
 ### Sidebar and counter
 
-`defaultSidebarOpen` starts with the thumbnails open on wide screens, and `thumbnailRatio` shapes them. Without the counter, the corner button shows an icon. Without the sidebar, the counter is plain text.
+`defaultSidebarOpen` starts with the thumbnails open on wide screens. They are 4/5 unless `thumbnailRatio` says otherwise. Without the counter, the corner button shows an icon. Without the sidebar, the counter is plain text.
 
 <Demo name="lightbox/Sidebar" />
 
@@ -79,7 +79,7 @@ The enlarged copy is square, without a border, and fills the screen. `rounded` a
 
 ### Any content
 
-A trigger can hold any content, such as the pricing card in the first demo. Give it an `aria-label`. Add `data-fluid` to content that should be laid out again at the larger size instead of scaled.
+A trigger can hold any content, such as the HTML card that comes first in the first demo. Give it an `aria-label`. Add `data-fluid` to content that should be laid out again at the larger size instead of scaled.
 
 ### Events
 

@@ -8,26 +8,28 @@ import LightboxTrigger from "@/components/ui/lightbox/LightboxTrigger.astro";
 	data-demo="lightbox-events"
 	class="flex w-full flex-col items-center gap-3"
 >
-	<Lightbox class="flex flex-wrap items-start justify-center gap-4">
-		<LightboxTrigger>
+	<Lightbox
+		class="mx-auto flex w-fit max-w-full gap-4 overflow-x-auto p-1 scroll-fade-x scrollbar-thin"
+	>
+		<LightboxTrigger class="shrink-0">
 			<Image
-				src="/lightbox/chipin-ai.webp"
-				alt="Chipin AI assistant screen"
-				class="w-28 rounded-md border"
+				src="/lightbox/two.avif"
+				alt="Prayer flags around a white stupa"
+				class="h-32 w-auto max-w-none rounded-md border"
 			/>
 		</LightboxTrigger>
-		<LightboxTrigger>
+		<LightboxTrigger class="shrink-0">
 			<Image
-				src="/lightbox/balami-about.webp"
-				alt="Balami Clothing about page"
-				class="w-28 rounded-md border"
+				src="/lightbox/one.avif"
+				alt="Stone shrines under a large tree"
+				class="h-32 w-auto max-w-none rounded-md border"
 			/>
 		</LightboxTrigger>
-		<LightboxTrigger>
+		<LightboxTrigger class="shrink-0">
 			<Image
-				src="/lightbox/chipin-mobile.webp"
-				alt="Chipin mobile screen"
-				class="w-28 rounded-md border"
+				src="/lightbox/five.avif"
+				alt="Village street lined with flowering vines"
+				class="h-32 w-auto max-w-none rounded-md border"
 			/>
 		</LightboxTrigger>
 	</Lightbox>
