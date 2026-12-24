@@ -196,6 +196,36 @@ test("lightbox: a cropped picture is enlarged as it looks", async () => {
   await done();
 });
 
+test("lightbox: a new item replaces the old at once, moving in from that side", async () => {
+  const { page, demos, done } = await open("lightbox", {
+    reducedMotion: "no-preference",
+  });
+  await demos.locator("rb-lightbox-trigger button").first().click();
+  const content = page.locator("[data-part=content][data-shown]");
+  await content.waitFor();
+  await page.waitForTimeout(600);
+  const frames = () =>
+    content.evaluate((el) =>
+      [...el.querySelectorAll("rb-lightbox-frame")].map((frame) => {
+        const box = frame.getBoundingClientRect();
+        return {
+          x: box.left + box.width / 2 - innerWidth / 2,
+          opacity: +getComputedStyle(frame).opacity,
+        };
+      }),
+    );
+  await page.keyboard.press("ArrowRight");
+  const early = await frames();
+  assert.equal(early.length, 1, "an old item is left behind");
+  assert.ok(early[0].opacity >= 0.5, `it faded to ${early[0].opacity}`);
+  assert.ok(early[0].x >= 0 && early[0].x <= 30, `it was ${early[0].x}px away`);
+  await page.waitForTimeout(600);
+  const [settled] = await frames();
+  assert.equal(settled.opacity, 1);
+  assert.ok(Math.abs(settled.x) < 1, `it stopped ${settled.x}px off`);
+  await done();
+});
+
 test("lightbox: a dialog that moves through its items", async () => {
   const { page, demos, done } = await open("lightbox");
   const group = demos

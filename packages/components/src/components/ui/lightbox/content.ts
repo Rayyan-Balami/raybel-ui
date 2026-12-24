@@ -36,6 +36,8 @@ export function copyOf(el: HTMLElement) {
   ]) {
     // A dragged image would start the browser's own drag-and-drop, which ends our drag.
     node.draggable = false;
+    // Painted with the rest of the screen, so a new item never shows as an empty box first.
+    if (node instanceof HTMLImageElement) node.decoding = "sync";
     // An Image fades in once its script sees it load. A copy has no script: show it at once.
     if (node.matches('[data-slot="image"]')) {
       const image = node as HTMLImageElement;

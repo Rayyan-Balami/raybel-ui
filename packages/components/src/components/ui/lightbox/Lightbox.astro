@@ -85,26 +85,21 @@ const chrome = cn(
 			finalFocus="none"
 			class="group/lightbox-content m-0 size-full max-h-none max-w-none touch-none gap-0 overflow-hidden rounded-none border-0 bg-transparent p-0 shadow-none transition-none data-ending-style:scale-100 data-ending-style:opacity-100 data-starting-style:scale-100 data-starting-style:opacity-100"
 		>
-			{/* Two frames take turns. The script puts a copy of the item in one, at the size of the original, and grows it to fit (an item marked data-fluid, like a picture, is laid out at the final size instead of scaled, so nothing in it gets blurred or thicker); moving on slides the next item in from the side the key points to as this one slides out. Zoom and pan act on the copy. The sidebar makes room by moving the content over (--lightbox-inset). */}
-			{[0, 1].map(() => (
-				<rb-lightbox-frame
-					data-slot="lightbox-frame"
-					aria-live="polite"
-					class={cn(
-						"absolute inset-0 m-auto h-[var(--lightbox-h,0px)] w-[var(--lightbox-w,0px)] select-none empty:hidden",
-						"[transform:translate(var(--lightbox-x),var(--lightbox-y))_scale(var(--lightbox-from,1))]",
-						"group-data-shown/lightbox-content:[transform:translate(calc(var(--lightbox-slide-x,0px)_+_var(--lightbox-inset,0px)/2),var(--lightbox-slide-y,0px))_scale(var(--lightbox-scale))]",
-						"opacity-(--lightbox-fade,1) transition-[transform,width,height,opacity] duration-(--duration-lightbox) ease-[var(--ease-in)]",
-						// A shared axis: the old item leaves quickly (it speeds up and fades out), then the new one arrives (it slows down and fades in).
-						"[&:not([data-leaving])]:[transition-delay:0s,0s,0s,var(--duration-ui)] [&:not([data-leaving])]:[transition-duration:var(--duration-lightbox),var(--duration-lightbox),var(--duration-lightbox),calc(var(--duration-lightbox)-var(--duration-ui))]",
-						"data-leaving:[transition-duration:var(--duration-lightbox),var(--duration-lightbox),var(--duration-lightbox),var(--duration-ui)] data-leaving:ease-[var(--ease-out)]",
-						"data-instant:transition-none motion-reduce:transition-none",
-						"[&>*]:transition-[border-radius,border-width] [&>*]:duration-(--duration-lightbox) [&>*]:ease-[var(--ease-in)]",
-						"[&>[data-smooth]]:transition-[transform,border-radius,border-width] [&>[data-smooth]]:ease-[var(--ease-out)]",
-						"motion-reduce:[&>*]:transition-none",
-					)}
-				></rb-lightbox-frame>
-			))}
+			{/* The script puts a copy of the item in this frame, at the size of the original, and grows it to fit (an item marked data-fluid, like a picture, is laid out at the final size instead of scaled, so nothing in it gets blurred or thicker). Moving on replaces the copy, which moves in from the side the key points to. Zoom and pan act on the copy. The sidebar makes room by moving the content over (--lightbox-inset). */}
+			<rb-lightbox-frame
+				data-slot="lightbox-frame"
+				aria-live="polite"
+				class={cn(
+					"absolute inset-0 m-auto h-[var(--lightbox-h,0px)] w-[var(--lightbox-w,0px)] select-none empty:hidden",
+					"[transform:translate(var(--lightbox-x),var(--lightbox-y))_scale(var(--lightbox-from,1))]",
+					"group-data-shown/lightbox-content:[transform:translate(calc(var(--lightbox-slide-x,0px)_+_var(--lightbox-inset,0px)/2),var(--lightbox-slide-y,0px))_scale(var(--lightbox-scale))]",
+					"opacity-(--lightbox-fade,1) transition-[transform,width,height,opacity] duration-(--duration-lightbox) ease-[var(--ease-in)]",
+					"data-instant:transition-none motion-reduce:transition-none",
+					"[&>*]:transition-[border-radius,border-width] [&>*]:duration-(--duration-lightbox) [&>*]:ease-[var(--ease-in)]",
+					"[&>[data-smooth]]:transition-[transform,border-radius,border-width] [&>[data-smooth]]:ease-[var(--ease-out)]",
+					"motion-reduce:[&>*]:transition-none",
+				)}
+			></rb-lightbox-frame>
 			{sidebar && (
 				<>
 					{/* Below md the sidebar covers the content, so this layer dims and blurs everything behind it, like the scrim behind a drawer. It shows while the sidebar is open and the dialog is, and a click on it closes the sidebar. */}

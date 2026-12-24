@@ -5,8 +5,8 @@ import { bindGestures, CONTENT, CONTROLS, PANELS } from "./gestures";
 import type { LightboxOptions, LightboxState } from "./lightbox";
 import { createZoom, MAX_ZOOM } from "./zoom";
 
-// The motion of one lightbox: where the copy starts and lands, the two frames that take turns,
-// the sidebar's room, zoom, keys and gestures. What the controls show is state, in lightbox.ts.
+// The motion of one lightbox: where the copy starts and lands, the change of item, the
+// sidebar's room, zoom, keys and gestures. What the controls show is state, in lightbox.ts.
 
 /** An element of this root by selector, skipping those of components nested inside it. */
 function own<T extends HTMLElement = HTMLElement>(
@@ -19,13 +19,12 @@ function own<T extends HTMLElement = HTMLElement>(
 }
 
 /**
- * Resolves when the CSS animations and transitions now running on these elements end,
+ * Resolves when the CSS animations and transitions now running on this element end,
  * or at once when none are. Durations live only in CSS: scripts wait on this, never on
  * a timer of their own.
  */
-async function motionDone(...els: Array<Element | null | undefined>) {
-  const running = els.flatMap((el) => el?.getAnimations() ?? []);
-  await Promise.allSettled(running.map((a) => a.finished));
+async function motionDone(el: Element) {
+  await Promise.allSettled(el.getAnimations().map((a) => a.finished));
 }
 
 /** The `<ui-dialog>` element, as much of it as this script uses. */
@@ -46,6 +45,8 @@ function focusQuietly(el: HTMLElement | null) {
 
 /** Pixels an item travels when you move to another: a short move, with a fade. */
 const TRAVEL = 30;
+/** How visible it is as it starts that move: never so faint that the page flashes through. */
+const ARRIVING = 0.5;
 /** Pixels a press may move and still count as a click. */
 const CLICK = 12;
 /** Zoom of one press of + or -. */
@@ -81,9 +82,7 @@ export function createStage(
   let host: DialogElement | undefined;
   let dialog!: HTMLElement;
   let backdrop: HTMLElement | undefined;
-  let a!: HTMLElement;
-  let b!: HTMLElement;
-  // The frame showing the current item. Everything below that sets or reads a frame uses it.
+  // Holds the copy of the current item. Everything below that sets or reads a frame uses it.
   let frame!: HTMLElement;
 
   // Read again on every opening, so triggers added to the page later join the group.
@@ -113,8 +112,6 @@ export function createStage(
   let closing = false;
   // Where focus goes back to after closing.
   let opener: HTMLElement | null = null;
-  // Counts the changes of item, so a move that was overtaken does not clean up after a newer one.
-  let moves = 0;
 
   // 1 in left-to-right text, -1 in right-to-left, where "next" lies on the other side.
   const dir = () => (getComputedStyle(dialog).direction === "rtl" ? -1 : 1);
@@ -122,12 +119,11 @@ export function createStage(
   const setVar = (name: string, value: number, unit = "px") =>
     frame.style.setProperty(`--lightbox-${name}`, `${value}${unit}`);
 
-  // Where a frame sits during a change of item, and how visible it is: the new one starts off
-  // to a side and invisible, the old one leaves the other way and fades out first.
-  const slide = (el: HTMLElement, x: number, y: number, fade: number) => {
-    el.style.setProperty("--lightbox-slide-x", `${x}px`);
-    el.style.setProperty("--lightbox-slide-y", `${y}px`);
-    el.style.setProperty("--lightbox-fade", String(fade));
+  // Where the frame sits during a change of item, and how visible it is.
+  const slide = (x: number, y: number, fade: number) => {
+    frame.style.setProperty("--lightbox-slide-x", `${x}px`);
+    frame.style.setProperty("--lightbox-slide-y", `${y}px`);
+    frame.style.setProperty("--lightbox-fade", String(fade));
   };
 
   // Where the frame starts and ends: the original's centre, then the screen's.
@@ -317,42 +313,21 @@ export function createStage(
     look(frameScale);
   };
 
-  const settle = async (into: HTMLElement, out: HTMLElement) => {
-    const mine = ++moves;
-    await motionDone(into, out);
-    if (mine !== moves) return;
-    out.replaceChildren();
-    out.removeAttribute("data-leaving");
-  };
-
-  // Show trigger `i` in place of the current one. The new frame starts a short way off on the
-  // side (x, y) points to, each -1, 0 or 1. Both frames move that far over: the old one fades
-  // out first, then the new one fades in. A change that comes while another is moving does not
-  // wait: the moving item turns to leave from where it is, so the motion keeps up with the
-  // presses. Returns what `show` did.
+  // Show trigger `i` in place of the current one. The old item goes at once and the new one
+  // starts a short way off on the side (x, y) points to, each -1, 0 or 1, half visible, then
+  // moves in as it fades up. Fading both would show two pictures at once, or none. Returns
+  // what `show` did.
   const swap = (i: number, x: number, y: number) => {
-    const out = frame;
-    const into = out === a ? b : a;
-    // The new frame jumps to its start; only the move after it is animated.
-    into.toggleAttribute("data-instant", true);
-    into.removeAttribute("data-leaving");
-    frame = into;
+    // The new item jumps to its start; only the move after it is animated.
+    frame.toggleAttribute("data-instant", true);
     const shown = show(i);
-    if (shown !== "shown") {
-      frame = out;
-      into.removeAttribute("data-instant");
-      return shown;
+    if (shown === "shown") {
+      zoom.reset();
+      slide(x * TRAVEL, y * TRAVEL, ARRIVING);
     }
-    const sx = x * TRAVEL;
-    const sy = y * TRAVEL;
-    slide(into, sx, sy, 0);
-    void into.offsetWidth;
-    into.removeAttribute("data-instant");
-    out.toggleAttribute("data-leaving", true);
-    slide(into, 0, 0, 1);
-    slide(out, -sx, -sy, 0);
-    zoom.reset();
-    void settle(into, out);
+    void frame.offsetWidth;
+    frame.removeAttribute("data-instant");
+    slide(0, 0, 1);
     return shown;
   };
 
@@ -391,8 +366,6 @@ export function createStage(
     place();
     look(startScale, true);
     reveal(false);
-    // A slide in progress is cut short: only the current item flies back.
-    for (const other of [a, b]) if (other !== frame) other.replaceChildren();
     await motionDone(frame);
     // Reveal the original in the same step the copy goes away, so nothing blinks between them.
     triggers[store.get().index]?.removeAttribute("data-active");
@@ -404,13 +377,10 @@ export function createStage(
   const onClose = () => {
     zoom.stop();
     closing = false;
-    moves++;
     reveal(false);
     triggers[store.get().index]?.removeAttribute("data-active");
-    for (const el of [a, b]) {
-      el.replaceChildren();
-      slide(el, 0, 0, 1);
-    }
+    frame.replaceChildren();
+    slide(0, 0, 1);
     setSidebar(false);
     thumbs = [];
     context.element("sidebar")?.replaceChildren();
@@ -452,14 +422,12 @@ export function createStage(
     if (host) return true;
     const found = own<DialogElement>(root, '[data-part="dialog"]');
     const content = own(root, '[data-part="content"]');
-    const [first, second] = elements(context, "frame").map((part) => part.el);
-    if (!(found && content && second)) return false;
+    const first = elements(context, "frame")[0]?.el;
+    if (!(found && content && first)) return false;
     host = found;
     dialog = content;
     backdrop = own(root, '[data-part="backdrop"]');
-    a = first;
-    b = second;
-    frame = a;
+    frame = first;
 
     const gestures = bindGestures(dialog, {
       zoom,
