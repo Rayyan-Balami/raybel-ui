@@ -1,5 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
+import Button from "@/components/ui/button/Button.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
 import Demo from "../../components/docs/Demo.astro";
 import Dependencies from "../../components/docs/Dependencies.astro";
 import Install from "../../components/docs/Install.astro";
@@ -34,7 +36,6 @@ const parents = [
 		? [{ title: "Components", href: "/docs/components" }]
 		: []),
 ];
-const pager = "flex flex-col gap-1 font-medium text-foreground no-underline";
 const components = {
 	Demo,
 	Dependencies,
@@ -57,18 +58,29 @@ const components = {
 		</PageHeader>
 		<Content components={components} />
 	</article>
-	<nav aria-label="Pages" class="mt-20 flex justify-between gap-4 text-sm">
+	<nav aria-label="Pages" class="mt-20 flex justify-between gap-4">
 		{previous && (
-			<a href={href(previous)} class={pager}>
-				<span class="text-xs text-muted-foreground">Previous</span>
+			<Button
+				href={href(previous)}
+				variant="secondary"
+				size="sm"
+				aria-label={`Previous: ${previous.data.title}`}
+			>
+				<Icon name="arrow-left" data-icon="inline-start" />
 				{previous.data.title}
-			</a>
+			</Button>
 		)}
 		{next && (
-			<a href={href(next)} class={`${pager} ms-auto items-end`}>
-				<span class="text-xs text-muted-foreground">Next</span>
+			<Button
+				href={href(next)}
+				variant="secondary"
+				size="sm"
+				class="ms-auto"
+				aria-label={`Next: ${next.data.title}`}
+			>
 				{next.data.title}
-			</a>
+				<Icon name="arrow-right" data-icon="inline-end" />
+			</Button>
 		)}
 	</nav>
 	<Toc slot="aside" headings={headings} />
