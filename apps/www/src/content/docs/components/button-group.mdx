@@ -30,10 +30,10 @@ import ButtonGroup from "@/components/ui/button-group/ButtonGroup.astro";
 ButtonGroup                  role="group", holds the controls
 ├─ ButtonGroupText           fixed text joined to the controls
 ├─ Button                    or an input, a link or a menu trigger
-└─ ButtonGroupSeparator      a line between filled buttons
+└─ ButtonGroupSeparator      a line between two buttons
 ```
 
-The group squares the corners where two controls meet and shares their border.
+The group squares the corners where two controls meet. Outlined buttons share their border. Default, brand and secondary buttons show none.
 
 ## Examples
 
@@ -49,7 +49,7 @@ The group has no size of its own. Give every button in it the same `size`.
 
 ### Separator
 
-Filled buttons have no visible border between them, so put a `ButtonGroupSeparator` there. It turns with the group. The first group is a split button with a menu.
+Filled buttons have no line between them, so put a `ButtonGroupSeparator` where two need dividing. It turns with the group. The first group is a split button with a menu.
 
 <Demo name="button-group/Separator" />
 

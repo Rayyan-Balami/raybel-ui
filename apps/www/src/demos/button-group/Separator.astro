@@ -11,7 +11,7 @@ import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
 
 <ButtonGroup aria-label="Save">
 	<Button>Save</Button>
-	<ButtonGroupSeparator />
+	<ButtonGroupSeparator class="bg-muted-foreground/40" />
 	<Menu>
 		<MenuTrigger variant="default" size="icon" aria-label="More ways to save">
 			<Icon name="caret-down" />
@@ -25,6 +25,6 @@ import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
 
 <ButtonGroup orientation="vertical" aria-label="Message">
 	<Button variant="secondary">Reply</Button>
-	<ButtonGroupSeparator />
+	<ButtonGroupSeparator class="bg-border" />
 	<Button variant="secondary">Forward</Button>
 </ButtonGroup>

@@ -69,6 +69,15 @@ import "./button-group";
 	border-end-end-radius: 0;
 }
 
+/* A border in the fill's own colour (default, brand, secondary) would be a rim around a hover fill,
+   so it goes. Outlined buttons keep theirs, and so does a focused one. */
+:where([data-slot="button-group"])
+	:where(.border-primary, .border-brand, .border-secondary):not(
+		:focus-visible
+	):not([popover] *) {
+	border-color: transparent;
+}
+
 /* The focused one draws its border over its neighbours. */
 :where([data-slot="button-group"]) :focus-visible {
 	position: relative;
