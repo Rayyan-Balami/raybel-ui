@@ -2,6 +2,11 @@
    (#fafafa) in light and dark grey (#121212) in dark, never pure white or black. Light is the
    default; class="dark" on <html> switches to dark. */
 
+/* The fonts, served from your own site. To use others, change these imports and the two
+   --ui-font-* lines below. */
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/jetbrains-mono";
+
 @custom-variant dark (&:is(.dark *));
 
 :root {
@@ -119,10 +124,10 @@
   --ui-ring-border: var(--ring);
   --ui-shadow: var(--popup-shadow);
   --ui-radius: var(--radius);
-  /* The fonts, by name only: load them in your layout. font-sans and font-mono read these too. */
-  --ui-font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  /* font-sans and font-mono read these too. */
+  --ui-font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --ui-font-mono:
-    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* Breakpoints. Tailwind reads them for sm: md: max-lg: and so on, and scripts read the same

@@ -3,6 +3,17 @@
 /* The kit lives outside this app, so Tailwind is told to read its classes too. */
 @source "../../../../packages/components/src";
 
+/* The one width of the site. The layout puts it around every page and the header uses it too. */
+@utility page-width {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @variant sm {
+    padding-inline: 2.5rem;
+  }
+}
+
 /* Page text. Only direct children are styled, so nothing reaches into a preview or a table. */
 .prose > h2 {
   display: flex;
