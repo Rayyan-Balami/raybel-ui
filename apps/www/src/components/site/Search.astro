@@ -30,7 +30,11 @@ const groups = await navigation();
 		<Icon name="search" class="sm:hidden" />
 		<span class="sr-only sm:hidden">Search the docs</span>
 		<span class="hidden text-muted-foreground sm:inline">Search the docs</span>
-		<Kbd size="sm" class="ms-auto hidden sm:inline-flex" aria-hidden="true">
+		<Kbd
+			size="sm"
+			class="ms-auto hidden min-w-9 justify-center sm:inline-flex"
+			aria-hidden="true"
+		>
 			<DialogShortcut class="text-inherit tracking-normal" />
 		</Kbd>
 	</DialogTrigger>

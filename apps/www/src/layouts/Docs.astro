@@ -9,18 +9,22 @@ type Props = {
 	description: string;
 };
 const column =
-	"sticky top-17.5 hidden h-[calc(100dvh-4.375rem)] shrink-0 overflow-y-auto pt-10 pb-8 scroll-fade-y scrollbar-thin";
+	"sticky top-17.5 hidden h-[calc(100dvh-4.375rem)] overflow-y-auto pt-10 pb-8 scroll-fade-y scrollbar-thin";
 ---
 
 <Site {...Astro.props}>
-	<div class="flex">
+	{/* The columns are sized here, not by what is in them. A long page draws before the last column
+	    has arrived, and the middle one must not move when it does. */}
+	<div
+		class="grid grid-cols-[minmax(0,1fr)] items-start lg:grid-cols-[12.375rem_minmax(0,1fr)] xl:grid-cols-[12.375rem_minmax(0,1fr)_16rem]"
+	>
 		<aside
 			aria-label="Sidebar"
 			class:list={[column, "-ms-2.5 w-52 pe-4 lg:block"]}
 		>
 			<Sidebar />
 		</aside>
-		<main id="content" class="min-w-0 flex-1">
+		<main id="content">
 			<div class="mx-auto max-w-3xl pt-10 pb-24 lg:px-10">
 				<slot />
 			</div>

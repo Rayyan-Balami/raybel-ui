@@ -11,6 +11,8 @@
   "dependencies": {
     "@astrojs/mdx": "^8.2.1",
     "@babel/parser": "^8.1.9",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.1",
     "pagefind": "^1.6.0",

@@ -175,7 +175,8 @@ const wire = (root: ComboboxRoot, signal: AbortSignal) => {
       const at = document.activeElement;
       const elsewhere = at && at !== document.body && !root.contains(at);
       if (!(left && (otherPopup || elsewhere)))
-        button.focus({ focusVisible: !pointer });
+        // Older TypeScript does not list focusVisible, so the options are named.
+        button.focus({ focusVisible: !pointer } as FocusOptions);
     },
     { signal },
   );
