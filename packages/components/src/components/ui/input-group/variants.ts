@@ -61,7 +61,9 @@ const inputGroupSeparatorWidthClass: Record<FieldSize, string> = {
 
 /** Vertical rule with no label, matching `Separator orientation="vertical"`. */
 export const inputGroupSeparatorLineClass =
-  "pointer-events-none mx-2 h-full w-px shrink-0 self-stretch border-0 bg-border";
+  "pointer-events-none mx-2 h-full w-px shrink-0 self-stretch border-0 bg-border " +
+  // A button after the line sits as close to it as to the group's edge.
+  "has-[+[data-align=inline-end]_button]:me-0";
 
 /** Bordered cell for a label between controls (`-`, `to`, …). */
 export function inputGroupSeparatorTextVariants(

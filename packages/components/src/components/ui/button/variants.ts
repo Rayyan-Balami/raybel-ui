@@ -48,7 +48,8 @@ const variants: Record<ButtonVariant, string> = {
 
 const sizes: Record<ButtonSize, string> = {
   default: "min-h-9 px-4",
-  xs: "min-h-7 gap-1 px-2 text-xs",
+  // A set height: UI SDK gives a button 2rem, which a smaller minimum would not undo.
+  xs: "h-7 gap-1 px-2 text-xs",
   sm: "min-h-8 px-3",
   lg: "min-h-10 px-6 text-base",
   icon: "size-9",
