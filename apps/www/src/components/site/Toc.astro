@@ -1,5 +1,6 @@
 ---
 import type { MarkdownHeading } from "astro";
+import Icon from "@/components/ui/icon/Icon.astro";
 
 type Props = {
 	/** The page's headings. */
@@ -14,49 +15,139 @@ const shown = Astro.props.headings.filter(
 	<nav
 		aria-label="On this page"
 		class="flex flex-col text-[0.8125rem]"
-		data-toc
 	>
-		<p class="mb-3 font-mono text-[0.6875rem] tracking-widest text-muted-foreground uppercase">
+		<p class="-ml-0.5 mb-3 font-mono text-[0.6875rem] tracking-widest text-muted-foreground uppercase">
 			On this page
 		</p>
-		{shown.map((heading) => (
-			<a
-				href={`#${heading.slug}`}
-				class:list={[
-					"py-[3px] text-muted-foreground no-underline hover:text-foreground data-active:font-medium data-active:text-foreground",
-					heading.depth === 3 && "ps-3",
-				]}
+		<div class="relative flex flex-col" data-toc-list>
+			{/* A line that follows the indentation. Over it, a part for the hovered link and one for what is on screen. */}
+			<svg
+				aria-hidden="true"
+				class="pointer-events-none absolute inset-0 size-full overflow-visible fill-none"
 			>
-				{heading.text}
-			</a>
-		))}
+				<path class="stroke-border stroke-[1.25]" />
+			</svg>
+			{/* Each part is clipped on a box of its own: browsers do not all animate a clip on the path itself. */}
+			<div
+				data-toc-hover
+				class="pointer-events-none absolute inset-0 opacity-0 transition-[clip-path,opacity] duration-200 ease-out motion-reduce:transition-none"
+			>
+				<svg aria-hidden="true" class="size-full overflow-visible fill-none">
+					<path class="stroke-foreground/40 stroke-[1.15]" />
+				</svg>
+			</div>
+			<div
+				data-toc-marker
+				class="pointer-events-none absolute inset-0 transition-[clip-path] duration-300 ease-in-out motion-reduce:transition-none"
+			>
+				<svg aria-hidden="true" class="size-full overflow-visible fill-none">
+					<path class="stroke-foreground stroke-[1.15]" />
+				</svg>
+			</div>
+			{shown.map((heading) => (
+				<a
+					href={`#${heading.slug}`}
+					data-depth={heading.depth}
+					class:list={[
+						"py-[5px] text-muted-foreground no-underline transition-colors hover:text-foreground data-active:text-foreground",
+						heading.depth === 3 ? "ps-7" : "ps-4",
+					]}
+				>
+					{heading.text}
+				</a>
+			))}
+		</div>
 		<a
 			href="#content"
-			class="mt-4 text-muted-foreground no-underline hover:text-foreground"
+			class="-ml-1.75 mt-4 flex items-center gap-1 text-muted-foreground no-underline hover:text-foreground"
 		>
+			<Icon name="caret-up" />
 			Scroll to top
 		</a>
 	</nav>
 )}
 
 <script>
-const links = [
-	...document.querySelectorAll<HTMLAnchorElement>(
-		"[data-toc] a:not([href='#content'])",
-	),
-];
-const targets = links.map((a) => document.getElementById(a.hash.slice(1)));
-// The current section is the last heading that has passed the header.
-const update = () => {
-	let current = 0;
-	targets.forEach((target, i) => {
-		if (target && target.getBoundingClientRect().top < 100) current = i;
-	});
-	for (const [i, a] of links.entries())
-		a.toggleAttribute("data-active", i === current);
-};
-if (links.length) {
+const list = document.querySelector<HTMLElement>("[data-toc-list]");
+if (list) {
+	const links = [...list.querySelectorAll("a")];
+	const targets = links.map((a) => document.getElementById(a.hash.slice(1)));
+	const paths = list.querySelectorAll("path");
+	const marker = list.querySelector<HTMLElement>("[data-toc-marker]");
+	const hover = list.querySelector<HTMLElement>("[data-toc-hover]");
+	const column = list.closest("aside");
+	// The straight part of the line beside a link stops this far inside it, and bends lie between.
+	const inset = 6;
+	// The first and last active link, as the marker shows them.
+	let first = 0;
+	let last = 0;
+
+	// Shows the stretch of a line that runs beside these links.
+	const show = (part: HTMLElement | null, from: number, to: number) => {
+		if (!part) return;
+		// From straight part to straight part, so a shown stretch never ends inside a bend.
+		const top = links[from].offsetTop + inset;
+		const bottom = links[to].offsetTop + links[to].offsetHeight - inset;
+		part.style.clipPath = `inset(${top}px -2px ${list.offsetHeight - bottom}px -2px)`;
+	};
+	// One line down the links, curving across where the indentation changes.
+	const draw = () => {
+		if (!list.offsetHeight) return;
+		const x = (a: HTMLAnchorElement) => (a.dataset.depth === "3" ? 12.5 : 0.5);
+		let d = `M${x(links[0])} ${links[0].offsetTop + inset}`;
+		for (const [i, a] of links.entries()) {
+			const next = links[i + 1];
+			if (!next || x(next) === x(a)) continue;
+			const from = a.offsetTop + a.offsetHeight - inset;
+			const to = next.offsetTop + inset;
+			const middle = (from + to) / 2;
+			d += `L${x(a)} ${from}C${x(a)} ${middle} ${x(next)} ${middle} ${x(next)} ${to}`;
+		}
+		const end = links[links.length - 1];
+		d += `L${x(end)} ${end.offsetTop + end.offsetHeight - inset}`;
+		for (const path of paths) path.setAttribute("d", d);
+		show(marker, first, last);
+	};
+	// Active are the headings on screen, or else the last one that has passed the header.
+	const update = () => {
+		const tops = targets.map((t) => t?.getBoundingClientRect().top ?? 0);
+		const seen = tops.flatMap((t, i) =>
+			t >= 70 && t < innerHeight ? [i] : [],
+		);
+		const passed = Math.max(
+			0,
+			tops.findLastIndex((t) => t < 70),
+		);
+		first = seen[0] ?? passed;
+		last = seen.at(-1) ?? passed;
+		for (const [i, a] of links.entries())
+			a.toggleAttribute("data-active", i >= first && i <= last);
+		show(marker, first, last);
+		// A long list scrolls along, so the active part stays in the column.
+		if (!column) return;
+		const view = column.getBoundingClientRect();
+		const from = links[first].getBoundingClientRect().top;
+		const to = links[last].getBoundingClientRect().bottom;
+		if (from < view.top) column.scrollTop += from - view.top - 40;
+		else if (to > view.bottom) column.scrollTop += to - view.bottom + 40;
+	};
+
+	// The hover part follows the pointer, or keyboard focus, and fades when it leaves.
+	const point = (event: Event) => {
+		const at = links.indexOf(event.target as HTMLAnchorElement);
+		if (at < 0) return;
+		show(hover, at, at);
+		hover?.classList.remove("opacity-0");
+	};
+	const leave = () => hover?.classList.add("opacity-0");
+	list.addEventListener("pointerover", point);
+	list.addEventListener("focusin", point);
+	list.addEventListener("pointerleave", leave);
+	list.addEventListener("focusout", leave);
+
+	new ResizeObserver(draw).observe(list);
 	addEventListener("scroll", update, { passive: true });
+	addEventListener("resize", update);
 	update();
 }
 </script>
