@@ -1,6 +1,5 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { fieldFocusClass } from "@/components/ui/field/variants";
 import { cn, inLabelClass } from "@/lib/ui/utils";
 import SwitchThumb from "./SwitchThumb.astro";
 
@@ -55,10 +54,10 @@ const on = checked ?? defaultChecked;
 		inLabelClass,
 		"[--control-size:1.5rem]",
 		"transition-[background-color,border-color] duration-(--duration-ui) ease-[var(--ease-in)] motion-reduce:transition-none",
-		"not-data-disabled:not-data-checked:not-aria-invalid:not-focus:hover:border-border-hover",
-		// Focus reads as on a field: a stronger border, no outline.
+		"not-data-disabled:not-data-checked:not-aria-invalid:not-focus-visible:hover:border-border-hover",
+		// Keyboard focus reads as on a field: a stronger border, no outline. A click leaves no mark.
 		"outline-none",
-		fieldFocusClass,
+		"focus-visible:border-border-strong",
 		"data-checked:border-foreground data-checked:bg-foreground",
 		// Checked, the border is already strong, so focus is an outline.
 		"data-checked:focus-visible:outline-2 data-checked:focus-visible:outline-offset-2 data-checked:focus-visible:outline-ring data-checked:focus-visible:outline-solid",

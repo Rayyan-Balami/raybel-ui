@@ -487,7 +487,6 @@
       "title": "Switch",
       "description": "Turns a setting on or off at once.",
       "registryDependencies": [
-        "field",
         "theme",
         "utils"
       ],

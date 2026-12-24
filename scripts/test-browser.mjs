@@ -297,6 +297,30 @@ test("switch: focus shows", async () => {
   await done();
 });
 
+test("switch: a click leaves no focus border", async () => {
+  const { page, demos, done } = await open("switch");
+  // Held as an element: the selector would move on once the click checks it.
+  const toggle = await demos
+    .locator("ui-switch:not([data-checked]):not([data-disabled])")
+    .first()
+    .elementHandle();
+  const border = () =>
+    toggle.evaluate((el) => getComputedStyle(el).borderTopColor);
+  await toggle.scrollIntoViewIfNeeded();
+  const rest = await border();
+  // On, then off again.
+  await toggle.click();
+  await toggle.click();
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(500);
+  assert.equal(await border(), rest);
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await page.waitForTimeout(500);
+  assert.notEqual(await border(), rest);
+  await done();
+});
+
 test("label: a click focuses its control without a ring", async () => {
   for (const [name, tag] of [
     ["checkbox", "ui-checkbox"],
