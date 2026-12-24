@@ -9,7 +9,10 @@ import Icon from "@/components/ui/icon/Icon.astro";
 {(["xs", "sm", "default", "lg"] as const).map((size) => (
 	<Avatar size={size}>
 		<AvatarImage src="/avatar-demo.svg" alt="Avery Lane" />
-		<AvatarFallback>AL</AvatarFallback>
+		<AvatarFallback>
+			<span aria-hidden="true">AL</span>
+			<span class="sr-only">Avery Lane</span>
+		</AvatarFallback>
 		<AvatarBadge>
 			<span class="sr-only">Online</span>
 		</AvatarBadge>
@@ -17,7 +20,10 @@ import Icon from "@/components/ui/icon/Icon.astro";
 ))}
 <Avatar size="lg">
 	<AvatarImage src="/avatar-demo.svg" alt="Avery Lane" />
-	<AvatarFallback>AL</AvatarFallback>
+	<AvatarFallback>
+		<span aria-hidden="true">AL</span>
+		<span class="sr-only">Avery Lane</span>
+	</AvatarFallback>
 	<AvatarBadge>
 		<Icon name="check" />
 		<span class="sr-only">Verified</span>

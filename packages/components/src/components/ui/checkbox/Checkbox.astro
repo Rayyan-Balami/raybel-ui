@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn } from "@/lib/ui/utils";
+import { cn, inLabelClass } from "@/lib/ui/utils";
 import CheckboxIndicator from "./CheckboxIndicator.astro";
 
 type Props = Omit<
@@ -63,8 +63,8 @@ const state = checked ?? defaultChecked;
 	class={cn(
 		// Fixed: following --radius would turn a box this small into a circle.
 		"rounded-[5px]",
-		// In a Label the control takes exactly the first line, however the label is aligned.
-		"[:is(label,[data-slot=label])>&]:self-start [:is(label,[data-slot=label])>&]:my-[calc((1lh-1rem)/2)]!",
+		inLabelClass,
+		"[--control-size:1rem]",
 		"not-data-disabled:not-data-checked:not-data-indeterminate:not-aria-invalid:hover:border-border-hover",
 		className,
 	)}

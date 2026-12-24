@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { cn } from "@/lib/ui/utils";
+import { cn, labelCursorClass } from "@/lib/ui/utils";
 
 type Props = HTMLAttributes<"label"> & {
 	/** Logs every state change with its reason to the console, in development builds. */
@@ -15,8 +15,7 @@ const { class: className, for: htmlFor, debug, ...rest } = Astro.props;
 	for={htmlFor}
 	class={cn(
 		"text-sm font-medium text-foreground",
-		// Every label does something when clicked, unless its control is off.
-		"cursor-pointer has-data-disabled:cursor-default data-disabled:cursor-default",
+		labelCursorClass,
 		"peer-disabled:cursor-default peer-disabled:opacity-40",
 		className,
 	)}

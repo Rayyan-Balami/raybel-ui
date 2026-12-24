@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { fieldFocusClass } from "@/components/ui/field/variants";
-import { cn } from "@/lib/ui/utils";
+import { cn, inLabelClass } from "@/lib/ui/utils";
 import SwitchThumb from "./SwitchThumb.astro";
 
 type Props = Omit<
@@ -52,8 +52,8 @@ const on = checked ?? defaultChecked;
 	read-only={readOnly || undefined}
 	class={cn(
 		"relative inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full border border-input bg-muted p-0",
-		// In a Label the control takes exactly the first line, however the label is aligned.
-		"[:is(label,[data-slot=label])>&]:self-start [:is(label,[data-slot=label])>&]:my-[calc((1lh-1.5rem)/2)]!",
+		inLabelClass,
+		"[--control-size:1.5rem]",
 		"transition-[background-color,border-color] duration-(--duration-ui) ease-[var(--ease-in)] motion-reduce:transition-none",
 		"not-data-disabled:not-data-checked:not-aria-invalid:not-focus:hover:border-border-hover",
 		// Focus reads as on a field: a stronger border, no outline.

@@ -61,6 +61,17 @@ export const passwordManagerIgnore = {
   "data-form-type": "other",
 };
 
+/** Classes for Label and FieldLabel: every label does something when clicked, unless its control is off. */
+export const labelCursorClass =
+  "cursor-pointer has-data-disabled:cursor-default data-disabled:cursor-default";
+
+/**
+ * In a label, a checkbox, radio or switch takes exactly the first line, however the label is
+ * aligned. The control sets `--control-size` to its own height.
+ */
+export const inLabelClass =
+  "[:is(label,[data-slot=label])>&]:self-start [:is(label,[data-slot=label])>&]:my-[calc((1lh-var(--control-size))/2)]!";
+
 let quietLabels = false;
 
 /**

@@ -10,7 +10,10 @@ import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
 	<AvatarGroup role="group" aria-label={`Team, ${size}`}>
 		<Avatar size={size}>
 			<AvatarImage src="/avatar-demo.svg" alt="Avery Lane" />
-			<AvatarFallback>AL</AvatarFallback>
+			<AvatarFallback>
+				<span aria-hidden="true">AL</span>
+				<span class="sr-only">Avery Lane</span>
+			</AvatarFallback>
 		</Avatar>
 		<Avatar size={size}>
 			<AvatarFallback>

@@ -9,7 +9,10 @@ import Icon from "@/components/ui/icon/Icon.astro";
 	<div class="flex flex-col items-center gap-2">
 		<Avatar size={size}>
 			<AvatarImage src="/avatar-demo.svg" alt="Avery Lane" />
-			<AvatarFallback>AL</AvatarFallback>
+			<AvatarFallback>
+				<span aria-hidden="true">AL</span>
+				<span class="sr-only">Avery Lane</span>
+			</AvatarFallback>
 		</Avatar>
 		<Avatar size={size}>
 			<AvatarFallback>

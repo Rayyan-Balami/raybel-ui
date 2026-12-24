@@ -6,5 +6,8 @@ import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
 
 <Avatar>
 	<AvatarImage src="/avatar-demo.svg" alt="Avery Lane" />
-	<AvatarFallback delay={600}>AL</AvatarFallback>
+	<AvatarFallback delay={600}>
+		<span aria-hidden="true">AL</span>
+		<span class="sr-only">Avery Lane</span>
+	</AvatarFallback>
 </Avatar>
