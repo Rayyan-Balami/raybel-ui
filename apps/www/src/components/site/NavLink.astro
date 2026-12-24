@@ -1,0 +1,19 @@
+---
+type Props = {
+	/** Where the link goes. */
+	href: string;
+	/** It points at the page being read. */
+	current?: boolean;
+};
+const { href, current = false } = Astro.props;
+const Tag = "a";
+---
+
+{/* A row in the sidebar or the menu: filled when hovered, drawn like an outline button when current. */}
+<Tag
+	href={href}
+	aria-current={current ? "page" : undefined}
+	class="rounded-md border border-transparent px-2.5 py-1.5 text-sm text-muted-foreground no-underline outline-none focus-visible:border-border-strong hover:bg-accent hover:text-foreground aria-[current=page]:border-input aria-[current=page]:bg-card aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+>
+	<slot />
+</Tag>

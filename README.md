@@ -42,6 +42,7 @@ pnpm dev        # the site
 pnpm build
 pnpm check      # lint, conventions, registry, types, tests
 pnpm registry   # rebuild registry/ after changing a component
+pnpm test:browser   # behaviour and ARIA patterns in Chromium (once: pnpm exec playwright install chromium)
 ```
 
 Every component follows [CONVENTIONS.md](CONVENTIONS.md). Read it before adding or changing one.

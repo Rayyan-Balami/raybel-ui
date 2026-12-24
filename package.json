@@ -14,9 +14,11 @@
     "check:conventions": "node scripts/check-conventions.mjs",
     "registry": "node scripts/build-registry.mjs",
     "check:registry": "node scripts/build-registry.mjs --check",
-    "test": "pnpm --filter raybel test"
+    "test": "pnpm --filter raybel test",
+    "test:browser": "pnpm build && node scripts/test-browser.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11"
+    "@biomejs/biome": "2.6.11",
+    "playwright": "1.66.1"
   }
 }

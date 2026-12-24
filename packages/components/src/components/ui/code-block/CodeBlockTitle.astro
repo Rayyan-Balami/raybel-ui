@@ -8,7 +8,7 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* A file name or a short label. An <Icon slot="icon"> goes before it. */}
-<div
+<rb-code-block-title
 	data-slot="code-block-title"
 	class={cn(
 		"flex min-w-0 flex-1 items-center gap-2 font-mono text-xs in-data-[variant=destructive]:text-destructive [&>svg]:opacity-70",
@@ -18,4 +18,4 @@ const { class: className, ...rest } = Astro.props;
 >
 	<slot name="icon" />
 	<span class="truncate"><slot /></span>
-</div>
+</rb-code-block-title>

@@ -19,18 +19,13 @@ const {
 } = Astro.props;
 ---
 
-<rb-copy-button data-ui="copy-button" data-value={value} class="contents">
+<rb-copy-button data-slot="copy-button" text={value} class="contents">
 	<Button {...rest} variant={variant} size={size} aria-label={label}>
 		<slot>
 			<Icon name="copy" class="in-data-copied:hidden" />
 			<Icon name="check" class="hidden in-data-copied:block" />
 		</slot>
 	</Button>
-	<span
-		data-slot="copy-button-status"
-		class="sr-only"
-		aria-live="polite"
-	></span>
 </rb-copy-button>
 
 <script>

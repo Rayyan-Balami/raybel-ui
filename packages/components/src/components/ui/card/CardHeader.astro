@@ -7,7 +7,7 @@ type Props = HTMLAttributes<"div">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<div
+<rb-card-header
 	data-slot="card-header"
 	class={cn(
 		"grid auto-rows-min grid-cols-[1fr_auto] items-start gap-x-3 gap-y-1 px-5",
@@ -16,4 +16,4 @@ const { class: className, ...rest } = Astro.props;
 	{...rest}
 >
 	<slot />
-</div>
+</rb-card-header>

@@ -1,5 +1,6 @@
 ---
-import { href, navigation, navLinkClass } from "../../lib/nav";
+import { href, navigation } from "../../lib/nav";
+import NavLink from "./NavLink.astro";
 
 const groups = await navigation();
 const here = Astro.url.pathname.replace(/(.)\/$/, "$1");
@@ -12,13 +13,9 @@ const here = Astro.url.pathname.replace(/(.)\/$/, "$1");
 				{group.name}
 			</p>
 			{group.pages.map((page) => (
-				<a
-					href={href(page)}
-					aria-current={here === href(page) ? "page" : undefined}
-					class={navLinkClass}
-				>
+				<NavLink href={href(page)} current={here === href(page)}>
 					{page.data.title}
-				</a>
+				</NavLink>
 			))}
 		</div>
 	))}

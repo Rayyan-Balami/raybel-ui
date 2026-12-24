@@ -8,12 +8,18 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* Keys pressed together. Outer <kbd> keeps the shortcut on one line. */}
-<kbd
-	class={cn(
-		"inline-flex flex-wrap items-center gap-1 border-0 p-0 font-normal",
-		className,
-	)}
-	{...rest}
->
-	<slot />
-</kbd>
+<rb-kbd-group class="contents">
+	<kbd
+		class={cn(
+			"inline-flex flex-wrap items-center gap-1 border-0 p-0 font-normal",
+			className,
+		)}
+		{...rest}
+	>
+		<slot />
+	</kbd>
+</rb-kbd-group>
+
+<script>
+import "./kbd";
+</script>

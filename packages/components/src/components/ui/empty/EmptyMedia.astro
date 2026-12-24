@@ -11,7 +11,7 @@ type Props = HTMLAttributes<"div"> & {
 const { variant = "default", class: className, ...rest } = Astro.props;
 ---
 
-<div
+<rb-empty-media
 	data-slot="empty-media"
 	class={cn(
 		"mb-1 flex shrink-0 items-center justify-center",
@@ -21,4 +21,4 @@ const { variant = "default", class: className, ...rest } = Astro.props;
 	{...rest}
 >
 	<slot />
-</div>
+</rb-empty-media>

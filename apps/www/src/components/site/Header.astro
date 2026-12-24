@@ -7,7 +7,7 @@ import DialogTitle from "@/components/ui/dialog/DialogTitle.astro";
 import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
 import Icon from "@/components/ui/icon/Icon.astro";
 import ThemeToggle from "@/components/ui/theme-toggle/ThemeToggle.astro";
-import { navLinkClass } from "../../lib/nav";
+import NavLink from "./NavLink.astro";
 import Search from "./Search.astro";
 import Sidebar from "./Sidebar.astro";
 
@@ -46,13 +46,9 @@ const links = [
 				<DialogTitle class="sr-only">Menu</DialogTitle>
 				<nav aria-label="Main" class="mb-4 flex flex-col border-b pb-4">
 					{links.map((link) => (
-						<a
-							href={link.href}
-							aria-current={link.active ? "page" : undefined}
-							class={navLinkClass}
-						>
+						<NavLink href={link.href} current={link.active}>
 							{link.label}
-						</a>
+						</NavLink>
 					))}
 				</nav>
 				<Sidebar />

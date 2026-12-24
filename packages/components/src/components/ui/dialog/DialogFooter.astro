@@ -8,7 +8,7 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* Holds the dialog's buttons, the main one last. */}
-<div
+<rb-dialog-footer
 	data-slot="dialog-footer"
 	class={cn(
 		"flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
@@ -17,4 +17,8 @@ const { class: className, ...rest } = Astro.props;
 	{...rest}
 >
 	<slot />
-</div>
+</rb-dialog-footer>
+
+<script>
+import "./dialog";
+</script>

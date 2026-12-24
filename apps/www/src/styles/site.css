@@ -60,7 +60,7 @@
 }
 
 /* One rhythm: a block sits as far under what is above it as a paragraph does. */
-.prose > :is([data-ui="code-block"], ui-tabs, .docs-block) {
+.prose > :is([data-slot="code-block"], ui-tabs, .docs-block) {
   margin-block: 1rem 0;
 }
 

@@ -47,9 +47,7 @@ for (const { path, folder } of list("components/ui"))
 items.set("theme", walk("styles"));
 items.set("utils", ["lib/ui/utils.ts"]);
 items.set("popup", ["lib/ui/popup.ts"]);
-items.set("define", ["lib/ui/define.ts"]);
 items.set("use-breakpoint", ["hooks/ui/use-breakpoint.ts"]);
-items.set("use-each", ["hooks/ui/use-each.ts"]);
 
 const owner = new Map();
 for (const [name, files] of items)

@@ -1,39 +1,41 @@
 {
   "name": "empty",
   "registryDependencies": [
-    "define",
     "theme",
     "utils"
   ],
-  "dependencies": {},
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
   "files": [
     {
       "path": "components/ui/empty/Empty.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<rb-empty\n\tdata-ui=\"empty\"\n\tclass={cn(\n\t\t\"flex w-full min-w-0 flex-col items-center justify-center gap-4 rounded-lg border border-dashed border-border p-8 text-center text-balance\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</rb-empty>\n\n<script>\nimport \"./empty\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<rb-empty\n\tdata-slot=\"empty\"\n\tclass={cn(\n\t\t\"flex w-full min-w-0 flex-col items-center justify-center gap-4 rounded-lg border border-dashed border-border p-8 text-center text-balance\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</rb-empty>\n\n<script>\nimport \"./empty\";\n</script>\n"
     },
     {
       "path": "components/ui/empty/EmptyContent.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"empty-content\"\n\tclass={cn(\n\t\t\"flex max-w-sm flex-wrap items-center justify-center gap-2\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<rb-empty-content\n\tdata-slot=\"empty-content\"\n\tclass={cn(\n\t\t\"flex max-w-sm flex-wrap items-center justify-center gap-2\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</rb-empty-content>\n"
     },
     {
       "path": "components/ui/empty/EmptyDescription.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"p\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<p\n\tdata-slot=\"empty-description\"\n\tclass={cn(\"text-sm text-muted-foreground\", className)}\n\t{...rest}\n>\n\t<slot />\n</p>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"p\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<rb-empty-description class=\"contents\">\n\t<p\n\t\tdata-slot=\"empty-description\"\n\t\tclass={cn(\"text-sm text-muted-foreground\", className)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</p>\n</rb-empty-description>\n"
     },
     {
       "path": "components/ui/empty/EmptyHeader.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"empty-header\"\n\tclass={cn(\"flex max-w-sm flex-col items-center gap-1.5\", className)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<rb-empty-header\n\tdata-slot=\"empty-header\"\n\tclass={cn(\"flex max-w-sm flex-col items-center gap-1.5\", className)}\n\t{...rest}\n>\n\t<slot />\n</rb-empty-header>\n"
     },
     {
       "path": "components/ui/empty/EmptyMedia.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { type EmptyMediaVariant, emptyMediaClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Visual style. Defaults to \"default\". */\n\tvariant?: EmptyMediaVariant;\n};\n\nconst { variant = \"default\", class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"empty-media\"\n\tclass={cn(\n\t\t\"mb-1 flex shrink-0 items-center justify-center\",\n\t\temptyMediaClass[variant],\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { type EmptyMediaVariant, emptyMediaClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Visual style. Defaults to \"default\". */\n\tvariant?: EmptyMediaVariant;\n};\n\nconst { variant = \"default\", class: className, ...rest } = Astro.props;\n---\n\n<rb-empty-media\n\tdata-slot=\"empty-media\"\n\tclass={cn(\n\t\t\"mb-1 flex shrink-0 items-center justify-center\",\n\t\temptyMediaClass[variant],\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</rb-empty-media>\n"
     },
     {
       "path": "components/ui/empty/EmptyTitle.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"empty-title\"\n\tclass={cn(\"text-base font-semibold\", className)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<rb-empty-title\n\tdata-slot=\"empty-title\"\n\tclass={cn(\"block text-base font-semibold\", className)}\n\t{...rest}\n>\n\t<slot />\n</rb-empty-title>\n"
     },
     {
       "path": "components/ui/empty/empty.ts",
-      "content": "import { defineElement } from \"@/lib/ui/define\";\n\n// What a list or page shows when there is nothing in it yet. It has no behaviour.\ndefineElement(\"empty\");\n"
+      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts, wrappedChild } from \"@ui-sdk/web\";\n\n/** What a list or page shows when there is nothing in it yet. */\nconst empty = definePrimitive({\n  name: \"empty\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({\n    root: slot({}),\n    content: slot({}),\n    description: slot({}),\n    header: slot({}),\n    media: slot({}),\n    title: slot({}),\n  }),\n});\n\ncreateParts(empty, {\n  root: \"rb-empty\",\n  content: \"rb-empty-content\",\n  description: {\n    tag: \"rb-empty-description\",\n    target: wrappedChild(\"p\"),\n    display: \"contents\",\n  },\n  header: \"rb-empty-header\",\n  media: \"rb-empty-media\",\n  title: \"rb-empty-title\",\n});\n"
     },
     {
       "path": "components/ui/empty/variants.ts",

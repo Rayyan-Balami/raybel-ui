@@ -6,6 +6,7 @@
     "utils"
   ],
   "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
     "@ui-sdk/web": "0.1.0-beta.26"
   },
   "files": [
@@ -31,11 +32,11 @@
     },
     {
       "path": "components/ui/dialog/DialogFooter.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Holds the dialog's buttons, the main one last. */}\n<div\n\tdata-slot=\"dialog-footer\"\n\tclass={cn(\n\t\t\"flex flex-col-reverse gap-2 sm:flex-row sm:justify-end\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Holds the dialog's buttons, the main one last. */}\n<rb-dialog-footer\n\tdata-slot=\"dialog-footer\"\n\tclass={cn(\n\t\t\"flex flex-col-reverse gap-2 sm:flex-row sm:justify-end\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</rb-dialog-footer>\n\n<script>\nimport \"./dialog\";\n</script>\n"
     },
     {
       "path": "components/ui/dialog/DialogHeader.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Holds DialogTitle and DialogDescription. */}\n<div\n\tdata-slot=\"dialog-header\"\n\tclass={cn(\"flex flex-col gap-1.5 text-start\", className)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Holds DialogTitle and DialogDescription. */}\n<rb-dialog-header\n\tdata-slot=\"dialog-header\"\n\tclass={cn(\"flex flex-col gap-1.5 text-start\", className)}\n\t{...rest}\n>\n\t<slot />\n</rb-dialog-header>\n\n<script>\nimport \"./dialog\";\n</script>\n"
     },
     {
       "path": "components/ui/dialog/DialogShortcut.astro",
@@ -52,6 +53,10 @@
     {
       "path": "components/ui/dialog/DialogViewport.astro",
       "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n\t/** Keep the viewport in the page, hidden, while the dialog is closed. */\n\tkeepMounted?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\tkeepMounted = false,\n\t...rest\n} = Astro.props;\n---\n\n<ui-dialog-viewport\n\thidden\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(\n\t\t\"fixed inset-0 z-50 flex overflow-y-auto overscroll-contain p-4\",\n\t\tclassName,\n\t)}\n\tkeep-mounted={keepMounted || undefined}\n\t{...rest}\n>\n\t<slot />\n</ui-dialog-viewport>\n"
+    },
+    {
+      "path": "components/ui/dialog/dialog.ts",
+      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts } from \"@ui-sdk/web\";\n\n/** The title and description at the top of a Dialog. */\nconst dialogHeader = definePrimitive({\n  name: \"dialog-header\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}) }),\n});\n\ncreateParts(dialogHeader, {\n  root: \"rb-dialog-header\",\n});\n\n/** The actions at the bottom of a Dialog. */\nconst dialogFooter = definePrimitive({\n  name: \"dialog-footer\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}) }),\n});\n\ncreateParts(dialogFooter, {\n  root: \"rb-dialog-footer\",\n});\n"
     },
     {
       "path": "components/ui/dialog/variants.ts",

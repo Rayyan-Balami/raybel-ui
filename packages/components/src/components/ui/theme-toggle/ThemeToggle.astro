@@ -17,18 +17,20 @@ const {
 } = Astro.props;
 ---
 
-<rb-theme-toggle data-ui="theme-toggle" class="contents">
+<rb-theme-toggle data-slot="theme-toggle" class="contents">
 	<Menu>
 		<MenuTrigger {...rest} variant={variant} size={size} aria-label={ariaLabel}>
 			<Icon name="sun" class="dark:hidden" />
 			<Icon name="moon" class="hidden dark:block" />
 		</MenuTrigger>
 		<MenuContent align="end" class="min-w-32">
-			<MenuRadioGroup>
-				<MenuRadioItem value="light" closeOnSelect>Light</MenuRadioItem>
-				<MenuRadioItem value="dark" closeOnSelect>Dark</MenuRadioItem>
-				<MenuRadioItem value="system" closeOnSelect>System</MenuRadioItem>
-			</MenuRadioGroup>
+			<rb-theme-toggle-group data-slot="theme-toggle-group" class="contents">
+				<MenuRadioGroup>
+					<MenuRadioItem value="light" closeOnSelect>Light</MenuRadioItem>
+					<MenuRadioItem value="dark" closeOnSelect>Dark</MenuRadioItem>
+					<MenuRadioItem value="system" closeOnSelect>System</MenuRadioItem>
+				</MenuRadioGroup>
+			</rb-theme-toggle-group>
 		</MenuContent>
 	</Menu>
 </rb-theme-toggle>

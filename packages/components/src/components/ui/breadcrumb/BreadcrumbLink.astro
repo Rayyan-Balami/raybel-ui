@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"a">;
+
+const { class: className, ...rest } = Astro.props;
+const Tag = "a";
+---
+
+<rb-breadcrumb-link class="contents">
+	<Tag
+		data-slot="breadcrumb-link"
+		class={cn(
+			"rounded-sm border border-transparent text-muted-foreground no-underline outline-none transition-colors duration-(--duration-ui) hover:text-foreground focus-visible:border-border-strong",
+			className,
+		)}
+		{...rest}
+	>
+		<slot />
+	</Tag>
+</rb-breadcrumb-link>

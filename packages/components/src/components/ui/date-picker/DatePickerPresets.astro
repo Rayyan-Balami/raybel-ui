@@ -45,9 +45,9 @@ const presets =
 ---
 
 {/* Wide screens list the presets as buttons. Narrow ones pick from a combobox, which presses the matching button. */}
-<div
+<rb-date-picker-presets
+	data-slot="date-picker-presets"
 	class={cn("flex flex-col gap-1 sm:h-full", className)}
-	data-date-presets
 	{...rest}
 >
 	<Combobox filter="contains" class="w-full gap-0 sm:hidden">
@@ -79,79 +79,8 @@ const presets =
 	>
 		Clear
 	</DatePickerClear>
-</div>
+</rb-date-picker-presets>
 
 <script>
-import { useEach } from "@/hooks/ui/use-each";
-
-type Span = [Date, Date?];
-
-/** The same day in another month, or that month's last day when it is shorter. */
-const sameDay = (y: number, m: number, d: number) =>
-	new Date(y, m, Math.min(d, new Date(y, m + 1, 0).getDate()));
-
-/** Each preset's dates, counted from today. A second date makes it a range. */
-const spans: Record<string, (y: number, m: number, d: number) => Span> = {
-	today: (y, m, d) => [new Date(y, m, d)],
-	yesterday: (y, m, d) => [new Date(y, m, d - 1)],
-	tomorrow: (y, m, d) => [new Date(y, m, d + 1)],
-	"in-3-days": (y, m, d) => [new Date(y, m, d + 3)],
-	"in-a-week": (y, m, d) => [new Date(y, m, d + 7)],
-	"in-a-month": (y, m, d) => [sameDay(y, m + 1, d)],
-	"in-a-year": (y, m, d) => [sameDay(y + 1, m, d)],
-	"last-7-days": (y, m, d) => [new Date(y, m, d - 6), new Date(y, m, d)],
-	"last-30-days": (y, m, d) => [new Date(y, m, d - 29), new Date(y, m, d)],
-	"this-month": (y, m) => [new Date(y, m, 1), new Date(y, m + 1, 0)],
-	"last-month": (y, m) => [new Date(y, m - 1, 1), new Date(y, m, 0)],
-	"this-year": (y) => [new Date(y, 0, 1), new Date(y, 11, 31)],
-	"last-year": (y) => [new Date(y - 1, 0, 1), new Date(y - 1, 11, 31)],
-};
-
-const iso = (date: Date) =>
-	[date.getFullYear(), date.getMonth() + 1, date.getDate()]
-		.map((n) => String(n).padStart(2, "0"))
-		.join("-");
-
-const write = (button: HTMLElement, range: boolean) => {
-	const now = new Date();
-	const [start, end] = spans[button.dataset.datePreset ?? ""](
-		now.getFullYear(),
-		now.getMonth(),
-		now.getDate(),
-	);
-	// In a range picker a single day is a range that starts and ends on it.
-	const value = range ? `${iso(start)},${iso(end ?? start)}` : iso(start);
-	button.closest("ui-date-picker-preset")?.setAttribute("value", value);
-};
-
-useEach("[data-date-preset]", (button) => {
-	const picker = button.closest("ui-date-picker");
-	const range = picker?.getAttribute("mode") === "range";
-	write(button, range);
-	// The day may have changed since the page loaded.
-	picker?.addEventListener("openchange", () => write(button, range));
-});
-
-useEach("[data-date-presets]", (list) => {
-	const box = list.querySelector<HTMLElement & { value?: string | null }>(
-		"ui-combobox",
-	);
-	const label = box?.querySelector("[data-combobox-label]");
-	if (!(box && label)) return;
-	const placeholder = label.textContent?.trim() ?? "";
-	box.addEventListener("valuechange", (event) => {
-		const id = (event as CustomEvent<{ value: string | null }>).detail.value;
-		if (!id) return;
-		list.querySelector<HTMLElement>(`[data-date-preset="${id}"]`)?.click();
-		// An action, not a setting: show the placeholder again, so it can't go stale.
-		queueMicrotask(() => {
-			box.value = null;
-			label.textContent = placeholder;
-			label.toggleAttribute("data-placeholder", true);
-		});
-	});
-	// The options' own events are not the picker's.
-	for (const type of ["input", "change", "valuechange"])
-		list.addEventListener(type, (event) => event.stopPropagation());
-});
+import "./presets";
 </script>

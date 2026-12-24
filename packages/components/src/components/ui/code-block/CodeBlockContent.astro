@@ -59,14 +59,15 @@ const written =
 ---
 
 {/* This element scrolls, so a `max-h-*` class caps it. The highlighter sets colours inline, so overriding them needs `!`. */}
-<div
+<rb-code-block-content
 	data-slot="code-block-content"
+	collapsible={collapsible || undefined}
 	data-collapsible={collapsible || undefined}
 	dir="ltr"
 	tabindex={tabindex}
 	style={lineNumbers ? `--code-line: ${startLine - 1}` : undefined}
 	class={cn(
-		"overflow-auto outline-none scrollbar-thin focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+		"block overflow-auto outline-none scrollbar-thin focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
 		"[&_pre]:m-0 [&_pre]:w-max [&_pre]:min-w-full [&_pre]:overflow-visible! [&_pre]:bg-transparent! [&_pre]:py-3.5 [&_pre]:font-mono [&_pre]:text-[0.8125rem] [&_pre]:leading-[1.65] in-data-[size=sm]:[&_pre]:py-2.5 in-data-[size=sm]:[&_pre]:text-xs",
 		"[&_code]:grid [&_code]:bg-transparent [&_code]:p-0 [&_span]:font-mono dark:[&_span]:text-(--shiki-dark)!",
 		"[&_code>*]:relative [&_code>*]:min-h-[1lh] [&_code>*]:px-4",
@@ -97,4 +98,4 @@ const written =
 			themes={{ light: "github-light", dark: "github-dark" }}
 		/>
 	)}
-</div>
+</rb-code-block-content>

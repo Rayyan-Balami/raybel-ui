@@ -16,23 +16,20 @@ const { size = "default", class: className, ...rest } = Astro.props;
 const hasLabel = Astro.slots.has("default");
 ---
 
-{hasLabel ? (
-	<span
-		data-slot="input-group-separator"
-		aria-hidden="true"
-		class={inputGroupSeparatorTextVariants({
-			size,
-			class: className ?? undefined,
-		})}
-		{...rest}
-	>
-		<slot />
-	</span>
-) : (
-	<span
-		data-slot="input-group-separator"
-		aria-hidden="true"
-		class={cn(inputGroupSeparatorLineClass, className)}
-		{...rest}
-	/>
-)}
+<rb-input-group-separator
+	data-slot="input-group-separator"
+	aria-hidden="true"
+	class={hasLabel
+		? inputGroupSeparatorTextVariants({
+				size,
+				class: className ?? undefined,
+			})
+		: cn("block", inputGroupSeparatorLineClass, className)}
+	{...rest}
+>
+	<slot />
+</rb-input-group-separator>
+
+<script>
+import "./input-group";
+</script>

@@ -1,23 +1,49 @@
 ---
+import Breadcrumb from "@/components/ui/breadcrumb/Breadcrumb.astro";
+import BreadcrumbItem from "@/components/ui/breadcrumb/BreadcrumbItem.astro";
+import BreadcrumbLink from "@/components/ui/breadcrumb/BreadcrumbLink.astro";
+import BreadcrumbList from "@/components/ui/breadcrumb/BreadcrumbList.astro";
+import BreadcrumbPage from "@/components/ui/breadcrumb/BreadcrumbPage.astro";
+import BreadcrumbSeparator from "@/components/ui/breadcrumb/BreadcrumbSeparator.astro";
+
 type Props = {
 	/** Page name. */
 	title: string;
 	/** One line under it. */
 	description: string;
+	/** The pages above this one, outermost first. */
+	parents?: { title: string; href: string }[];
 };
-const { title, description } = Astro.props;
+const { title, description, parents = [] } = Astro.props;
 ---
 
 {/* The buttons sit beside the title, and under the description on a phone. */}
-<header class="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-4">
-	<h1 class="text-[1.75rem] leading-tight font-medium tracking-tight">
+<header class="mb-10 grid sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-4">
+	{parents.length > 0 && (
+		<Breadcrumb class="mb-4 sm:col-span-2" data-pagefind-ignore>
+			<BreadcrumbList>
+				{parents.map((parent) => (
+					<>
+						<BreadcrumbItem>
+							<BreadcrumbLink href={parent.href}>{parent.title}</BreadcrumbLink>
+						</BreadcrumbItem>
+						<BreadcrumbSeparator>/</BreadcrumbSeparator>
+					</>
+				))}
+				<BreadcrumbItem>
+					<BreadcrumbPage>{title}</BreadcrumbPage>
+				</BreadcrumbItem>
+			</BreadcrumbList>
+		</Breadcrumb>
+	)}
+	<h1 class="text-3xl leading-tight font-semibold tracking-tight sm:text-4xl">
 		{title}
 	</h1>
-	<p class="text-[0.9375rem] text-muted-foreground sm:col-span-2">
+	<p class="mt-4 text-lg leading-relaxed text-muted-foreground sm:col-span-2">
 		{description}
 	</p>
 	{Astro.slots.has("actions") && (
-		<div class="mt-2 sm:col-start-2 sm:row-start-1 sm:mt-0 sm:self-center">
+		<div class="mt-5 sm:col-start-2 sm:row-start-2 sm:mt-0 sm:self-center">
 			<slot name="actions" />
 		</div>
 	)}

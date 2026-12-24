@@ -1,19 +1,21 @@
 {
   "name": "badge",
   "registryDependencies": [
-    "define",
     "theme",
     "utils"
   ],
-  "dependencies": {},
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
   "files": [
     {
       "path": "components/ui/badge/Badge.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { type BadgeVariant, badgeVariants } from \"./variants\";\n\ntype Props = (HTMLAttributes<\"span\"> | HTMLAttributes<\"a\">) & {\n\t/** Visual style. Defaults to \"default\". */\n\tvariant?: BadgeVariant;\n\t/** Renders the badge as a link to this URL. */\n\thref?: string;\n};\n\nconst { variant = \"default\", href, class: className, ...rest } = Astro.props;\nconst Tag = href ? \"a\" : \"span\";\nconst classes = badgeVariants({ variant, class: className });\n---\n\n<rb-badge class=\"contents\">\n\t<Tag data-ui=\"badge\" data-slot=\"badge\" href={href} class={classes} {...rest}>\n\t\t<slot />\n\t</Tag>\n</rb-badge>\n\n<script>\nimport \"./badge\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { type BadgeVariant, badgeVariants } from \"./variants\";\n\ntype Props = (HTMLAttributes<\"span\"> | HTMLAttributes<\"a\">) & {\n\t/** Visual style. Defaults to \"default\". */\n\tvariant?: BadgeVariant;\n\t/** Renders the badge as a link to this URL. */\n\thref?: string;\n};\n\nconst { variant = \"default\", href, class: className, ...rest } = Astro.props;\nconst Tag = href ? \"a\" : \"span\";\nconst classes = badgeVariants({ variant, class: className });\n---\n\n<rb-badge class=\"contents\">\n\t<Tag data-slot=\"badge\" href={href} class={classes} {...rest}>\n\t\t<slot />\n\t</Tag>\n</rb-badge>\n\n<script>\nimport \"./badge\";\n</script>\n"
     },
     {
       "path": "components/ui/badge/badge.ts",
-      "content": "import { defineElement } from \"@/lib/ui/define\";\n\n// A small label. The primitive binds to the element inside <rb-badge>.\ndefineElement(\"badge\", { child: '[data-slot=\"badge\"]' });\n"
+      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts, wrappedChild } from \"@ui-sdk/web\";\n\n/** A small label. */\nconst badge = definePrimitive({\n  name: \"badge\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}) }),\n});\n\ncreateParts(badge, {\n  root: {\n    tag: \"rb-badge\",\n    target: wrappedChild('[data-slot=\"badge\"]'),\n    display: \"contents\",\n  },\n});\n"
     },
     {
       "path": "components/ui/badge/variants.ts",

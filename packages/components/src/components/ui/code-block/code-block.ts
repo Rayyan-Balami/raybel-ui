@@ -1,39 +1,92 @@
-import { defineElement } from "@/lib/ui/define";
-import { uid } from "@/lib/ui/utils";
+import { createChange, definePrimitive } from "@ui-sdk/core";
+import { createParts, wrappedButton } from "@ui-sdk/web";
 
-/** Show more and Show less, for a block with `collapsible` content. */
-function createCodeBlock(root: HTMLElement): () => void {
-  const content = root.querySelector<HTMLElement>(
-    '[data-slot="code-block-content"][data-collapsible]',
-  );
-  const button = root.querySelector<HTMLElement>(
-    '[data-part="code-block-expand-trigger"]',
-  );
-  if (!content || !button) return () => {};
-  const footer = button.closest<HTMLElement>('[data-slot="code-block-footer"]');
-  content.id ||= uid("code-block");
-  button.setAttribute("aria-controls", content.id);
+type CodeBlockOptions = {
+  /** Whether a collapsible block starts open. */
+  defaultExpanded?: boolean;
+  /** Fired as `expandedchange` when Show more or Show less is pressed. */
+  onExpandedChange?: (expanded: boolean) => void;
+};
 
-  const toggle = () => {
-    const open = !root.hasAttribute("data-expanded");
-    root.toggleAttribute("data-expanded", open);
-    button.setAttribute("aria-expanded", String(open));
-    if (!open) content.scrollTop = 0;
-  };
-  // Code that fits needs no button. It has no height yet inside a closed tab or <details>.
-  const fit = new ResizeObserver(() => {
-    if (!footer || root.hasAttribute("data-expanded")) return;
-    footer.hidden =
-      content.clientHeight > 0 &&
-      content.scrollHeight <= content.clientHeight + 1;
-  });
+/** A block of code with Show more and Show less for `collapsible` content. */
+const codeBlock = definePrimitive({
+  name: "code-block",
+  options: { defaultExpanded: "boolean", onExpandedChange: "callback" },
+  state: (options: CodeBlockOptions) => ({
+    expanded: options.defaultExpanded ?? false,
+    // The collapsed code is all showing, so it needs no button.
+    fits: false,
+  }),
+  api: (context) => {
+    const change = createChange(context);
+    return {
+      toggle: (event?: Event) =>
+        change("expanded", !context.store.get().expanded, {
+          reason: "press",
+          event,
+        }),
+    };
+  },
+  slots: (slot) => ({
+    root: slot({
+      attrs: (state) => ({
+        "data-expanded": state.expanded ? "" : undefined,
+      }),
+    }),
+    expand: slot({
+      attrs: (state, part) => ({
+        type: "button",
+        "aria-expanded": String(state.expanded),
+        "aria-controls": `${part.id}-content`,
+      }),
+      press: ({ api }) => api.toggle(),
+    }),
+    content: slot<{ collapsible?: boolean }>({
+      props: { collapsible: "boolean" },
+      // A block can hold several, one per tab: only the collapsible one is pointed at.
+      attrs: (_state, part) => ({
+        id: part.props.collapsible ? `${part.id}-content` : undefined,
+      }),
+      bind: (el, part) => {
+        if (!part.props.collapsible) return;
+        // It has no height yet inside a closed tab or <details>.
+        const fit = new ResizeObserver(() => {
+          if (part.store.get().expanded) return;
+          part.store.set({
+            fits: el.clientHeight > 0 && el.scrollHeight <= el.clientHeight + 1,
+          });
+        });
+        fit.observe(el);
+        const stop = part.store.subscribe(() => {
+          if (!part.store.get().expanded) el.scrollTop = 0;
+        });
+        return () => {
+          fit.disconnect();
+          stop();
+        };
+      },
+    }),
+    footer: slot({
+      attrs: (state) => ({ hidden: state.fits ? "" : undefined }),
+    }),
+    actions: slot({}),
+    header: slot({}),
+    line: slot({}),
+    title: slot({}),
+  }),
+});
 
-  fit.observe(content);
-  button.addEventListener("click", toggle);
-  return () => {
-    fit.disconnect();
-    button.removeEventListener("click", toggle);
-  };
-}
-
-defineElement("code-block", { bind: createCodeBlock });
+createParts(codeBlock, {
+  root: "rb-code-block",
+  expand: {
+    tag: "rb-code-block-expand",
+    target: wrappedButton,
+    display: "contents",
+  },
+  content: "rb-code-block-content",
+  footer: "rb-code-block-footer",
+  actions: "rb-code-block-actions",
+  header: "rb-code-block-header",
+  line: "rb-code-block-line",
+  title: "rb-code-block-title",
+});

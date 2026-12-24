@@ -1,3 +1,15 @@
-import { defineElement } from "@/lib/ui/define";
+import { definePrimitive } from "@ui-sdk/core";
+import { createParts } from "@ui-sdk/web";
 
-defineElement("browser-frame");
+/** A window of a browser around a screenshot or a preview. */
+const browserFrame = definePrimitive({
+  name: "browser-frame",
+  state: () => ({}),
+  api: () => ({}),
+  slots: (slot) => ({ root: slot({}), header: slot({}) }),
+});
+
+createParts(browserFrame, {
+  root: "rb-browser-frame",
+  header: "rb-browser-frame-header",
+});

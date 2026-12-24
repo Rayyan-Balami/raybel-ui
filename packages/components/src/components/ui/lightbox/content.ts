@@ -39,7 +39,7 @@ export function copyOf(el: HTMLElement) {
     // Images and videos fill their box without stretching.
     if (node.matches("img, video")) node.style.objectFit = "contain";
     // An Image fades in once its script sees it load. A copy has no script: show it at once.
-    if (node.matches('[data-ui="image"]')) {
+    if (node.matches('[data-slot="image"]')) {
       const image = node as HTMLImageElement;
       const sync = () =>
         image.toggleAttribute("data-loaded", image.naturalWidth > 0);
@@ -64,17 +64,21 @@ export function createThumbnails(
   button: HTMLElement,
   triggers: HTMLElement[],
 ) {
+  // Each button is wrapped in its part, which marks the current one and picks it on press.
   const thumbs = triggers.map((trigger, i) => {
+    const item = document.createElement("rb-lightbox-item-trigger");
+    item.setAttribute("value", String(i));
     const thumb = button.cloneNode(true) as HTMLElement;
-    thumb.dataset.index = String(i);
     thumb.setAttribute("aria-label", labelOf(trigger, `Item ${i + 1}`));
-    list.append(thumb);
-    return thumb;
+    item.append(thumb);
+    list.append(item);
+    return item;
   });
   // Read every size first, then write, so the page lays out once.
   const boxes = triggers.map((t) => contentOf(t).getBoundingClientRect());
-  const { clientWidth, clientHeight } = thumbs[0];
-  thumbs.forEach((thumb, i) => {
+  const buttons = thumbs.map((item) => item.firstElementChild as HTMLElement);
+  const { clientWidth, clientHeight } = buttons[0];
+  buttons.forEach((thumb, i) => {
     const { width, height } = boxes[i];
     if (!(width && height)) return;
     const view = document.createElement("div");

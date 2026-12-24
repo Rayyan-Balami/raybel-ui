@@ -1,19 +1,21 @@
 {
   "name": "image",
   "registryDependencies": [
-    "define",
     "theme",
     "utils"
   ],
-  "dependencies": {},
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
   "files": [
     {
       "path": "components/ui/image/Image.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"img\"> & {\n\t/** Image URL. The image fades in once it has loaded. */\n\tsrc: string;\n\t/** What the image shows, or \"\" when it is decoration. */\n\talt: string;\n};\n\nconst { alt, class: className, ...rest } = Astro.props;\n---\n\n{/* Laid out but transparent until it loads, so a lazy image still starts loading. Without scripting it is shown at once. A broken image stays transparent. */}\n<rb-image>\n\t<img\n\t\tdata-ui=\"image\"\n\t\talt={alt}\n\t\tclass={cn(\n\t\t\t\"opacity-0 transition-opacity duration-(--duration-fade) ease-[var(--ease-in)]\",\n\t\t\t\"data-loaded:opacity-100 noscript:opacity-100 motion-reduce:transition-none\",\n\t\t\tclassName,\n\t\t)}\n\t\t{...rest}\n\t>\n</rb-image>\n\n<script>\nimport \"./image\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"img\"> & {\n\t/** Image URL. The image fades in once it has loaded. */\n\tsrc: string;\n\t/** What the image shows, or \"\" when it is decoration. */\n\talt: string;\n};\n\nconst { alt, class: className, ...rest } = Astro.props;\n---\n\n{/* Laid out but transparent until it loads, so a lazy image still starts loading. Without scripting it is shown at once. A broken image stays transparent. */}\n<rb-image>\n\t<img\n\t\tdata-slot=\"image\"\n\t\talt={alt}\n\t\tclass={cn(\n\t\t\t\"opacity-0 transition-opacity duration-(--duration-fade) ease-[var(--ease-in)]\",\n\t\t\t\"data-loaded:opacity-100 noscript:opacity-100 motion-reduce:transition-none\",\n\t\t\tclassName,\n\t\t)}\n\t\t{...rest}\n\t>\n</rb-image>\n\n<script>\nimport \"./image\";\n</script>\n"
     },
     {
       "path": "components/ui/image/image.ts",
-      "content": "import { defineElement } from \"@/lib/ui/define\";\n\n/**\n * Wire one [data-ui=\"image\"] root, which is the <img> itself: data-loaded fades it in.\n * A broken image never shows: no broken-image icon, and an Avatar can fall back to its initials.\n */\nfunction createImage(root: HTMLElement): () => void {\n  const image = root as HTMLImageElement;\n\n  // Also runs when src changes later, so a broken new image is hidden.\n  const sync = () =>\n    image.toggleAttribute(\n      \"data-loaded\",\n      image.complete && image.naturalWidth > 0,\n    );\n  image.addEventListener(\"load\", sync);\n  image.addEventListener(\"error\", sync);\n  // A cached image may have loaded before this script ran.\n  sync();\n\n  return () => {\n    image.removeEventListener(\"load\", sync);\n    image.removeEventListener(\"error\", sync);\n    image.removeAttribute(\"data-loaded\");\n  };\n}\n\ndefineElement(\"image\", { bind: createImage, child: \"img\" });\n"
+      "content": "import { definePrimitive, type Store } from \"@ui-sdk/core\";\nimport { createParts, wrappedChild } from \"@ui-sdk/web\";\n\n/** Also false for a broken image, so it never shows: no broken-image icon, and an Avatar falls back to its initials. */\nfunction read(el: EventTarget | null, store: Store<{ loaded: boolean }>) {\n  const image = el as HTMLImageElement;\n  store.set({ loaded: image.complete && image.naturalWidth > 0 });\n}\n\n/** An `<img>` that fades in once it has loaded. */\nconst image = definePrimitive({\n  name: \"image\",\n  state: () => ({ loaded: false }),\n  api: () => ({}),\n  slots: (slot) => ({\n    root: slot({\n      attrs: (state) => ({ \"data-loaded\": state.loaded ? \"\" : undefined }),\n      // These also run when src changes later, so a broken new image is hidden.\n      on: {\n        load: (event, { store }) => read(event.target, store),\n        error: (event, { store }) => read(event.target, store),\n      },\n      // A cached image may have loaded before this script ran.\n      bind: (el, part) => read(el, part.store),\n    }),\n  }),\n});\n\ncreateParts(image, {\n  root: { tag: \"rb-image\", target: wrappedChild(\"img\"), display: \"contents\" },\n});\n"
     }
   ]
 }

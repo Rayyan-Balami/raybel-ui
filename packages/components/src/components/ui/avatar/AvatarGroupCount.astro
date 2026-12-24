@@ -8,7 +8,7 @@ type Props = HTMLAttributes<"div">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<div
+<rb-avatar-group-count
 	data-slot="avatar-group-count"
 	class={cn(
 		"relative flex shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background",
@@ -21,4 +21,8 @@ const { class: className, ...rest } = Astro.props;
 	{...rest}
 >
 	<slot />
-</div>
+</rb-avatar-group-count>
+
+<script>
+import "./avatar";
+</script>

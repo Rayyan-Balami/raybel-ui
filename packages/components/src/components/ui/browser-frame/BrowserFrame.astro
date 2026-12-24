@@ -22,7 +22,7 @@ const { url, class: className, ...rest } = Astro.props;
 	{...rest}
 >
 	{/* The header is drawn in cqw (1cqw is 1% of the frame's width) from a 1203px wide window, so it scales with the screenshot instead of keeping a fixed height. Each icon has its own size: the glyphs fill their 24px boxes differently (a plus is 14px across, a shield 22px tall), so equal boxes would look unequal. */}
-	<div
+	<rb-browser-frame-header
 		data-part="header"
 		aria-hidden="true"
 		class="grid h-[4.3cqw] grid-cols-[1fr_55.4cqw_1fr] items-center border-b border-border px-[1.8cqw] text-muted-foreground"
@@ -52,7 +52,7 @@ const { url, class: className, ...rest } = Astro.props;
 			<Icon name="plus" class="size-[1.9cqw]" />
 			<Icon name="copy" class="size-[1.5cqw]" />
 		</div>
-	</div>
+	</rb-browser-frame-header>
 	<slot />
 </rb-browser-frame>
 

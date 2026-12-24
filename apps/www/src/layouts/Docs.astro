@@ -14,7 +14,10 @@ const column =
 
 <Site {...Astro.props}>
 	<div class="flex px-4 sm:px-10">
-		<aside class:list={[column, "-ms-2.5 w-52 pe-4 lg:block"]}>
+		<aside
+			aria-label="Sidebar"
+			class:list={[column, "-ms-2.5 w-52 pe-4 lg:block"]}
+		>
 			<Sidebar />
 		</aside>
 		<main id="content" class="min-w-0 flex-1">
@@ -22,7 +25,10 @@ const column =
 				<slot />
 			</div>
 		</main>
-		<aside class:list={[column, "w-64 ps-6 xl:block"]}>
+		<aside
+			aria-label="On this page"
+			class:list={[column, "w-64 ps-6 xl:block"]}
+		>
 			<slot name="aside" />
 		</aside>
 	</div>

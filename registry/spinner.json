@@ -1,20 +1,22 @@
 {
   "name": "spinner",
   "registryDependencies": [
-    "define",
     "icon",
     "theme",
     "utils"
   ],
-  "dependencies": {},
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
   "files": [
     {
       "path": "components/ui/spinner/Spinner.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** What a screen reader says. Defaults to \"Loading\". */\n\t\"aria-label\"?: string;\n};\n\nconst {\n\t\"aria-label\": ariaLabel = \"Loading\",\n\tclass: className,\n\t...rest\n} = Astro.props;\n---\n\n<rb-spinner\n\tdata-ui=\"spinner\"\n\trole=\"status\"\n\taria-label={ariaLabel}\n\tclass={cn(\"inline-flex size-4 shrink-0 text-muted-foreground\", className)}\n\t{...rest}\n>\n\t<Icon\n\t\tname=\"spinner\"\n\t\tclass=\"size-full animate-spin motion-reduce:animate-none\"\n\t/>\n</rb-spinner>\n\n<script>\nimport \"./spinner\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** What a screen reader says. Defaults to \"Loading\". */\n\t\"aria-label\"?: string;\n};\n\nconst {\n\t\"aria-label\": ariaLabel = \"Loading\",\n\tclass: className,\n\t...rest\n} = Astro.props;\n---\n\n<rb-spinner\n\tdata-slot=\"spinner\"\n\trole=\"status\"\n\taria-label={ariaLabel}\n\tclass={cn(\"inline-flex size-4 shrink-0 text-muted-foreground\", className)}\n\t{...rest}\n>\n\t<Icon\n\t\tname=\"spinner\"\n\t\tclass=\"size-full animate-spin motion-reduce:animate-none\"\n\t/>\n</rb-spinner>\n\n<script>\nimport \"./spinner\";\n</script>\n"
     },
     {
       "path": "components/ui/spinner/spinner.ts",
-      "content": "import { defineElement } from \"@/lib/ui/define\";\n\n// A turning icon for work in progress. It has no behaviour.\ndefineElement(\"spinner\");\n"
+      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts } from \"@ui-sdk/web\";\n\n/** A turning icon for work in progress. */\nconst spinner = definePrimitive({\n  name: \"spinner\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}) }),\n});\n\ncreateParts(spinner, {\n  root: \"rb-spinner\",\n});\n"
     }
   ]
 }

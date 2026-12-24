@@ -1,5 +1,7 @@
 import "@ui-sdk/web/combobox";
-import { useEach } from "@/hooks/ui/use-each";
+import "@ui-sdk/web/date-picker";
+import { definePrimitive } from "@ui-sdk/core";
+import { createParts } from "@ui-sdk/web";
 import { listItemVariants } from "@/lib/ui/popup";
 import { onPropertySet } from "@/lib/ui/utils";
 import { defaultCalendarYearSpan } from "./months";
@@ -76,14 +78,16 @@ const ensureYearItems = (
 };
 
 /** Keep a header combobox's events to itself, so they are not read as the picker's. */
-const contain = (box: HTMLElement) => {
+const contain = (box: HTMLElement, signal: AbortSignal) => {
   for (const type of ["input", "change", "valuechange"])
-    box.parentElement?.addEventListener(type, (event) =>
-      event.stopPropagation(),
+    box.parentElement?.addEventListener(
+      type,
+      (event) => event.stopPropagation(),
+      { signal },
     );
 };
 
-const wire = (content: HTMLElement) => {
+const wire = (content: HTMLElement, signal: AbortSignal) => {
   const picker = content.closest<DatePickerRoot>("ui-date-picker");
   if (!picker) return;
 
@@ -94,20 +98,24 @@ const wire = (content: HTMLElement) => {
     "[data-date-picker-year] ui-combobox",
   );
   if (!monthBox || !yearBox) return;
-  contain(monthBox);
-  contain(yearBox);
+  contain(monthBox, signal);
+  contain(yearBox, signal);
 
   const initial = monthFromPicker(picker);
   const focusYear = parseYear(initial, new Date().getFullYear());
   ensureYearItems(yearBox, picker, focusYear);
   syncComboboxes(monthBox, yearBox as ValueElement, initial);
 
-  picker.addEventListener("monthchange", (event) => {
-    const monthIso = (event as CustomEvent<{ value: string }>).detail.value;
-    const year = parseYear(monthIso, focusYear);
-    ensureYearItems(yearBox, picker, year);
-    syncComboboxes(monthBox, yearBox as ValueElement, monthIso);
-  });
+  picker.addEventListener(
+    "monthchange",
+    (event) => {
+      const monthIso = (event as CustomEvent<{ value: string }>).detail.value;
+      const year = parseYear(monthIso, focusYear);
+      ensureYearItems(yearBox, picker, year);
+      syncComboboxes(monthBox, yearBox as ValueElement, monthIso);
+    },
+    { signal },
+  );
 
   // Setting the month in code fires no monthchange.
   onPropertySet(picker, "month", () => {
@@ -116,22 +124,45 @@ const wire = (content: HTMLElement) => {
     syncComboboxes(monthBox, yearBox as ValueElement, month);
   });
 
-  monthBox.addEventListener("valuechange", (event) => {
-    const month = (event as CustomEvent<{ value: string | null }>).detail.value;
-    if (!month) return;
-    const [year] = monthFromPicker(picker).split("-");
-    picker.month = `${year}-${month}`;
-  });
+  monthBox.addEventListener(
+    "valuechange",
+    (event) => {
+      const month = (event as CustomEvent<{ value: string | null }>).detail
+        .value;
+      if (!month) return;
+      const [year] = monthFromPicker(picker).split("-");
+      picker.month = `${year}-${month}`;
+    },
+    { signal },
+  );
 
-  yearBox.addEventListener("valuechange", (event) => {
-    const year = (event as CustomEvent<{ value: string | null }>).detail.value;
-    if (!year) return;
-    const [, month] = monthFromPicker(picker).split("-");
-    picker.month = `${year}-${month ?? "01"}`;
-  });
+  yearBox.addEventListener(
+    "valuechange",
+    (event) => {
+      const year = (event as CustomEvent<{ value: string | null }>).detail
+        .value;
+      if (!year) return;
+      const [, month] = monthFromPicker(picker).split("-");
+      picker.month = `${year}-${month ?? "01"}`;
+    },
+    { signal },
+  );
 };
 
-/** Sync month/year comboboxes in each date picker content with `ui-date-picker`. */
-export function mountDatePickerCalendarControls() {
-  useEach("ui-date-picker-content", wire);
-}
+/** Keeps the month and year comboboxes of the `ui-date-picker-content` it sits in. */
+const datePickerCalendar = definePrimitive({
+  name: "date-picker-calendar",
+  state: () => ({}),
+  api: () => ({}),
+  slots: (slot) => ({
+    root: slot({
+      bind: (el) => {
+        const listeners = new AbortController();
+        wire(el.parentElement as HTMLElement, listeners.signal);
+        return () => listeners.abort();
+      },
+    }),
+  }),
+});
+
+createParts(datePickerCalendar, { root: "rb-date-picker-calendar" });

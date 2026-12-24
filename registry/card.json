@@ -1,43 +1,45 @@
 {
   "name": "card",
   "registryDependencies": [
-    "define",
     "theme",
     "utils"
   ],
-  "dependencies": {},
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
   "files": [
     {
       "path": "components/ui/card/Card.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<rb-card\n\tdata-ui=\"card\"\n\tclass={cn(\n\t\t\"flex flex-col gap-4 rounded-lg bg-card py-5 text-card-foreground\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</rb-card>\n\n<script>\nimport \"./card\";\n</script>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<rb-card\n\tdata-slot=\"card\"\n\tclass={cn(\n\t\t\"flex flex-col gap-4 rounded-lg bg-card py-5 text-card-foreground\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</rb-card>\n\n<script>\nimport \"./card\";\n</script>\n"
     },
     {
       "path": "components/ui/card/CardAction.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* A button or menu in the header's end corner. */}\n<div\n\tdata-slot=\"card-action\"\n\tclass={cn(\n\t\t\"col-start-2 row-span-2 row-start-1 self-start justify-self-end\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* A button or menu in the header's end corner. */}\n<rb-card-action\n\tdata-slot=\"card-action\"\n\tclass={cn(\n\t\t\"block col-start-2 row-span-2 row-start-1 self-start justify-self-end\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</rb-card-action>\n"
     },
     {
       "path": "components/ui/card/CardContent.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div data-slot=\"card-content\" class={cn(\"px-5 text-sm\", className)} {...rest}>\n\t<slot />\n</div>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<rb-card-content\n\tdata-slot=\"card-content\"\n\tclass={cn(\"block px-5 text-sm\", className)}\n\t{...rest}\n>\n\t<slot />\n</rb-card-content>\n"
     },
     {
       "path": "components/ui/card/CardDescription.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"p\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<p\n\tdata-slot=\"card-description\"\n\tclass={cn(\"col-start-1 text-sm text-muted-foreground\", className)}\n\t{...rest}\n>\n\t<slot />\n</p>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"p\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<rb-card-description class=\"contents\">\n\t<p\n\t\tdata-slot=\"card-description\"\n\t\tclass={cn(\"col-start-1 text-sm text-muted-foreground\", className)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</p>\n</rb-card-description>\n"
     },
     {
       "path": "components/ui/card/CardFooter.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"card-footer\"\n\tclass={cn(\"flex items-center gap-2 px-5\", className)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<rb-card-footer\n\tdata-slot=\"card-footer\"\n\tclass={cn(\"flex items-center gap-2 px-5\", className)}\n\t{...rest}\n>\n\t<slot />\n</rb-card-footer>\n"
     },
     {
       "path": "components/ui/card/CardHeader.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"card-header\"\n\tclass={cn(\n\t\t\"grid auto-rows-min grid-cols-[1fr_auto] items-start gap-x-3 gap-y-1 px-5\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<rb-card-header\n\tdata-slot=\"card-header\"\n\tclass={cn(\n\t\t\"grid auto-rows-min grid-cols-[1fr_auto] items-start gap-x-3 gap-y-1 px-5\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</rb-card-header>\n"
     },
     {
       "path": "components/ui/card/CardTitle.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"card-title\"\n\tclass={cn(\"col-start-1 text-base leading-snug font-semibold\", className)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<rb-card-title\n\tdata-slot=\"card-title\"\n\tclass={cn(\n\t\t\"block col-start-1 text-base leading-snug font-semibold\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</rb-card-title>\n"
     },
     {
       "path": "components/ui/card/card.ts",
-      "content": "import { defineElement } from \"@/lib/ui/define\";\n\n// A surface that groups related content. It has no behaviour.\ndefineElement(\"card\");\n"
+      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts, wrappedChild } from \"@ui-sdk/web\";\n\n/** A surface that groups related content. */\nconst card = definePrimitive({\n  name: \"card\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({\n    root: slot({}),\n    action: slot({}),\n    content: slot({}),\n    description: slot({}),\n    footer: slot({}),\n    header: slot({}),\n    title: slot({}),\n  }),\n});\n\ncreateParts(card, {\n  root: \"rb-card\",\n  action: \"rb-card-action\",\n  content: \"rb-card-content\",\n  description: {\n    tag: \"rb-card-description\",\n    target: wrappedChild(\"p\"),\n    display: \"contents\",\n  },\n  footer: \"rb-card-footer\",\n  header: \"rb-card-header\",\n  title: \"rb-card-title\",\n});\n"
     }
   ]
 }

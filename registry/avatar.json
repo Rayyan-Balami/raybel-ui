@@ -5,6 +5,7 @@
     "utils"
   ],
   "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
     "@ui-sdk/web": "0.1.0-beta.26"
   },
   "files": [
@@ -14,7 +15,7 @@
     },
     {
       "path": "components/ui/avatar/AvatarBadge.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<span\n\tdata-slot=\"avatar-badge\"\n\tclass={cn(\n\t\t\"absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground ring-2 ring-background select-none\",\n\t\t\"group-data-[size=xs]/avatar:size-1.5 group-data-[size=xs]/avatar:[&_svg]:hidden\",\n\t\t\"group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&_svg]:hidden\",\n\t\t\"group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&_svg]:size-2\",\n\t\t\"group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&_svg]:size-2\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</span>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<rb-avatar-badge\n\tdata-slot=\"avatar-badge\"\n\tclass={cn(\n\t\t\"absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground ring-2 ring-background select-none\",\n\t\t\"group-data-[size=xs]/avatar:size-1.5 group-data-[size=xs]/avatar:[&_svg]:hidden\",\n\t\t\"group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&_svg]:hidden\",\n\t\t\"group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&_svg]:size-2\",\n\t\t\"group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&_svg]:size-2\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</rb-avatar-badge>\n\n<script>\nimport \"./avatar\";\n</script>\n"
     },
     {
       "path": "components/ui/avatar/AvatarFallback.astro",
@@ -22,15 +23,19 @@
     },
     {
       "path": "components/ui/avatar/AvatarGroup.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"avatar-group\"\n\tclass={cn(\n\t\t\"group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<rb-avatar-group\n\tdata-slot=\"avatar-group\"\n\tclass={cn(\n\t\t\"group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</rb-avatar-group>\n\n<script>\nimport \"./avatar\";\n</script>\n"
     },
     {
       "path": "components/ui/avatar/AvatarGroupCount.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { avatarSizeClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"avatar-group-count\"\n\tclass={cn(\n\t\t\"relative flex shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background\",\n\t\tavatarSizeClass.default,\n\t\t\"group-has-[[data-size=xs]]/avatar-group:size-5 group-has-[[data-size=xs]]/avatar-group:text-[0.625rem]\",\n\t\t\"group-has-[[data-size=sm]]/avatar-group:size-6 group-has-[[data-size=sm]]/avatar-group:text-xs\",\n\t\t\"group-has-[[data-size=lg]]/avatar-group:size-10 group-has-[[data-size=lg]]/avatar-group:text-base\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { avatarSizeClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<rb-avatar-group-count\n\tdata-slot=\"avatar-group-count\"\n\tclass={cn(\n\t\t\"relative flex shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background\",\n\t\tavatarSizeClass.default,\n\t\t\"group-has-[[data-size=xs]]/avatar-group:size-5 group-has-[[data-size=xs]]/avatar-group:text-[0.625rem]\",\n\t\t\"group-has-[[data-size=sm]]/avatar-group:size-6 group-has-[[data-size=sm]]/avatar-group:text-xs\",\n\t\t\"group-has-[[data-size=lg]]/avatar-group:size-10 group-has-[[data-size=lg]]/avatar-group:text-base\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</rb-avatar-group-count>\n\n<script>\nimport \"./avatar\";\n</script>\n"
     },
     {
       "path": "components/ui/avatar/AvatarImage.astro",
       "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"img\"> & {\n\t/** The person's name, or \"\" when their name is already written next to the avatar. */\n\talt: string;\n};\n\nconst { alt, class: className, ...rest } = Astro.props;\n---\n\n<img\n\tdata-slot=\"avatar-image\"\n\talt={alt}\n\tclass={cn(\"aspect-square size-full rounded-full object-cover\", className)}\n\t{...rest}\n>\n"
+    },
+    {
+      "path": "components/ui/avatar/avatar.ts",
+      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts } from \"@ui-sdk/web\";\n\n/** A mark on the corner of an Avatar, such as its status. */\nconst avatarBadge = definePrimitive({\n  name: \"avatar-badge\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}) }),\n});\n\ncreateParts(avatarBadge, {\n  root: \"rb-avatar-badge\",\n});\n\n/** Avatars that overlap, with a count of the rest. */\nconst avatarGroup = definePrimitive({\n  name: \"avatar-group\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}), count: slot({}) }),\n});\n\ncreateParts(avatarGroup, {\n  root: \"rb-avatar-group\",\n  count: \"rb-avatar-group-count\",\n});\n"
     },
     {
       "path": "components/ui/avatar/variants.ts",

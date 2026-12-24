@@ -61,9 +61,9 @@ const gridStyle = `width:calc(${cols} * var(--heatmap-track));grid-template-rows
 
 <rb-heatmap
 	id={id}
-	data-ui="heatmap"
-	data-rows={rows}
-	data-interactive={String(interactive)}
+	data-slot="heatmap"
+	rows={rows}
+	interactive={interactive}
 	class={cn(
 		"relative inline-flex max-w-full flex-col gap-3 align-top",
 		className,
@@ -71,56 +71,62 @@ const gridStyle = `width:calc(${cols} * var(--heatmap-track));grid-template-rows
 	{...rest}
 >
 	{interactive ? (
-		<div
-			data-part="grid"
+		<rb-heatmap-grid
+			data-slot="heatmap-grid"
 			role="application"
 			aria-label={ariaLabel}
 			class={grid}
 			style={gridStyle}
 		>
-			{cells.map((c) => {
-				if (c.value === null) return <span data-part="gap" />;
+			{cells.map((c, index) => {
+				if (c.value === null)
+					return <rb-heatmap-gap data-slot="heatmap-gap"></rb-heatmap-gap>;
 				const level = heatmapLevel(c.value, top, levels);
 				return (
-					<span
-						data-part="cell"
+					<rb-heatmap-cell
+						data-slot="heatmap-cell"
 						data-level={level}
-						data-value={c.value}
-						data-label={"label" in c ? c.label : undefined}
+						value={index}
+						level={level}
+						label={("label" in c && c.label) || String(c.value)}
 						class={heatmapCellClass}
 						style={`--heat:${heatmapHeat(level, levels)}`}
-					/>
+					></rb-heatmap-cell>
 				);
 			})}
-		</div>
+		</rb-heatmap-grid>
 	) : (
-		<div
-			data-part="grid"
+		<rb-heatmap-grid
+			data-slot="heatmap-grid"
 			role="img"
 			aria-label={ariaLabel}
 			class={grid}
 			style={gridStyle}
 		>
-			{cells.map((c) => {
-				if (c.value === null) return <span data-part="gap" />;
+			{cells.map((c, index) => {
+				if (c.value === null)
+					return <rb-heatmap-gap data-slot="heatmap-gap"></rb-heatmap-gap>;
 				const level = heatmapLevel(c.value, top, levels);
 				return (
-					<span
-						data-part="cell"
+					<rb-heatmap-cell
+						data-slot="heatmap-cell"
 						data-level={level}
+						value={index}
+						level={level}
 						title={"label" in c ? c.label : undefined}
 						class={heatmapCellClass}
 						style={`--heat:${heatmapHeat(level, levels)}`}
-					/>
+					></rb-heatmap-cell>
 				);
 			})}
-		</div>
+		</rb-heatmap-grid>
 	)}
 	<slot name="legend" />
 	{interactive && (
 		<>
-			<span
-				data-part="readout"
+			{/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: This element cannot take focus. */}
+			<rb-heatmap-readout
+				data-slot="heatmap-readout"
 				data-state="closed"
 				aria-hidden="true"
 				class={cn(
@@ -128,8 +134,7 @@ const gridStyle = `width:calc(${cols} * var(--heatmap-track));grid-template-rows
 					"pointer-events-none absolute top-0 left-0 tabular-nums",
 					"opacity-0 transition-opacity duration-(--duration-ui) ease-[var(--ease-in)] motion-reduce:transition-none data-[state=open]:opacity-100",
 				)}
-			/>
-			<span data-part="announce" aria-live="polite" class="sr-only" />
+			></rb-heatmap-readout>
 		</>
 	)}
 </rb-heatmap>

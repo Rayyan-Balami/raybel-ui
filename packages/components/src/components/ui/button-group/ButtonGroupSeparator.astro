@@ -8,12 +8,12 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* A line between buttons that have no border of their own. */}
-<span
+<rb-button-group-separator
 	data-slot="button-group-separator"
 	aria-hidden="true"
 	class={cn(
-		"z-1 w-px self-stretch bg-background in-data-[orientation=vertical]:h-px in-data-[orientation=vertical]:w-full",
+		"block z-1 w-px self-stretch bg-background in-data-[orientation=vertical]:h-px in-data-[orientation=vertical]:w-full",
 		className,
 	)}
 	{...rest}
-></span>
+> </rb-button-group-separator>

@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"ol">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<rb-breadcrumb-list class="contents">
+	<ol
+		data-slot="breadcrumb-list"
+		class={cn(
+			"flex flex-wrap items-center gap-2.5 text-sm text-muted-foreground",
+			className,
+		)}
+		{...rest}
+	>
+		<slot />
+	</ol>
+</rb-breadcrumb-list>

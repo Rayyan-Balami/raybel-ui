@@ -15,11 +15,14 @@ import Kbd from "@/components/ui/kbd/Kbd.astro";
 		size="sm"
 		class="sm:w-48 sm:justify-start"
 		data-search-open
-		aria-label="Search the docs"
+		aria-keyshortcuts="Meta+K Control+K"
 	>
 		<Icon name="search" class="sm:hidden" />
+		<span class="sr-only sm:hidden">Search the docs</span>
 		<span class="hidden text-muted-foreground sm:inline">Search the docs</span>
-		<Kbd size="sm" class="ms-auto hidden sm:inline-flex">⌘K</Kbd>
+		<Kbd size="sm" class="ms-auto hidden sm:inline-flex" aria-hidden="true"
+			>⌘K</Kbd
+		>
 	</DialogTrigger>
 	<DialogBackdrop />
 	<DialogContent class="top-24 w-full max-w-lg translate-y-0 gap-3 p-4">

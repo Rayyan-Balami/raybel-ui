@@ -50,7 +50,7 @@ const DASHES = /[\u2013\u2014]/;
 const folders = readdirSync(UI).filter((name) =>
   statSync(join(UI, name)).isDirectory(),
 );
-/** Folders whose behaviour comes from @ui-sdk/web, so they have no data-ui mount script. */
+/** Folders whose behaviour comes from @ui-sdk/web, so they have no script of their own. */
 const UI_SDK = new Set([
   "accordion",
   "avatar",
@@ -118,8 +118,13 @@ for (const folder of folders) {
     const path = join(dir, scriptName);
     const text = readFileSync(path, "utf8");
     const name = path.split("/").at(-2);
-    if (!text.includes(`defineElement("${name}"`))
-      report(path, -1, text, `Scripts: call defineElement("${name}", ...)`);
+    if (!text.includes(`name: "${name}"`))
+      report(
+        path,
+        -1,
+        text,
+        `Scripts: define a "${name}" primitive with definePrimitive`,
+      );
   }
 }
 
@@ -170,6 +175,26 @@ for (const path of walk(UI)) {
 
   if (path.endsWith(".astro")) checkAstro(path, text);
   if (path.endsWith(".ts")) checkTs(path, text);
+}
+
+// ---------- Every <rb-…> tag is registered, or it never becomes a part of its component
+const registered = new Set();
+const sources = walk(UI);
+for (const path of sources.filter((path) => path.endsWith(".ts"))) {
+  // A component passes its tags to createParts, each written out in full.
+  for (const [, tag] of readFileSync(path, "utf8").matchAll(/"rb-([a-z-]+)"/g))
+    registered.add(tag);
+}
+for (const path of sources.filter((path) => path.endsWith(".astro"))) {
+  const text = readFileSync(path, "utf8");
+  for (const m of text.matchAll(/<rb-([a-z-]+)/g))
+    if (!registered.has(m[1]))
+      report(
+        path,
+        m.index,
+        text,
+        `Scripts: declare "rb-${m[1]}" with createParts`,
+      );
 }
 
 for (const path of LIBS.flatMap(walk)) {
@@ -298,12 +323,12 @@ function checkAstro(path, text) {
       for (const selector of prelude
         .split(/,(?![^()]*\))/)
         .map((x) => x.trim())) {
-        if (!/^(:where\(\s*)?\[data-ui="/.test(selector))
+        if (!/^(:where\(\s*)?\[data-slot="/.test(selector))
           report(
             path,
             bodyAt + m.index,
             text,
-            `Styling: start "${selector.split("\n")[0]}" from [data-ui] or :where([data-ui="…"])`,
+            `Styling: start "${selector.split("\n")[0]}" from [data-slot] or :where([data-slot="…"])`,
           );
       }
     }

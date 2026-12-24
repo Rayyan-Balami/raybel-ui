@@ -10,6 +10,13 @@ import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
 import AvatarGroup from "@/components/ui/avatar/AvatarGroup.astro";
 import AvatarGroupCount from "@/components/ui/avatar/AvatarGroupCount.astro";
 import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
+import Breadcrumb from "@/components/ui/breadcrumb/Breadcrumb.astro";
+import BreadcrumbEllipsis from "@/components/ui/breadcrumb/BreadcrumbEllipsis.astro";
+import BreadcrumbItem from "@/components/ui/breadcrumb/BreadcrumbItem.astro";
+import BreadcrumbLink from "@/components/ui/breadcrumb/BreadcrumbLink.astro";
+import BreadcrumbList from "@/components/ui/breadcrumb/BreadcrumbList.astro";
+import BreadcrumbPage from "@/components/ui/breadcrumb/BreadcrumbPage.astro";
+import BreadcrumbSeparator from "@/components/ui/breadcrumb/BreadcrumbSeparator.astro";
 import BrowserFrame from "@/components/ui/browser-frame/BrowserFrame.astro";
 import Button from "@/components/ui/button/Button.astro";
 import { buttonVariants } from "@/components/ui/button/variants";
@@ -188,6 +195,7 @@ const nav = [
 	{
 		name: "Surfaces and status",
 		items: [
+			{ id: "breadcrumb", label: "Breadcrumb" },
 			{ id: "card", label: "Card" },
 			{ id: "badge", label: "Badge" },
 			{ id: "alert", label: "Alert" },
@@ -2195,6 +2203,28 @@ const longSample = Array.from(
 						<Button id="toast-action" variant="secondary">Action</Button>
 						<Button id="toast-promise" variant="secondary">Promise</Button>
 					</div>
+				</section>
+
+				<section
+					id="breadcrumb"
+					class="flex scroll-mt-28 flex-col gap-4 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Breadcrumb</h3>
+					<Breadcrumb>
+						<BreadcrumbList>
+							<BreadcrumbItem>
+								<BreadcrumbLink href="/">Home</BreadcrumbLink>
+							</BreadcrumbItem>
+							<BreadcrumbSeparator />
+							<BreadcrumbItem>
+								<BreadcrumbEllipsis />
+							</BreadcrumbItem>
+							<BreadcrumbSeparator />
+							<BreadcrumbItem>
+								<BreadcrumbPage>Playground</BreadcrumbPage>
+							</BreadcrumbItem>
+						</BreadcrumbList>
+					</Breadcrumb>
 				</section>
 
 				<section

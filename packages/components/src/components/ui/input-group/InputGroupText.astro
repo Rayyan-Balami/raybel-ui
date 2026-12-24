@@ -7,7 +7,7 @@ type Props = HTMLAttributes<"span">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<span
+<rb-input-group-text
 	data-slot="input-group-text"
 	class={cn(
 		"flex items-center gap-2 text-muted-foreground [&_svg]:pointer-events-none",
@@ -16,4 +16,8 @@ const { class: className, ...rest } = Astro.props;
 	{...rest}
 >
 	<slot />
-</span>
+</rb-input-group-text>
+
+<script>
+import "./input-group";
+</script>

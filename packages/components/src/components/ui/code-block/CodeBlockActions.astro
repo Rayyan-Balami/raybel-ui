@@ -8,7 +8,7 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* In a header it sits at the end. Without one it floats over the code. */}
-<div
+<rb-code-block-actions
 	data-slot="code-block-actions"
 	class={cn(
 		"absolute end-3 top-2.5 z-10 flex items-center gap-1 rounded-md bg-inherit in-data-[slot=code-block-header]:static in-data-[slot=code-block-header]:ms-auto",
@@ -17,4 +17,4 @@ const { class: className, ...rest } = Astro.props;
 	{...rest}
 >
 	<slot />
-</div>
+</rb-code-block-actions>

@@ -122,12 +122,10 @@ const {
 			<slot />
 		</div>
 	)}
+	{/* Keeps the month and year comboboxes in step with the calendar. */}
+	<rb-date-picker-calendar hidden></rb-date-picker-calendar>
 </ui-date-picker-content>
 
 <script>
-import { mountDatePickerCalendarControls } from "./calendar-controls";
-
-void customElements.whenDefined("ui-date-picker").then(() => {
-	mountDatePickerCalendarControls();
-});
+import "./calendar-controls";
 </script>

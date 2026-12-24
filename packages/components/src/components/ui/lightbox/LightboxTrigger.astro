@@ -8,17 +8,19 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* The thumbnail, as a button, so it opens with Enter and Space. Its name is its image's alt text, or aria-label. While its copy is enlarged the original stays in place but invisible, and the copy grows from exactly where it sits. */}
-<button
-	type="button"
-	data-part="trigger"
-	aria-haspopup="dialog"
-	class={cn(
-		"block cursor-zoom-in text-start outline-none",
-		"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-		"data-active:[&>*]:invisible",
-		className,
-	)}
-	{...rest}
->
-	<slot />
-</button>
+<rb-lightbox-trigger class="contents">
+	<button
+		type="button"
+		data-slot="lightbox-trigger"
+		aria-haspopup="dialog"
+		class={cn(
+			"block cursor-zoom-in text-start outline-none",
+			"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+			"data-active:[&>*]:invisible",
+			className,
+		)}
+		{...rest}
+	>
+		<slot />
+	</button>
+</rb-lightbox-trigger>

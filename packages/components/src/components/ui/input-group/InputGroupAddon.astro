@@ -11,9 +11,9 @@ type Props = HTMLAttributes<"div"> & {
 const { align = "inline-start", class: className, ...rest } = Astro.props;
 ---
 
-{/* Clicking the addon focuses the control, unless the click landed on a button. */}
+{/* UI-SDK focuses the control when the group's text is pressed. */}
 {/* biome-ignore lint/a11y/useSemanticElements: Addons group icons, text, and buttons beside the control. A fieldset would break that inline layout. */}
-<div
+<rb-input-group-addon
 	data-slot="input-group-addon"
 	data-align={align}
 	role="group"
@@ -26,18 +26,8 @@ const { align = "inline-start", class: className, ...rest } = Astro.props;
 	{...rest}
 >
 	<slot />
-</div>
+</rb-input-group-addon>
 
 <script>
-document.addEventListener("click", (event) => {
-	const target = event.target;
-	if (!(target instanceof Element) || target.closest("button")) return;
-	const addon = target.closest('[data-slot="input-group-addon"]');
-	if (!addon) return;
-	const popup = target.closest("[popover]");
-	if (popup && addon.contains(popup)) return;
-	const group = addon.closest("ui-input-group");
-	const control = group?.querySelector("input, textarea");
-	if (control instanceof HTMLElement) control.focus();
-});
+import "./input-group";
 </script>

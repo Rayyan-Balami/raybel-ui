@@ -1,11 +1,13 @@
 {
   "name": "kbd",
   "registryDependencies": [
-    "define",
     "theme",
     "utils"
   ],
-  "dependencies": {},
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
   "files": [
     {
       "path": "components/ui/kbd/Kbd.astro",
@@ -13,11 +15,11 @@
     },
     {
       "path": "components/ui/kbd/KbdGroup.astro",
-      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"kbd\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Keys pressed together. Outer <kbd> keeps the shortcut on one line. */}\n<kbd\n\tclass={cn(\n\t\t\"inline-flex flex-wrap items-center gap-1 border-0 p-0 font-normal\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</kbd>\n"
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"kbd\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Keys pressed together. Outer <kbd> keeps the shortcut on one line. */}\n<rb-kbd-group class=\"contents\">\n\t<kbd\n\t\tclass={cn(\n\t\t\t\"inline-flex flex-wrap items-center gap-1 border-0 p-0 font-normal\",\n\t\t\tclassName,\n\t\t)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</kbd>\n</rb-kbd-group>\n\n<script>\nimport \"./kbd\";\n</script>\n"
     },
     {
       "path": "components/ui/kbd/kbd.ts",
-      "content": "import { defineElement } from \"@/lib/ui/define\";\n\n// A key cap. The primitive binds to the native <kbd> inside <rb-kbd>.\ndefineElement(\"kbd\", { child: \"kbd\" });\n"
+      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts, wrappedChild } from \"@ui-sdk/web\";\n\n/** A key cap. */\nconst kbd = definePrimitive({\n  name: \"kbd\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}) }),\n});\n\ncreateParts(kbd, {\n  root: { tag: \"rb-kbd\", target: wrappedChild(\"kbd\"), display: \"contents\" },\n});\n\n/** Several keys pressed together. */\nconst kbdGroup = definePrimitive({\n  name: \"kbd-group\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}) }),\n});\n\ncreateParts(kbdGroup, {\n  root: {\n    tag: \"rb-kbd-group\",\n    target: wrappedChild(\"kbd\"),\n    display: \"contents\",\n  },\n});\n"
     },
     {
       "path": "components/ui/kbd/variants.ts",

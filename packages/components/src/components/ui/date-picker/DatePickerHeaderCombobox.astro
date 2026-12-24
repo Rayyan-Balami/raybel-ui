@@ -30,7 +30,8 @@ const {
 } = Astro.props;
 ---
 
-<div
+<rb-date-picker-header
+	data-slot="date-picker-header"
 	class={cn(
 		"inline-flex max-w-full",
 		datePickerHeaderWidthClass[control],
@@ -63,4 +64,8 @@ const {
 			</ComboboxList>
 		</ComboboxContent>
 	</Combobox>
-</div>
+</rb-date-picker-header>
+
+<script>
+import "./date-picker";
+</script>

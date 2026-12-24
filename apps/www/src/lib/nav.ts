@@ -13,10 +13,6 @@ const GROUPS = [
   "Feedback",
 ] as const;
 
-/** A link in the sidebar or the menu: filled when hovered or current. */
-export const navLinkClass =
-  "rounded-md px-2.5 py-1.5 text-sm text-muted-foreground no-underline hover:bg-accent hover:text-foreground aria-[current=page]:bg-accent aria-[current=page]:font-medium aria-[current=page]:text-foreground";
-
 /** Where a page lives. The introduction is the front page of the docs. */
 export const href = (page: Page) =>
   page.id === "introduction" ? "/docs" : `/docs/${page.id}`;

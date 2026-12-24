@@ -1,0 +1,46 @@
+{
+  "name": "breadcrumb",
+  "registryDependencies": [
+    "icon",
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/breadcrumb/Breadcrumb.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* The landmark is a native nav inside the element. */}\n<rb-breadcrumb data-slot=\"breadcrumb\" class={cn(\"block\", className)} {...rest}>\n\t<nav aria-label=\"Breadcrumb\">\n\t\t<slot />\n\t</nav>\n</rb-breadcrumb>\n\n<script>\nimport \"./breadcrumb\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/breadcrumb/BreadcrumbEllipsis.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Stands for the pages left out of a long trail. */}\n<rb-breadcrumb-ellipsis\n\tdata-slot=\"breadcrumb-ellipsis\"\n\tclass={cn(\n\t\t\"flex size-5 items-center justify-center [&_svg]:size-4\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<Icon name=\"dots-three\" />\n\t<span class=\"sr-only\">More pages</span>\n</rb-breadcrumb-ellipsis>\n"
+    },
+    {
+      "path": "components/ui/breadcrumb/BreadcrumbItem.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"li\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<li class=\"flex\">\n\t<rb-breadcrumb-item\n\t\tdata-slot=\"breadcrumb-item\"\n\t\tclass={cn(\"inline-flex items-center gap-1.5\", className)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</rb-breadcrumb-item>\n</li>\n"
+    },
+    {
+      "path": "components/ui/breadcrumb/BreadcrumbLink.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"a\">;\n\nconst { class: className, ...rest } = Astro.props;\nconst Tag = \"a\";\n---\n\n<rb-breadcrumb-link class=\"contents\">\n\t<Tag\n\t\tdata-slot=\"breadcrumb-link\"\n\t\tclass={cn(\n\t\t\t\"rounded-sm border border-transparent text-muted-foreground no-underline outline-none transition-colors duration-(--duration-ui) hover:text-foreground focus-visible:border-border-strong\",\n\t\t\tclassName,\n\t\t)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</Tag>\n</rb-breadcrumb-link>\n"
+    },
+    {
+      "path": "components/ui/breadcrumb/BreadcrumbList.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"ol\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<rb-breadcrumb-list class=\"contents\">\n\t<ol\n\t\tdata-slot=\"breadcrumb-list\"\n\t\tclass={cn(\n\t\t\t\"flex flex-wrap items-center gap-2.5 text-sm text-muted-foreground\",\n\t\t\tclassName,\n\t\t)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</ol>\n</rb-breadcrumb-list>\n"
+    },
+    {
+      "path": "components/ui/breadcrumb/BreadcrumbPage.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<rb-breadcrumb-page\n\tdata-slot=\"breadcrumb-page\"\n\tclass={cn(\"block text-foreground\", className)}\n\taria-current=\"page\"\n\t{...rest}\n>\n\t<slot />\n</rb-breadcrumb-page>\n"
+    },
+    {
+      "path": "components/ui/breadcrumb/BreadcrumbSeparator.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"li\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* An arrow, unless something else is put inside. Screen readers skip it. */}\n<li class=\"flex\" role=\"presentation\" aria-hidden=\"true\">\n\t<rb-breadcrumb-separator\n\t\tdata-slot=\"breadcrumb-separator\"\n\t\tclass={cn(\"block select-none opacity-60 [&_svg]:size-3.5\", className)}\n\t\t{...rest}\n\t>\n\t\t<slot><Icon name=\"caret-right\" /></slot>\n\t</rb-breadcrumb-separator>\n</li>\n"
+    },
+    {
+      "path": "components/ui/breadcrumb/breadcrumb.ts",
+      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts, wrappedChild } from \"@ui-sdk/web\";\n\n/** The trail of pages above the current one. */\nconst breadcrumb = definePrimitive({\n  name: \"breadcrumb\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({\n    root: slot({}),\n    ellipsis: slot({}),\n    item: slot({}),\n    link: slot({}),\n    list: slot({}),\n    page: slot({}),\n    separator: slot({}),\n  }),\n});\n\ncreateParts(breadcrumb, {\n  root: \"rb-breadcrumb\",\n  ellipsis: \"rb-breadcrumb-ellipsis\",\n  item: \"rb-breadcrumb-item\",\n  link: {\n    tag: \"rb-breadcrumb-link\",\n    target: wrappedChild(\"a\"),\n    display: \"contents\",\n  },\n  list: {\n    tag: \"rb-breadcrumb-list\",\n    target: wrappedChild(\"ol\"),\n    display: \"contents\",\n  },\n  page: \"rb-breadcrumb-page\",\n  separator: \"rb-breadcrumb-separator\",\n});\n"
+    }
+  ]
+}

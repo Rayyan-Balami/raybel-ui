@@ -7,7 +7,7 @@ type Props = HTMLAttributes<"div">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<div
+<rb-code-block-header
 	data-slot="code-block-header"
 	class={cn(
 		"flex min-h-10 items-center gap-2 border-b border-border/60 py-1 ps-4 pe-2",
@@ -16,4 +16,4 @@ const { class: className, ...rest } = Astro.props;
 	{...rest}
 >
 	<slot />
-</div>
+</rb-code-block-header>

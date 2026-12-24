@@ -28,6 +28,12 @@ const all = (await navigation()).flatMap((group) => group.pages);
 const at = all.findIndex((other) => other.id === page.id);
 const previous = all[at - 1];
 const next = all[at + 1];
+const parents = [
+	{ title: "Docs", href: "/docs" },
+	...(page.id.startsWith("components/")
+		? [{ title: "Components", href: "/docs/components" }]
+		: []),
+];
 const pager = "flex flex-col gap-1 font-medium text-foreground no-underline";
 const components = {
 	Demo,
@@ -42,7 +48,11 @@ const components = {
 
 <Docs title={page.data.title} description={page.data.description}>
 	<article class="prose" data-pagefind-body>
-		<PageHeader title={page.data.title} description={page.data.description}>
+		<PageHeader
+			title={page.data.title}
+			description={page.data.description}
+			parents={parents}
+		>
 			<PageActions slot="actions" page={page} previous={previous} next={next} />
 		</PageHeader>
 		<Content components={components} />

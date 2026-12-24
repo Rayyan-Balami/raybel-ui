@@ -13,6 +13,7 @@ const groups = (await navigation()).filter(
 		<PageHeader
 			title="Components"
 			description="Every component in raybel/ui."
+			parents={[{ title: "Docs", href: "/docs" }]}
 		/>
 		{groups.map((group) => (
 			<>

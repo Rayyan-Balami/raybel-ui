@@ -30,8 +30,8 @@ const {
 const steps = Array.from({ length: levels + 1 }, (_, level) => level);
 ---
 
-<div
-	data-part="legend"
+<rb-heatmap-legend
+	data-slot="heatmap-legend"
 	class={cn(
 		"inline-flex items-center text-xs text-muted-foreground",
 		heatmapLegendSizeClass[size],
@@ -41,19 +41,22 @@ const steps = Array.from({ length: levels + 1 }, (_, level) => level);
 >
 	<span class="me-1">{less}</span>
 	{steps.map((level) => (
-		<button
-			type="button"
-			aria-pressed="false"
-			aria-label={
-				level === 0 ? "Show empty cells" : `Show level ${level} of ${levels}`
-			}
-			data-level={level}
-			class={cn(
-				heatmapCellClass,
-				"m-0 w-(--heatmap-cell) shrink-0 cursor-pointer p-0 outline-offset-2 outline-ring focus-visible:outline-2",
-			)}
-			style={`--heat:${heatmapHeat(level, levels)}`}
-		/>
+		<rb-heatmap-step value={level} class="contents">
+			<button
+				type="button"
+				data-slot="heatmap-step"
+				aria-pressed="false"
+				aria-label={
+					level === 0 ? "Show empty cells" : `Show level ${level} of ${levels}`
+				}
+				data-level={level}
+				class={cn(
+					heatmapCellClass,
+					"m-0 w-(--heatmap-cell) shrink-0 cursor-pointer p-0 outline-offset-2 outline-ring focus-visible:outline-2",
+				)}
+				style={`--heat:${heatmapHeat(level, levels)}`}
+			/>
+		</rb-heatmap-step>
 	))}
 	<span class="ms-1">{more}</span>
-</div>
+</rb-heatmap-legend>

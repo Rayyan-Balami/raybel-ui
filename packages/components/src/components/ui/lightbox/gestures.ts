@@ -19,12 +19,12 @@ const WHEEL_PUSH = 10;
 /** How many such events in a row it takes: a coasting swipe jumps about, but not that long. */
 const WHEEL_PUSHES = 3;
 /** The content: the only place that zooms and pans. */
-export const CONTENT = '[data-part="frame"]';
+export const CONTENT = '[data-slot="lightbox-frame"]';
 /** The panels beside the content. */
 export const PANELS =
-  '[data-part="sidebar"], [data-part="toolbar"], [data-part="nav"]';
+  '[data-slot="lightbox-sidebar"], [data-slot="lightbox-toolbar"], [data-slot="lightbox-nav"]';
 /** The controls: a press on them is theirs, not a gesture on the content. */
-const CONTROLS = `[data-part$="-trigger"], ${PANELS}, [data-part="sidebar-backdrop"]`;
+export const CONTROLS = `[data-part$="-trigger"], ${PANELS}, [data-slot="lightbox-sidebar-backdrop"]`;
 
 type Options = {
   zoom: Zoom;
@@ -173,9 +173,9 @@ export function bindGestures(
   // The sidebar scrolls as usual.
   const wheel = (event: WheelEvent) => {
     const target = event.target as Element;
-    if (target.closest('[data-part="sidebar"]')) return;
+    if (target.closest('[data-slot="lightbox-sidebar"]')) return;
     event.preventDefault();
-    if (target.closest('[data-part="sidebar-backdrop"]')) return;
+    if (target.closest('[data-slot="lightbox-sidebar-backdrop"]')) return;
     if (event.ctrlKey) {
       if (target.closest(CONTENT))
         zoom.at(

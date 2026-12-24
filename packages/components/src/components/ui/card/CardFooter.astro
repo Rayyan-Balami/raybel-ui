@@ -7,10 +7,10 @@ type Props = HTMLAttributes<"div">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<div
+<rb-card-footer
 	data-slot="card-footer"
 	class={cn("flex items-center gap-2 px-5", className)}
 	{...rest}
 >
 	<slot />
-</div>
+</rb-card-footer>

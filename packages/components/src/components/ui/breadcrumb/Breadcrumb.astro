@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+{/* The landmark is a native nav inside the element. */}
+<rb-breadcrumb data-slot="breadcrumb" class={cn("block", className)} {...rest}>
+	<nav aria-label="Breadcrumb">
+		<slot />
+	</nav>
+</rb-breadcrumb>
+
+<script>
+import "./breadcrumb";
+</script>

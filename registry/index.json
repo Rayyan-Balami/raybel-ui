@@ -14,11 +14,13 @@
     {
       "name": "alert",
       "registryDependencies": [
-        "define",
         "theme",
         "utils"
       ],
-      "dependencies": {}
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
     },
     {
       "name": "avatar",
@@ -27,27 +29,44 @@
         "utils"
       ],
       "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/web": "0.1.0-beta.26"
       }
     },
     {
       "name": "badge",
       "registryDependencies": [
-        "define",
         "theme",
         "utils"
       ],
-      "dependencies": {}
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
     },
     {
-      "name": "browser-frame",
+      "name": "breadcrumb",
       "registryDependencies": [
-        "define",
         "icon",
         "theme",
         "utils"
       ],
-      "dependencies": {}
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "browser-frame",
+      "registryDependencies": [
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
     },
     {
       "name": "button",
@@ -65,20 +84,24 @@
     {
       "name": "button-group",
       "registryDependencies": [
-        "define",
         "theme",
         "utils"
       ],
-      "dependencies": {}
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
     },
     {
       "name": "card",
       "registryDependencies": [
-        "define",
         "theme",
         "utils"
       ],
-      "dependencies": {}
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
     },
     {
       "name": "checkbox",
@@ -96,11 +119,13 @@
       "registryDependencies": [
         "button",
         "copy-button",
-        "define",
         "theme",
         "utils"
       ],
-      "dependencies": {}
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
     },
     {
       "name": "combobox",
@@ -111,10 +136,10 @@
         "input-group",
         "popup",
         "theme",
-        "use-each",
         "utils"
       ],
       "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/web": "0.1.0-beta.26"
       }
     },
@@ -122,11 +147,13 @@
       "name": "copy-button",
       "registryDependencies": [
         "button",
-        "define",
         "icon",
         "theme"
       ],
-      "dependencies": {}
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
     },
     {
       "name": "date-picker",
@@ -139,16 +166,8 @@
         "popup",
         "theme",
         "use-breakpoint",
-        "use-each",
         "utils"
       ],
-      "dependencies": {
-        "@ui-sdk/web": "0.1.0-beta.26"
-      }
-    },
-    {
-      "name": "define",
-      "registryDependencies": [],
       "dependencies": {
         "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/web": "0.1.0-beta.26"
@@ -162,17 +181,20 @@
         "utils"
       ],
       "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/web": "0.1.0-beta.26"
       }
     },
     {
       "name": "empty",
       "registryDependencies": [
-        "define",
         "theme",
         "utils"
       ],
-      "dependencies": {}
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
     },
     {
       "name": "field",
@@ -186,11 +208,13 @@
     {
       "name": "heatmap",
       "registryDependencies": [
-        "define",
         "theme",
         "utils"
       ],
-      "dependencies": {}
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
     },
     {
       "name": "icon",
@@ -205,11 +229,13 @@
     {
       "name": "image",
       "registryDependencies": [
-        "define",
         "theme",
         "utils"
       ],
-      "dependencies": {}
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
     },
     {
       "name": "input",
@@ -233,17 +259,20 @@
         "utils"
       ],
       "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
         "@ui-sdk/web": "0.1.0-beta.26"
       }
     },
     {
       "name": "kbd",
       "registryDependencies": [
-        "define",
         "theme",
         "utils"
       ],
-      "dependencies": {}
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
     },
     {
       "name": "label",
@@ -259,7 +288,6 @@
       "name": "lightbox",
       "registryDependencies": [
         "button",
-        "define",
         "dialog",
         "icon",
         "panel-button",
@@ -267,7 +295,10 @@
         "use-breakpoint",
         "utils"
       ],
-      "dependencies": {}
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
     },
     {
       "name": "menu",
@@ -348,21 +379,25 @@
     {
       "name": "skeleton",
       "registryDependencies": [
-        "define",
         "theme",
         "utils"
       ],
-      "dependencies": {}
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
     },
     {
       "name": "spinner",
       "registryDependencies": [
-        "define",
         "icon",
         "theme",
         "utils"
       ],
-      "dependencies": {}
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
     },
     {
       "name": "switch",
@@ -378,11 +413,13 @@
     {
       "name": "table",
       "registryDependencies": [
-        "define",
         "theme",
         "utils"
       ],
-      "dependencies": {}
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
     },
     {
       "name": "tabs",
@@ -416,12 +453,14 @@
     {
       "name": "theme-toggle",
       "registryDependencies": [
-        "define",
         "icon",
         "menu",
         "theme"
       ],
-      "dependencies": {}
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
     },
     {
       "name": "timeline",
@@ -457,11 +496,6 @@
     },
     {
       "name": "use-breakpoint",
-      "registryDependencies": [],
-      "dependencies": {}
-    },
-    {
-      "name": "use-each",
       "registryDependencies": [],
       "dependencies": {}
     },

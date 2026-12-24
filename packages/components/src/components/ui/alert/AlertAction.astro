@@ -7,10 +7,10 @@ type Props = HTMLAttributes<"div">;
 const { class: className, ...rest } = Astro.props;
 ---
 
-<div
+<rb-alert-action
 	data-slot="alert-action"
 	class={cn("mt-2 flex gap-2", className)}
 	{...rest}
 >
 	<slot />
-</div>
+</rb-alert-action>

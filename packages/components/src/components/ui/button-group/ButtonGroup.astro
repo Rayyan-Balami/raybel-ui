@@ -12,7 +12,7 @@ const { orientation = "horizontal", class: className, ...rest } = Astro.props;
 
 {/* biome-ignore lint/a11y/useSemanticElements: A fieldset would bring form behaviour and its own box. */}
 <rb-button-group
-	data-ui="button-group"
+	data-slot="button-group"
 	data-orientation={orientation}
 	role="group"
 	class={cn(
@@ -31,9 +31,9 @@ import "./button-group";
 <style is:global>
 /* Square the corners where two controls meet, and share their border. A control can sit inside a
    wrapper such as <ui-button>, and what a popup holds is not part of the group. */
-:where([data-ui="button-group"][data-orientation="horizontal"])
+:where([data-slot="button-group"][data-orientation="horizontal"])
 	> :not(:first-child):where(button, a, input, [data-slot="button-group-text"]),
-:where([data-ui="button-group"][data-orientation="horizontal"])
+:where([data-slot="button-group"][data-orientation="horizontal"])
 	> :not(:first-child)
 	:where(button, a, input):not([popover] *) {
 	margin-inline-start: -1px;
@@ -41,18 +41,18 @@ import "./button-group";
 	border-end-start-radius: 0;
 }
 
-:where([data-ui="button-group"][data-orientation="horizontal"])
+:where([data-slot="button-group"][data-orientation="horizontal"])
 	> :not(:last-child):where(button, a, input, [data-slot="button-group-text"]),
-:where([data-ui="button-group"][data-orientation="horizontal"])
+:where([data-slot="button-group"][data-orientation="horizontal"])
 	> :not(:last-child)
 	:where(button, a, input):not([popover] *) {
 	border-start-end-radius: 0;
 	border-end-end-radius: 0;
 }
 
-:where([data-ui="button-group"][data-orientation="vertical"])
+:where([data-slot="button-group"][data-orientation="vertical"])
 	> :not(:first-child):where(button, a, input, [data-slot="button-group-text"]),
-:where([data-ui="button-group"][data-orientation="vertical"])
+:where([data-slot="button-group"][data-orientation="vertical"])
 	> :not(:first-child)
 	:where(button, a, input):not([popover] *) {
 	margin-block-start: -1px;
@@ -60,9 +60,9 @@ import "./button-group";
 	border-start-end-radius: 0;
 }
 
-:where([data-ui="button-group"][data-orientation="vertical"])
+:where([data-slot="button-group"][data-orientation="vertical"])
 	> :not(:last-child):where(button, a, input, [data-slot="button-group-text"]),
-:where([data-ui="button-group"][data-orientation="vertical"])
+:where([data-slot="button-group"][data-orientation="vertical"])
 	> :not(:last-child)
 	:where(button, a, input):not([popover] *) {
 	border-end-start-radius: 0;
@@ -70,7 +70,7 @@ import "./button-group";
 }
 
 /* The focused one draws its border over its neighbours. */
-:where([data-ui="button-group"]) :focus-visible {
+:where([data-slot="button-group"]) :focus-visible {
 	position: relative;
 	z-index: 1;
 }

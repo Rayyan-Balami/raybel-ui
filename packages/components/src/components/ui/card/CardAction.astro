@@ -8,13 +8,13 @@ const { class: className, ...rest } = Astro.props;
 ---
 
 {/* A button or menu in the header's end corner. */}
-<div
+<rb-card-action
 	data-slot="card-action"
 	class={cn(
-		"col-start-2 row-span-2 row-start-1 self-start justify-self-end",
+		"block col-start-2 row-span-2 row-start-1 self-start justify-self-end",
 		className,
 	)}
 	{...rest}
 >
 	<slot />
-</div>
+</rb-card-action>

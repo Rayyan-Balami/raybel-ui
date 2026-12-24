@@ -9,15 +9,18 @@ const { class: className, ...rest } = Astro.props;
 
 {/* `class` and the other attributes go on the <table>. */}
 <rb-table class="contents">
-	<div data-slot="table-scroller" class="w-full overflow-x-auto scrollbar-thin">
+	<rb-table-scroller
+		data-slot="table-scroller"
+		class="block w-full overflow-x-auto scrollbar-thin"
+	>
 		<table
-			data-ui="table"
+			data-slot="table"
 			class={cn("w-full caption-bottom border-collapse text-sm", className)}
 			{...rest}
 		>
 			<slot />
 		</table>
-	</div>
+	</rb-table-scroller>
 </rb-table>
 
 <script>

@@ -143,74 +143,11 @@ const {
 	{...rest}
 >
 	<slot />
+	{/* Writes the chosen date on the trigger of the element it sits in. */}
+	<rb-date-picker-value hidden></rb-date-picker-value>
 </ui-date-picker>
 
 <script>
 import "@ui-sdk/web/date-picker";
-import { useBreakpoint } from "@/hooks/ui/use-breakpoint";
-import { useEach } from "@/hooks/ui/use-each";
-import { onPropertySet } from "@/lib/ui/utils";
-
-type DatePickerRoot = HTMLElement & {
-	value?: string | [string, string] | null;
-	mode?: "single" | "range";
-	locale?: string;
-	months?: number;
-};
-
-const formatIso = (iso: string, locale: string) => {
-	const [year, month, day] = iso.split("-").map(Number);
-	if (!year || !month || !day) return iso;
-	return new Date(year, month - 1, day).toLocaleDateString(locale);
-};
-
-const labelForValue = (root: DatePickerRoot, value: unknown) => {
-	const locale = root.locale || document.documentElement.lang || undefined;
-	if (value == null) return "";
-	if (root.mode === "range" && Array.isArray(value)) {
-		const [start, end] = value;
-		if (!start && !end) return "";
-		if (start && end) {
-			return `${formatIso(start, locale ?? "en")} - ${formatIso(end, locale ?? "en")}`;
-		}
-		return start
-			? formatIso(start, locale ?? "en")
-			: formatIso(end, locale ?? "en");
-	}
-	if (typeof value === "string") return formatIso(value, locale ?? "en");
-	return String(value);
-};
-
-useEach<DatePickerRoot>("ui-date-picker", (root) => {
-	// A narrow screen has room for one month. The second grid is hidden with max-sm:hidden.
-	const months = Number(root.getAttribute("months"));
-	if (months > 1) {
-		const compact = useBreakpoint("max-sm", () => fitMonths());
-		const fitMonths = () => {
-			root.months = compact.matches ? 1 : months;
-		};
-		void customElements.whenDefined("ui-date-picker").then(fitMonths);
-	}
-
-	const button = root.querySelector<HTMLButtonElement>(
-		":scope > ui-date-picker-trigger button, :scope ui-date-picker-trigger button",
-	);
-	const label = button?.querySelector<HTMLElement>("[data-date-picker-label]");
-	if (!button || !label) return;
-	const placeholder = label.textContent?.trim() ?? "";
-	// A trigger with a name of its own keeps it, followed by the date it would otherwise hide.
-	const name = button.getAttribute("aria-label");
-	const paint = (value: unknown = root.value) => {
-		const text = labelForValue(root, value);
-		label.textContent = text || placeholder;
-		label.toggleAttribute("data-placeholder", !text);
-		if (name)
-			button.setAttribute("aria-label", text ? `${name}: ${text}` : name);
-	};
-	paint();
-	root.addEventListener("valuechange", (event) => {
-		paint((event as CustomEvent<{ value: unknown }>).detail.value);
-	});
-	onPropertySet(root, "value", () => paint());
-});
+import "./date-picker-value";
 </script>

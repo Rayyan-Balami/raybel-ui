@@ -58,15 +58,15 @@ const chrome = cn(
 
 {/* The wrapper adds no box of its own, so it can wrap any part of the page. Every LightboxTrigger inside it joins one group, in page order, however far apart they sit. */}
 <rb-lightbox
-	data-ui="lightbox"
-	data-margin={margin}
-	data-direction={direction}
-	data-rounded={rounded}
-	data-bordered={bordered}
-	data-loop={loop}
-	data-zoom={zoom}
-	data-close-on-outside-press={closeOnOutsidePress}
-	data-default-sidebar-open={defaultSidebarOpen}
+	data-slot="lightbox"
+	margin={margin}
+	direction={direction}
+	rounded={String(rounded)}
+	bordered={String(bordered)}
+	loop={String(loop)}
+	zoom={String(zoom)}
+	close-on-outside-press={String(closeOnOutsidePress)}
+	default-sidebar-open={String(defaultSidebarOpen)}
 	class={cn("contents", className)}
 	{...rest}
 >
@@ -87,8 +87,8 @@ const chrome = cn(
 		>
 			{/* Two frames take turns. The script puts a copy of the item in one, at the size of the original, and grows it to fit (an item marked data-fluid, like a picture, is laid out at the final size instead of scaled, so nothing in it gets blurred or thicker); moving on slides the next item in from the side the key points to as this one slides out. Zoom and pan act on the copy. The sidebar makes room by moving the content over (--lightbox-inset). */}
 			{[0, 1].map(() => (
-				<div
-					data-part="frame"
+				<rb-lightbox-frame
+					data-slot="lightbox-frame"
 					aria-live="polite"
 					class={cn(
 						"absolute inset-0 m-auto h-[var(--lightbox-h,0px)] w-[var(--lightbox-w,0px)] select-none empty:hidden",
@@ -103,23 +103,24 @@ const chrome = cn(
 						"[&>[data-smooth]]:transition-[transform,border-radius,border-width] [&>[data-smooth]]:ease-[var(--ease-out)]",
 						"motion-reduce:[&>*]:transition-none",
 					)}
-				></div>
+				></rb-lightbox-frame>
 			))}
 			{sidebar && (
 				<>
 					{/* Below md the sidebar covers the content, so this layer dims and blurs everything behind it, like the scrim behind a drawer. It shows while the sidebar is open and the dialog is, and a click on it closes the sidebar. */}
-					<div
-						data-part="sidebar-backdrop"
+					{/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: This element cannot take focus. */}
+					<rb-lightbox-sidebar-backdrop
+						data-slot="lightbox-sidebar-backdrop"
 						aria-hidden="true"
 						class={cn(
 							"pointer-events-none absolute inset-0 z-5 bg-background/70 opacity-0 backdrop-blur-xs md:hidden",
 							"transition-opacity duration-(--duration-lightbox) ease-[var(--ease-in)] motion-reduce:transition-none",
-							"[[data-part=content][data-shown]:has([data-part=sidebar][data-open])_&]:pointer-events-auto [[data-part=content][data-shown]:has([data-part=sidebar][data-open])_&]:opacity-100",
+							"[[data-part=content][data-shown]:has([data-slot=lightbox-sidebar][data-open])_&]:pointer-events-auto [[data-part=content][data-shown]:has([data-slot=lightbox-sidebar][data-open])_&]:opacity-100",
 						)}
-					></div>
+					></rb-lightbox-sidebar-backdrop>
 					{/* Thumbnails of every item, like a sidebar in a document viewer. The script fills it when it opens. */}
-					<div
-						data-part="sidebar"
+					<rb-lightbox-sidebar
+						data-slot="lightbox-sidebar"
 						inert
 						class={cn(
 							"absolute inset-y-0 start-0 flex w-44 flex-col gap-2 overflow-y-auto overscroll-contain p-5 pt-20 opacity-0 scroll-fade-y scrollbar-thin max-md:z-10",
@@ -127,7 +128,7 @@ const chrome = cn(
 							"transition-[translate,opacity] duration-(--duration-lightbox) ease-[var(--ease-in)] motion-reduce:transition-none",
 							"group-data-shown/lightbox-content:data-open:opacity-100",
 						)}
-					></div>
+					></rb-lightbox-sidebar>
 					{/* One thumbnail button, copied for each item. */}
 					<template data-part="item">
 						<Button
@@ -141,139 +142,159 @@ const chrome = cn(
 			)}
 			{/* Zoom controls: a stack of ghost buttons on one card. */}
 			{zoom && (
-				<div
-					data-part="toolbar"
+				<rb-lightbox-toolbar
+					data-slot="lightbox-toolbar"
 					class={cn(
 						chrome,
 						"bottom-5 end-5 flex flex-col rounded-md bg-card p-1",
 					)}
 				>
-					<Button
-						data-part="fit-trigger"
-						variant="ghost"
-						size="icon-sm"
-						aria-label="Fit to screen"
-						class="rounded-sm"
-					>
-						<Icon name="fit-screen" />
-					</Button>
-					<Button
-						data-part="zoom-in-trigger"
-						variant="ghost"
-						size="icon-sm"
-						aria-label="Zoom in"
-						class="rounded-sm"
-					>
-						<Icon name="zoom-in" />
-					</Button>
-					<Button
-						data-part="zoom-out-trigger"
-						variant="ghost"
-						size="icon-sm"
-						aria-label="Zoom out"
-						class="rounded-sm"
-					>
-						<Icon name="zoom-out" />
-					</Button>
-				</div>
+					<rb-lightbox-fit-trigger class="contents">
+						<Button
+							data-part="fit-trigger"
+							variant="ghost"
+							size="icon-sm"
+							aria-label="Fit to screen"
+							class="rounded-sm"
+						>
+							<Icon name="fit-screen" />
+						</Button>
+					</rb-lightbox-fit-trigger>
+					<rb-lightbox-zoom-in-trigger class="contents">
+						<Button
+							data-part="zoom-in-trigger"
+							variant="ghost"
+							size="icon-sm"
+							aria-label="Zoom in"
+							class="rounded-sm"
+						>
+							<Icon name="zoom-in" />
+						</Button>
+					</rb-lightbox-zoom-in-trigger>
+					<rb-lightbox-zoom-out-trigger class="contents">
+						<Button
+							data-part="zoom-out-trigger"
+							variant="ghost"
+							size="icon-sm"
+							aria-label="Zoom out"
+							class="rounded-sm"
+						>
+							<Icon name="zoom-out" />
+						</Button>
+					</rb-lightbox-zoom-out-trigger>
+				</rb-lightbox-toolbar>
 			)}
 			{/* The corner button: with a sidebar it opens it (the counter as text, or a panel icon without the counter); without one the counter is plain text. The sidebar sits on the start side, so in right-to-left the panel icon is mirrored. */}
 			{sidebar ? (
 				counter ? (
-					<Button
-						data-part="sidebar-trigger"
-						variant="card"
-						aria-label="Thumbnails"
-						aria-expanded="false"
-						class={cn(chrome, "top-5 start-5 z-20 tabular-nums")}
-					>
-						<span data-part="count" />
-					</Button>
+					<rb-lightbox-sidebar-trigger class="contents">
+						<Button
+							data-part="sidebar-trigger"
+							variant="card"
+							aria-label="Thumbnails"
+							aria-expanded="false"
+							class={cn(chrome, "top-5 start-5 z-20 tabular-nums")}
+						>
+							<rb-lightbox-count data-slot="lightbox-count"></rb-lightbox-count>
+						</Button>
+					</rb-lightbox-sidebar-trigger>
 				) : (
-					<PanelButton
-						data-part="sidebar-trigger"
-						variant="card"
-						aria-label="Thumbnails"
-						aria-expanded="false"
-						class={cn(chrome, "top-5 start-5 z-20 rtl:[&>svg]:-scale-x-100")}
-					/>
+					<rb-lightbox-sidebar-trigger class="contents">
+						<PanelButton
+							data-part="sidebar-trigger"
+							variant="card"
+							aria-label="Thumbnails"
+							aria-expanded="false"
+							class={cn(chrome, "top-5 start-5 z-20 rtl:[&>svg]:-scale-x-100")}
+						/>
+					</rb-lightbox-sidebar-trigger>
 				)
 			) : (
 				counter && (
-					<span
-						data-part="count"
+					<rb-lightbox-count
+						data-slot="lightbox-count"
 						class={cn(
 							chrome,
 							"start-5 top-5 inline-flex h-9 items-center [&[hidden]]:hidden rounded-md bg-card px-4 text-sm tabular-nums text-card-foreground",
 						)}
-					></span>
+					></rb-lightbox-count>
 				)
 			)}
-			<Button
-				data-part="close-trigger"
-				variant="card"
-				size="icon"
-				aria-label="Close"
-				class={cn(chrome, "top-5 end-5")}
-			>
-				<Icon name="close" />
-			</Button>
+			<rb-lightbox-close-trigger class="contents">
+				<Button
+					data-part="close-trigger"
+					variant="card"
+					size="icon"
+					aria-label="Close"
+					class={cn(chrome, "top-5 end-5")}
+				>
+					<Icon name="close" />
+				</Button>
+			</rb-lightbox-close-trigger>
 			{direction === "vertical" ? (
-				<div
-					data-part="nav"
+				<rb-lightbox-nav
+					data-slot="lightbox-nav"
 					class={cn(
 						chrome,
 						"end-5 top-1/2 flex -translate-y-1/2 flex-col rounded-md bg-card p-1",
 					)}
 				>
-					<Button
-						data-part="prev-trigger"
-						variant="ghost"
-						size="icon-sm"
-						aria-label="Previous"
-						class="rounded-sm"
-					>
-						<Icon name="caret-up" />
-					</Button>
-					<Button
-						data-part="next-trigger"
-						variant="ghost"
-						size="icon-sm"
-						aria-label="Next"
-						class="rounded-sm"
-					>
-						<Icon name="caret-down" />
-					</Button>
-				</div>
+					<rb-lightbox-prev-trigger class="contents">
+						<Button
+							data-part="prev-trigger"
+							variant="ghost"
+							size="icon-sm"
+							aria-label="Previous"
+							class="rounded-sm"
+						>
+							<Icon name="caret-up" />
+						</Button>
+					</rb-lightbox-prev-trigger>
+					<rb-lightbox-next-trigger class="contents">
+						<Button
+							data-part="next-trigger"
+							variant="ghost"
+							size="icon-sm"
+							aria-label="Next"
+							class="rounded-sm"
+						>
+							<Icon name="caret-down" />
+						</Button>
+					</rb-lightbox-next-trigger>
+				</rb-lightbox-nav>
 			) : (
 				<>
-					<Button
-						data-part="prev-trigger"
-						variant="card"
-						size="icon"
-						aria-label="Previous"
-						class={cn(
-							"absolute start-5 top-1/2 -translate-y-1/2 opacity-0 rtl:[&>svg]:-scale-x-100",
-							// Steps aside for the sidebar with CSS alone: the dialog sees the sidebar open, and the arrow moves by the sidebar's width (w-44). Below md the sidebar covers the content, so it stays.
-							"md:ltr:group-has-[[data-part=sidebar][data-open]]/lightbox-content:translate-x-44 md:rtl:group-has-[[data-part=sidebar][data-open]]/lightbox-content:-translate-x-44",
-							"group-data-shown/lightbox-content:opacity-100",
-							"transition-[opacity,translate] [transition-duration:var(--duration-ui),var(--duration-lightbox)] ease-[var(--ease-in-out)] motion-reduce:transition-none",
-						)}
-					>
-						<Icon name="caret-left" />
-					</Button>
-					<Button
-						data-part="next-trigger"
-						variant="card"
-						size="icon"
-						aria-label="Next"
-						class={cn(
-							chrome,
-							"top-1/2 end-5 -translate-y-1/2 rtl:[&>svg]:-scale-x-100",
-						)}
-					>
-						<Icon name="caret-right" />
-					</Button>
+					<rb-lightbox-prev-trigger class="contents">
+						<Button
+							data-part="prev-trigger"
+							variant="card"
+							size="icon"
+							aria-label="Previous"
+							class={cn(
+								"absolute start-5 top-1/2 -translate-y-1/2 opacity-0 rtl:[&>svg]:-scale-x-100",
+								// Steps aside for the sidebar with CSS alone: the dialog sees the sidebar open, and the arrow moves by the sidebar's width (w-44). Below md the sidebar covers the content, so it stays.
+								"md:ltr:group-has-[[data-slot=lightbox-sidebar][data-open]]/lightbox-content:translate-x-44 md:rtl:group-has-[[data-slot=lightbox-sidebar][data-open]]/lightbox-content:-translate-x-44",
+								"group-data-shown/lightbox-content:opacity-100",
+								"transition-[opacity,translate] [transition-duration:var(--duration-ui),var(--duration-lightbox)] ease-[var(--ease-in-out)] motion-reduce:transition-none",
+							)}
+						>
+							<Icon name="caret-left" />
+						</Button>
+					</rb-lightbox-prev-trigger>
+					<rb-lightbox-next-trigger class="contents">
+						<Button
+							data-part="next-trigger"
+							variant="card"
+							size="icon"
+							aria-label="Next"
+							class={cn(
+								chrome,
+								"top-1/2 end-5 -translate-y-1/2 rtl:[&>svg]:-scale-x-100",
+							)}
+						>
+							<Icon name="caret-right" />
+						</Button>
+					</rb-lightbox-next-trigger>
 				</>
 			)}
 		</DialogContent>

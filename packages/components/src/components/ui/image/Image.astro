@@ -15,7 +15,7 @@ const { alt, class: className, ...rest } = Astro.props;
 {/* Laid out but transparent until it loads, so a lazy image still starts loading. Without scripting it is shown at once. A broken image stays transparent. */}
 <rb-image>
 	<img
-		data-ui="image"
+		data-slot="image"
 		alt={alt}
 		class={cn(
 			"opacity-0 transition-opacity duration-(--duration-fade) ease-[var(--ease-in)]",
