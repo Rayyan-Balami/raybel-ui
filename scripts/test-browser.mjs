@@ -124,6 +124,24 @@ test("code block: Show more is a disclosure", async () => {
   await done();
 });
 
+test("code block: only an overflowing one takes focus", async () => {
+  const { demos, done } = await open("code-block");
+  const content = demos.locator("rb-code-block-content").first();
+  assert.equal(await demos.locator("pre[tabindex]").count(), 0);
+  await content.evaluate((el) => {
+    el.style.width = "80px";
+  });
+  await demos
+    .locator("rb-code-block-content[tabindex='0']")
+    .first()
+    .waitFor({ state: "attached" });
+  await content.evaluate((el) => {
+    el.style.width = "4000px";
+  });
+  await content.and(demos.locator(":not([tabindex])")).waitFor();
+  await done();
+});
+
 test("heatmap: keys read cells, the legend pins a level", async () => {
   const { page, demos, done } = await open("heatmap");
   const heatmap = demos.locator("rb-heatmap[interactive]").first();

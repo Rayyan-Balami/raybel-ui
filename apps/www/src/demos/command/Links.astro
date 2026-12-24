@@ -1,0 +1,22 @@
+---
+import Command from "@/components/ui/command/Command.astro";
+import CommandEmpty from "@/components/ui/command/CommandEmpty.astro";
+import CommandInput from "@/components/ui/command/CommandInput.astro";
+import CommandItem from "@/components/ui/command/CommandItem.astro";
+import CommandItemText from "@/components/ui/command/CommandItemText.astro";
+import CommandList from "@/components/ui/command/CommandList.astro";
+---
+
+<Command class="max-w-sm">
+	<CommandInput aria-label="Search pages" placeholder="Search pages" />
+	<CommandEmpty />
+	<CommandList>
+		{["button", "dialog", "tabs"].map((name) => (
+			<CommandItem value={name} asChild>
+				<a href={`/docs/components/${name}`}>
+					<CommandItemText class="capitalize">{name}</CommandItemText>
+				</a>
+			</CommandItem>
+		))}
+	</CommandList>
+</Command>

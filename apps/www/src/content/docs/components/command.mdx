@@ -1,0 +1,115 @@
+---
+title: Command
+description: A search field over a list of actions or links, on its own or in a dialog as a command menu.
+group: Navigation
+---
+
+<Demo name="command/Default" />
+
+## Installation
+
+<Install item="command" />
+
+## Usage
+
+```ts
+import Command from "@/components/ui/command/Command.astro";
+import CommandEmpty from "@/components/ui/command/CommandEmpty.astro";
+import CommandGroup from "@/components/ui/command/CommandGroup.astro";
+import CommandGroupLabel from "@/components/ui/command/CommandGroupLabel.astro";
+import CommandInput from "@/components/ui/command/CommandInput.astro";
+import CommandItem from "@/components/ui/command/CommandItem.astro";
+import CommandList from "@/components/ui/command/CommandList.astro";
+```
+
+```astro
+<Command>
+  <CommandInput aria-label="Search commands" placeholder="Type a command" />
+  <CommandEmpty>No results found.</CommandEmpty>
+  <CommandList>
+    <CommandGroup>
+      <CommandGroupLabel>Suggestions</CommandGroupLabel>
+      <CommandItem value="calendar">Calendar</CommandItem>
+    </CommandGroup>
+  </CommandList>
+</Command>
+```
+
+Listen for `action` on the command to run what was chosen.
+
+## Anatomy
+
+```txt
+Command                      holds the search text and the highlighted command
+├─ CommandInput              search field, with room after it for a key hint
+├─ CommandStatus             says that results are loading
+├─ CommandEmpty              shown when nothing matches
+├─ CommandList               the commands
+│  ├─ CommandPage            commands on a page of their own
+│  ├─ CommandGroup           related commands, hidden when none match
+│  │  ├─ CommandGroupLabel
+│  │  └─ CommandItem         one command
+│  │     ├─ CommandItemIcon
+│  │     ├─ CommandItemText  marks the matched letters
+│  │     └─ CommandShortcut  shows the item's keys
+│  └─ CommandSeparator
+└─ CommandFooter             key hints under the list
+
+CommandDialogContent         a DialogContent for a Command, near the top of the screen
+```
+
+## Examples
+
+### Dialog
+
+A command menu is a Command in a Dialog. `CommandDialogContent` takes the place of `DialogContent`, and `shortcut` on the trigger opens it from the keyboard.
+
+<Demo name="command/Dialog" />
+
+### Links
+
+Put a link inside an item with `asChild`. Enter follows it, and modified clicks work as on any link.
+
+<Demo name="command/Links" />
+
+### Pages
+
+An item's `page` opens the `CommandPage` with that value. Backspace in an empty search goes back.
+
+<Demo name="command/Pages" />
+
+## API reference
+
+<PropsTable component="command" />
+
+## Styling
+
+<Table head={["Attribute", "On", "When"]} rows={[
+  ["data-highlighted", "item", "The command Enter would run."],
+  ["data-disabled", "item", "It cannot run."],
+  ["data-empty", "root, empty", "Nothing matches."],
+]} />
+
+## Keyboard and accessibility
+
+Focus stays in the search field, which points to the highlighted command.
+
+<Table head={["Key", "Does"]} rows={[
+  ["Arrow up and down", "Moves the highlight."],
+  ["Enter", "Runs the highlighted command, or follows it when it is a link."],
+  ["Escape", "Clears the search, then goes back a page."],
+  ["Backspace", "In an empty search, goes back a page."],
+]} />
+
+## Events
+
+<Table head={["Event", "Detail", "When"]} rows={[
+  ["action", "value, source, waitUntil()", "A command runs."],
+  ["querychange", "value, reason", "The search text changes."],
+  ["valuechange", "value, index, reason", "The highlight moves."],
+  ["pageschange", "value, reason", "A page opens or closes."],
+]} />
+
+## Dependencies
+
+<Dependencies item="command" />

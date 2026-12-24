@@ -1,9 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { listItemVariants } from "@/lib/ui/popup";
+import { listItemVariants, listLinkClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
 import MenuItemIndicator from "./MenuItemIndicator.astro";
-import { menuItemClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Reported when the item is chosen. Must be unique in the menu. */
@@ -43,7 +42,7 @@ const closeOnSelectAttr =
 	disabled={disabled || undefined}
 	close-on-select={closeOnSelectAttr}
 	as-child={asChild || undefined}
-	class={listItemVariants({ class: cn(menuItemClass, className) })}
+	class={listItemVariants({ class: cn(listLinkClass, className) })}
 	checked={checked === false ? "false" : checked}
 	{...rest}
 >

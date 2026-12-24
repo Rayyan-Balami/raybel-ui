@@ -113,7 +113,7 @@ Done. Import the styles once, in your layout:
   import "@/styles/raybel.css";
 
 It already imports Tailwind. The theme's fonts are Geist and JetBrains Mono: load them in your layout,
-or change the font variables in src/styles/theme.css.${todo ? `\n\n${todo}` : ""}`);
+or change --ui-font-sans and --ui-font-mono in src/styles/theme.css.${todo ? `\n\n${todo}` : ""}`);
     return;
   }
   if (command === "add") {

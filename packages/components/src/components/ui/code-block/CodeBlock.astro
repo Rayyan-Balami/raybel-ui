@@ -23,6 +23,8 @@ const {
 	data-size={size}
 	class={cn(
 		"group/code-block relative flex min-w-0 flex-col overflow-hidden rounded-lg border bg-card text-card-foreground text-sm data-[variant=destructive]:border-destructive/50",
+		// The frame shows the focus of the code inside it, whose scroll fade would eat a ring of its own.
+		"has-[[data-slot=code-block-content]:focus-visible]:border-ring has-[[data-slot=code-block-content]:focus-visible]:ring-2 has-[[data-slot=code-block-content]:focus-visible]:ring-ring",
 		className,
 	)}
 	{...rest}

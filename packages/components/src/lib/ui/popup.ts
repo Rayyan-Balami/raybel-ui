@@ -17,8 +17,9 @@ export const listSeparatorClass = "-mx-1.5 my-1.5 h-px shrink-0 bg-border";
 /** Row style: "destructive" for actions such as delete. */
 export type ListItemVariant = "default" | "destructive";
 
+// The highlight fill shows where the keyboard is, so the SDK's ring on top of it is turned off.
 const listItemBase =
-  "cursor-pointer rounded-sm py-1 data-disabled:cursor-default data-disabled:opacity-40 aria-disabled:cursor-default aria-disabled:opacity-40";
+  "cursor-pointer rounded-sm py-1 outline-none data-disabled:cursor-default data-disabled:opacity-40 aria-disabled:cursor-default aria-disabled:opacity-40";
 
 const listItemVariant: Record<ListItemVariant, string> = {
   default: "",
@@ -26,7 +27,14 @@ const listItemVariant: Record<ListItemVariant, string> = {
     "bg-destructive/10 text-destructive data-highlighted:bg-destructive/20 data-highlighted:text-destructive",
 };
 
-/** Shared row chrome for Select, Combobox, and Menu items. */
+/**
+ * Link rows (`MenuItem asChild`, `CommandItem asChild`). The wrapper draws no box, so the look has
+ * to be set on the link itself, or it keeps the plain link underline and corners.
+ */
+export const listLinkClass =
+  "[&>a]:outline-none [&>a]:cursor-pointer [&>a]:rounded-sm [&>a]:text-inherit [&>a]:no-underline [&>a]:[corner-shape:inherit]";
+
+/** Shared row chrome for Select, Combobox, Menu and Command items. */
 export function listItemVariants(
   opts: { variant?: ListItemVariant; class?: string } = {},
 ) {

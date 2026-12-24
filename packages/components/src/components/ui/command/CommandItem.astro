@@ -1,0 +1,46 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { listItemVariants, listLinkClass } from "@/lib/ui/popup";
+import { cn } from "@/lib/ui/utils";
+import { commandItemClass } from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Reported when the command runs. Must be unique in the list. */
+	value: string;
+	/** Shown dimmed and skipped by the keyboard. */
+	disabled?: boolean;
+	/** Text to match when the content is not plain text. It is not the accessible name: use aria-label for that. */
+	label?: string;
+	/** More words that filtering matches, separated by commas. */
+	keywords?: string;
+	/** Keys that run this command, like "mod+p". */
+	shortcut?: string;
+	/** The page this command opens: the value of a CommandPage. */
+	page?: string;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	disabled = false,
+	class: className,
+	asChild = false,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-command-item
+	data-slot={asChild ? undefined : "command-item"}
+	for={htmlFor}
+	as-child={asChild || undefined}
+	disabled={disabled || undefined}
+	class={listItemVariants({
+		class: cn(listLinkClass, commandItemClass, className),
+	})}
+	{...rest}
+>
+	<slot />
+</ui-command-item>

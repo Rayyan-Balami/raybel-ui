@@ -1,0 +1,44 @@
+---
+import Command from "@/components/ui/command/Command.astro";
+import CommandDialogContent from "@/components/ui/command/CommandDialogContent.astro";
+import CommandEmpty from "@/components/ui/command/CommandEmpty.astro";
+import CommandFooter from "@/components/ui/command/CommandFooter.astro";
+import CommandInput from "@/components/ui/command/CommandInput.astro";
+import CommandItem from "@/components/ui/command/CommandItem.astro";
+import CommandList from "@/components/ui/command/CommandList.astro";
+import Dialog from "@/components/ui/dialog/Dialog.astro";
+import DialogBackdrop from "@/components/ui/dialog/DialogBackdrop.astro";
+import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
+import Kbd from "@/components/ui/kbd/Kbd.astro";
+---
+
+<Dialog data-demo="command-dialog">
+	<DialogTrigger shortcut="mod+j">Open commands</DialogTrigger>
+	<DialogBackdrop />
+	<CommandDialogContent title="Commands">
+		<Command data-demo="command-list">
+			<CommandInput aria-label="Search commands" placeholder="Type a command">
+				<Kbd size="sm" class="pointer-coarse:hidden">Esc</Kbd>
+			</CommandInput>
+			<CommandEmpty />
+			<CommandList>
+				<CommandItem value="new-file">New file</CommandItem>
+				<CommandItem value="new-folder">New folder</CommandItem>
+				<CommandItem value="rename">Rename</CommandItem>
+			</CommandList>
+			<CommandFooter />
+		</Command>
+	</CommandDialogContent>
+</Dialog>
+
+<script>
+// A command that ran closes the palette.
+const dialog = document.querySelector<HTMLElement & { open: boolean }>(
+	"[data-demo=command-dialog]",
+);
+document
+	.querySelector("[data-demo=command-list]")
+	?.addEventListener("action", () => {
+		if (dialog) dialog.open = false;
+	});
+</script>

@@ -57,6 +57,7 @@ const UI_SDK = new Set([
   "button",
   "checkbox",
   "combobox",
+  "command",
   "date-picker",
   "dialog",
   "field",

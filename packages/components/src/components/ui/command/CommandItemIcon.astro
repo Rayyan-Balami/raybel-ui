@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"span"> & {
+	/** Flips the icon in right-to-left text. */
+	mirror?: boolean;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	mirror,
+	class: className,
+	asChild = false,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-command-item-icon
+	data-slot={asChild ? undefined : "command-item-icon"}
+	for={htmlFor}
+	as-child={asChild || undefined}
+	mirror={mirror || undefined}
+	class={cn("text-muted-foreground [&_svg]:size-4", className)}
+	{...rest}
+>
+	<slot />
+</ui-command-item-icon>

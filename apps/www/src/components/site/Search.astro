@@ -1,12 +1,23 @@
 ---
+import Command from "@/components/ui/command/Command.astro";
+import CommandDialogContent from "@/components/ui/command/CommandDialogContent.astro";
+import CommandEmpty from "@/components/ui/command/CommandEmpty.astro";
+import CommandFooter from "@/components/ui/command/CommandFooter.astro";
+import CommandGroup from "@/components/ui/command/CommandGroup.astro";
+import CommandGroupLabel from "@/components/ui/command/CommandGroupLabel.astro";
+import CommandInput from "@/components/ui/command/CommandInput.astro";
+import CommandItem from "@/components/ui/command/CommandItem.astro";
+import CommandItemIcon from "@/components/ui/command/CommandItemIcon.astro";
+import CommandList from "@/components/ui/command/CommandList.astro";
 import Dialog from "@/components/ui/dialog/Dialog.astro";
 import DialogBackdrop from "@/components/ui/dialog/DialogBackdrop.astro";
-import DialogContent from "@/components/ui/dialog/DialogContent.astro";
-import DialogTitle from "@/components/ui/dialog/DialogTitle.astro";
+import DialogShortcut from "@/components/ui/dialog/DialogShortcut.astro";
 import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
 import Icon from "@/components/ui/icon/Icon.astro";
-import Input from "@/components/ui/input/Input.astro";
 import Kbd from "@/components/ui/kbd/Kbd.astro";
+import { href, navigation } from "../../lib/nav";
+
+const groups = await navigation();
 ---
 
 <Dialog>
@@ -14,31 +25,71 @@ import Kbd from "@/components/ui/kbd/Kbd.astro";
 		variant="outline"
 		size="sm"
 		class="sm:w-48 sm:justify-start"
-		data-search-open
-		aria-keyshortcuts="Meta+K Control+K"
+		shortcut="mod+k"
 	>
 		<Icon name="search" class="sm:hidden" />
 		<span class="sr-only sm:hidden">Search the docs</span>
 		<span class="hidden text-muted-foreground sm:inline">Search the docs</span>
-		<Kbd size="sm" class="ms-auto hidden sm:inline-flex" aria-hidden="true"
-			>⌘K</Kbd
-		>
+		<Kbd size="sm" class="ms-auto hidden sm:inline-flex" aria-hidden="true">
+			<DialogShortcut class="text-inherit tracking-normal" />
+		</Kbd>
 	</DialogTrigger>
 	<DialogBackdrop />
-	<DialogContent class="top-24 w-full max-w-lg translate-y-0 gap-3 p-4">
-		<DialogTitle class="sr-only">Search the docs</DialogTitle>
-		<Input
-			data-search-input
-			placeholder="Search the docs"
-			aria-label="Search"
-			autocomplete="off"
-		/>
-		<div
-			data-search-results
-			class="flex max-h-80 flex-col gap-1 overflow-y-auto scrollbar-thin"
-			aria-live="polite"
-		></div>
-	</DialogContent>
+	<CommandDialogContent title="Search the docs">
+		<Command data-search>
+			<CommandInput aria-label="Search" placeholder="Search the docs">
+				<Kbd size="sm" class="pointer-coarse:hidden">Esc</Kbd>
+			</CommandInput>
+			<CommandEmpty>Nothing found.</CommandEmpty>
+			<CommandList>
+				{groups.map((group) => (
+					<CommandGroup>
+						<CommandGroupLabel>{group.name}</CommandGroupLabel>
+						{group.pages.map((page) => (
+							<CommandItem
+								value={href(page)}
+								label={page.data.title}
+								keywords={group.name}
+								asChild
+							>
+								<a href={href(page)}>
+									<CommandItemIcon>
+										<Icon
+											name={
+												group.name === "Getting started" ? "file-text" : "box"
+											}
+										/>
+									</CommandItemIcon>
+									{page.data.title}
+								</a>
+							</CommandItem>
+						))}
+					</CommandGroup>
+				))}
+				{/* Filled from the full-text index, which only a built site has. */}
+				<CommandGroup data-search-hits>
+					<CommandGroupLabel>In page text</CommandGroupLabel>
+				</CommandGroup>
+			</CommandList>
+			<CommandFooter />
+			<template data-search-hit>
+				<CommandItem value="" asChild>
+					<a href="/docs" class="items-start!">
+						<CommandItemIcon class="mt-0.5"
+							><Icon name="file-text" /></CommandItemIcon
+						>
+						<span class="flex min-w-0 flex-col gap-0.5">
+							<span class="text-sm font-medium" data-title>Page</span>
+							<span
+								class="line-clamp-2 text-xs text-muted-foreground [&_mark]:bg-transparent [&_mark]:font-medium [&_mark]:text-foreground"
+								data-excerpt
+							></span>
+						</span>
+					</a>
+				</CommandItem>
+			</template>
+		</Command>
+	</CommandDialogContent>
 </Dialog>
 
 <script>
@@ -47,66 +98,50 @@ type Pagefind = {
 	search(q: string): Promise<{ results: { data(): Promise<Hit> }[] }>;
 };
 
-const input = document.querySelector<HTMLInputElement>("[data-search-input]");
-const list = document.querySelector<HTMLElement>("[data-search-results]");
+const command = document.querySelector("[data-search]");
+const group = command?.querySelector("[data-search-hits]");
+const template =
+	command?.querySelector<HTMLTemplateElement>("[data-search-hit]");
 let pagefind: Promise<Pagefind> | undefined;
 let latest = 0;
 
-const note = (text: string) => {
-	const p = document.createElement("p");
-	p.className = "px-2 py-6 text-center text-sm text-muted-foreground";
-	p.textContent = text;
-	list?.replaceChildren(p);
-};
-
-async function search() {
-	const query = input?.value.trim() ?? "";
+async function search(query: string) {
 	const run = ++latest;
-	if (!query) return list?.replaceChildren();
-	// The index is written after the build, so it is loaded when first needed.
-	const url = "/pagefind/pagefind.js";
-	pagefind ??= import(/* @vite-ignore */ url);
-	let hits: Hit[];
-	try {
-		const { results } = await (await pagefind).search(query);
-		hits = await Promise.all(results.slice(0, 8).map((r) => r.data()));
-	} catch {
-		pagefind = undefined;
-		return note("Search works in a built site: pnpm build, then pnpm preview.");
+	let hits: Hit[] = [];
+	if (query) {
+		// The index is written after the build, so it is loaded when first needed.
+		const url = "/pagefind/pagefind.js";
+		pagefind ??= import(/* @vite-ignore */ url);
+		try {
+			const { results } = await (await pagefind).search(query);
+			hits = await Promise.all(results.slice(0, 6).map((r) => r.data()));
+		} catch {
+			pagefind = undefined;
+		}
 	}
-	if (run !== latest) return;
-	if (!hits.length) return note("Nothing found.");
-	list?.replaceChildren(
-		...hits.map((hit) => {
-			const a = document.createElement("a");
-			a.href = hit.url.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
-			a.className =
-				"flex flex-col gap-0.5 rounded-md px-2 py-2 no-underline hover:bg-accent focus-visible:bg-accent";
-			const title = document.createElement("span");
-			title.className = "text-sm font-medium text-foreground";
-			title.textContent = hit.meta.title;
-			const text = document.createElement("span");
-			text.className = "line-clamp-2 text-xs text-muted-foreground";
-			// Pagefind escapes page text and adds only <mark>.
-			text.innerHTML = hit.excerpt;
-			a.append(title, text);
-			return a;
-		}),
-	);
+	if (run !== latest || !group || !template) return;
+	for (const old of group.querySelectorAll("ui-command-item")) old.remove();
+	for (const hit of hits) {
+		// A page whose name matches is already listed above.
+		if (hit.meta.title.toLowerCase().includes(query.toLowerCase())) continue;
+		const item = document.importNode(template.content, true).firstElementChild;
+		const link = item?.querySelector("a");
+		if (!item || !link) continue;
+		link.href = hit.url.replace(/\.html$/, "").replace(/(.)\/$/, "$1");
+		item.setAttribute("value", link.pathname);
+		item.setAttribute("label", hit.meta.title);
+		// The index already matched it, so the list's own filter must keep it.
+		item.setAttribute("keywords", query);
+		const title = link.querySelector("[data-title]");
+		const excerpt = link.querySelector("[data-excerpt]");
+		if (title) title.textContent = hit.meta.title;
+		// Pagefind escapes page text and adds only <mark>.
+		if (excerpt) excerpt.innerHTML = hit.excerpt;
+		group.append(item);
+	}
 }
 
-input?.addEventListener("input", search);
-input?.addEventListener("keydown", (event) => {
-	if (event.key === "Enter") list?.querySelector("a")?.click();
-	if (event.key === "ArrowDown") {
-		event.preventDefault();
-		list?.querySelector("a")?.focus();
-	}
-});
-document.addEventListener("keydown", (event) => {
-	if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey))
-		return;
-	event.preventDefault();
-	document.querySelector<HTMLElement>("button[data-search-open]")?.click();
+command?.addEventListener("querychange", (event) => {
+	search((event as CustomEvent<{ value: string }>).detail.value.trim());
 });
 </script>

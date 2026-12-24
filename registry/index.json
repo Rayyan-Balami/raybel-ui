@@ -166,6 +166,24 @@
       }
     },
     {
+      "name": "command",
+      "title": "Command",
+      "description": "A search field over a list of actions or links, on its own or in a dialog as a command menu.",
+      "registryDependencies": [
+        "dialog",
+        "icon",
+        "input-group",
+        "kbd",
+        "popup",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
       "name": "copy-button",
       "title": "Copy button",
       "description": "Copies a piece of text to the clipboard and shows that it worked.",

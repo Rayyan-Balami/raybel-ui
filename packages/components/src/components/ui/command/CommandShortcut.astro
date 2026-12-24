@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"span"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	class: className,
+	asChild = false,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-command-shortcut
+	data-slot={asChild ? undefined : "command-shortcut"}
+	for={htmlFor}
+	as-child={asChild || undefined}
+	class={cn("tracking-widest", className)}
+	{...rest}
+>
+	<slot />
+</ui-command-shortcut>

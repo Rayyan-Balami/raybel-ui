@@ -1,0 +1,24 @@
+---
+import Command from "@/components/ui/command/Command.astro";
+import CommandEmpty from "@/components/ui/command/CommandEmpty.astro";
+import CommandInput from "@/components/ui/command/CommandInput.astro";
+import CommandItem from "@/components/ui/command/CommandItem.astro";
+import CommandList from "@/components/ui/command/CommandList.astro";
+import CommandPage from "@/components/ui/command/CommandPage.astro";
+---
+
+<Command class="max-w-sm">
+	<CommandInput aria-label="Search settings" placeholder="Search settings" />
+	<CommandEmpty />
+	<CommandList>
+		<CommandPage>
+			<CommandItem value="theme" page="theme">Change theme</CommandItem>
+			<CommandItem value="sign-out">Sign out</CommandItem>
+		</CommandPage>
+		<CommandPage value="theme">
+			<CommandItem value="light">Light</CommandItem>
+			<CommandItem value="dark">Dark</CommandItem>
+			<CommandItem value="system">System</CommandItem>
+		</CommandPage>
+	</CommandList>
+</Command>

@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Kbd from "@/components/ui/kbd/Kbd.astro";
+import { cn } from "@/lib/ui/utils";
+import { commandInsetClass } from "./variants";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest } = Astro.props;
+const hint = "flex items-center gap-1.5";
+---
+
+{/* A strip under the list, with the keys that work there. Hidden on touch screens, which have none. */}
+<rb-command-footer
+	data-slot="command-footer"
+	class={cn(
+		"flex flex-wrap items-center gap-4 pt-2 pb-3 text-xs text-muted-foreground pointer-coarse:hidden",
+		commandInsetClass,
+		className,
+	)}
+	{...rest}
+>
+	<slot>
+		<span class={hint}>
+			<Kbd size="sm" aria-label="Arrow up">↑</Kbd>
+			<Kbd size="sm" aria-label="Arrow down">↓</Kbd>
+			to move
+		</span>
+		<span class={hint}><Kbd size="sm" aria-label="Enter">↵</Kbd> to open</span>
+		<span class={hint}><Kbd size="sm">Esc</Kbd> to close</span>
+	</slot>
+</rb-command-footer>
+
+<script>
+import "./command";
+</script>

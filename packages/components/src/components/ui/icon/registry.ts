@@ -19,12 +19,14 @@ import panelRight from "remixicon/icons/Design/layout-right-2-line.svg?raw";
 import terminal from "remixicon/icons/Development/terminal-box-line.svg?raw";
 import copy from "remixicon/icons/Document/file-copy-line.svg?raw";
 import file from "remixicon/icons/Document/file-line.svg?raw";
+import fileText from "remixicon/icons/Document/file-text-line.svg?raw";
 import markdown from "remixicon/icons/Document/markdown-line.svg?raw";
 import claude from "remixicon/icons/Logos/claude-line.svg?raw";
 import github from "remixicon/icons/Logos/github-fill.svg?raw";
 import chatgpt from "remixicon/icons/Logos/openai-line.svg?raw";
 import fitScreen from "remixicon/icons/Media/fullscreen-line.svg?raw";
 import bell from "remixicon/icons/Media/notification-3-line.svg?raw";
+import box from "remixicon/icons/Others/box-3-line.svg?raw";
 import plus from "remixicon/icons/System/add-line.svg?raw";
 import warning from "remixicon/icons/System/alert-line.svg?raw";
 import check from "remixicon/icons/System/check-line.svg?raw";
@@ -63,6 +65,8 @@ export const icons = {
   close,
   dot,
   file,
+  "file-text": fileText,
+  box,
   github,
   "dots-three": dotsThree,
   "fit-screen": fitScreen,

@@ -1,9 +1,8 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import Icon from "@/components/ui/icon/Icon.astro";
-import { listItemVariants } from "@/lib/ui/popup";
+import { listItemVariants, listLinkClass } from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
-import { menuItemClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Names the menu when this part sits outside it. */
@@ -34,7 +33,7 @@ const {
 	as-child={asChild || undefined}
 	disabled={disabled || undefined}
 	class={listItemVariants({
-		class: cn(menuItemClass, "justify-between", className),
+		class: cn(listLinkClass, "justify-between", className),
 	})}
 	focusable-when-disabled={focusableWhenDisabled === false
 		? "false"

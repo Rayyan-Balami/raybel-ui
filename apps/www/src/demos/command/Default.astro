@@ -1,0 +1,44 @@
+---
+import Command from "@/components/ui/command/Command.astro";
+import CommandEmpty from "@/components/ui/command/CommandEmpty.astro";
+import CommandGroup from "@/components/ui/command/CommandGroup.astro";
+import CommandGroupLabel from "@/components/ui/command/CommandGroupLabel.astro";
+import CommandInput from "@/components/ui/command/CommandInput.astro";
+import CommandItem from "@/components/ui/command/CommandItem.astro";
+import CommandItemIcon from "@/components/ui/command/CommandItemIcon.astro";
+import CommandList from "@/components/ui/command/CommandList.astro";
+import CommandSeparator from "@/components/ui/command/CommandSeparator.astro";
+import CommandShortcut from "@/components/ui/command/CommandShortcut.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+---
+
+<Command class="max-w-sm">
+	<CommandInput aria-label="Search commands" placeholder="Type a command" />
+	<CommandEmpty>No results found.</CommandEmpty>
+	<CommandList>
+		<CommandGroup>
+			<CommandGroupLabel>Suggestions</CommandGroupLabel>
+			<CommandItem value="calendar">
+				<CommandItemIcon><Icon name="calendar" /></CommandItemIcon>
+				Calendar
+			</CommandItem>
+			<CommandItem value="notifications" keywords="alerts">
+				<CommandItemIcon><Icon name="bell" /></CommandItemIcon>
+				Notifications
+			</CommandItem>
+			<CommandItem value="share" disabled>
+				<CommandItemIcon><Icon name="share" /></CommandItemIcon>
+				Share
+			</CommandItem>
+		</CommandGroup>
+		<CommandSeparator />
+		<CommandGroup>
+			<CommandGroupLabel>Settings</CommandGroupLabel>
+			<CommandItem value="copy" shortcut="mod+b">
+				<CommandItemIcon><Icon name="copy" /></CommandItemIcon>
+				Copy link
+				<CommandShortcut />
+			</CommandItem>
+		</CommandGroup>
+	</CommandList>
+</Command>

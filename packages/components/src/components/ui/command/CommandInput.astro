@@ -1,0 +1,35 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "@/components/ui/icon/Icon.astro";
+import InputGroup from "@/components/ui/input-group/InputGroup.astro";
+import InputGroupAddon from "@/components/ui/input-group/InputGroupAddon.astro";
+import { inputGroupControlClass } from "@/components/ui/input-group/variants";
+import { cn, passwordManagerIgnore } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"input"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+};
+
+const { class: className, for: htmlFor, ...rest } = Astro.props;
+---
+
+{/* The kit's InputGroup, flush with the panel: no border of its own. What is slotted goes after the input. */}
+<InputGroup class="rounded-none border-0 bg-transparent ps-4.5! pe-4.5! mt-1.5">
+	<InputGroupAddon>
+		<Icon name="search" />
+	</InputGroupAddon>
+	<ui-command-input for={htmlFor} class="contents">
+		<input
+			data-slot="command-input"
+			{...passwordManagerIgnore}
+			class={cn(inputGroupControlClass, "h-full!", className)}
+			{...rest}
+		>
+	</ui-command-input>
+	{Astro.slots.has("default") && (
+		<InputGroupAddon align="inline-end">
+			<slot />
+		</InputGroupAddon>
+	)}
+</InputGroup>

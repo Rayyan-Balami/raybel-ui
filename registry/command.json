@@ -1,0 +1,88 @@
+{
+  "name": "command",
+  "title": "Command",
+  "description": "A search field over a list of actions or links, on its own or in a dialog as a command menu.",
+  "registryDependencies": [
+    "dialog",
+    "icon",
+    "input-group",
+    "kbd",
+    "popup",
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/command/Command.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** The command highlighted at first. Without it, the first one is. */\n\tdefaultValue?: string;\n\t/** The search text when the page loads. */\n\tdefaultQuery?: string;\n\t/** How typing narrows the list. false keeps every command, for results already filtered. Defaults to \"fuzzy\". */\n\tfilter?: \"fuzzy\" | \"contains\" | \"startsWith\" | false;\n\t/** Whether arrow keys wrap from the last command to the first. Defaults to true. */\n\tloop?: boolean;\n\t/** Whether a command is highlighted while nothing else is, so Enter runs it. Defaults to true. */\n\tautoHighlight?: boolean;\n\t/** Whether results are loading or failed, for CommandEmpty and CommandStatus. */\n\tstatus?: \"idle\" | \"loading\" | \"success\" | \"error\";\n\t/** What screen readers hear once an action has been pending for a second. */\n\tpendingAnnouncement?: string;\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\tdefaultValue,\n\tdefaultQuery,\n\tfilter,\n\tloop,\n\tautoHighlight,\n\tpendingAnnouncement,\n\tclass: className,\n\t...rest\n} = Astro.props;\n---\n\n<ui-command\n\tdata-slot=\"command\"\n\tdefault-value={defaultValue}\n\tdefault-query={defaultQuery}\n\tfilter={filter === false ? \"false\" : filter}\n\tloop={loop === false ? \"false\" : loop}\n\tauto-highlight={autoHighlight === false ? \"false\" : autoHighlight}\n\tpending-announcement={pendingAnnouncement}\n\tclass={cn(\"w-full rounded-md bg-popover text-popover-foreground\", className)}\n\t{...rest}\n>\n\t<slot />\n</ui-command>\n\n<script>\nimport \"@ui-sdk/web/command\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/command/CommandDialogContent.astro",
+      "content": "---\nimport type { ComponentProps } from \"astro/types\";\nimport DialogContent from \"@/components/ui/dialog/DialogContent.astro\";\nimport DialogTitle from \"@/components/ui/dialog/DialogTitle.astro\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = ComponentProps<typeof DialogContent> & {\n\t/** Names the dialog for screen readers. Defaults to \"Command menu\". */\n\ttitle?: string;\n};\n\nconst { title = \"Command menu\", class: className, ...rest } = Astro.props;\n---\n\n{/* A DialogContent for a Command. It hangs from near the top, so the field stays put as the list changes. */}\n<DialogContent\n\t{...rest}\n\tclass={cn(\n\t\t\"mt-[18dvh] mb-auto max-h-[72dvh] w-[min(36rem,calc(100%-2rem))] gap-0 overflow-hidden p-0 [&_ui-command]:rounded-none [&_ui-command]:border-0\",\n\t\tclassName,\n\t)}\n>\n\t<DialogTitle class=\"sr-only\">{title}</DialogTitle>\n\t<slot />\n</DialogContent>\n"
+    },
+    {
+      "path": "components/ui/command/CommandEmpty.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-command-empty\n\tdata-slot={asChild ? undefined : \"command-empty\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(\"hidden py-6 text-center data-empty:block\", className)}\n\t{...rest}\n>\n\t<slot>No results found.</slot>\n</ui-command-empty>\n"
+    },
+    {
+      "path": "components/ui/command/CommandFooter.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Kbd from \"@/components/ui/kbd/Kbd.astro\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { commandInsetClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\nconst hint = \"flex items-center gap-1.5\";\n---\n\n{/* A strip under the list, with the keys that work there. Hidden on touch screens, which have none. */}\n<rb-command-footer\n\tdata-slot=\"command-footer\"\n\tclass={cn(\n\t\t\"flex flex-wrap items-center gap-4 pt-2 pb-3 text-xs text-muted-foreground pointer-coarse:hidden\",\n\t\tcommandInsetClass,\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot>\n\t\t<span class={hint}>\n\t\t\t<Kbd size=\"sm\" aria-label=\"Arrow up\">↑</Kbd>\n\t\t\t<Kbd size=\"sm\" aria-label=\"Arrow down\">↓</Kbd>\n\t\t\tto move\n\t\t</span>\n\t\t<span class={hint}><Kbd size=\"sm\" aria-label=\"Enter\">↵</Kbd> to open</span>\n\t\t<span class={hint}><Kbd size=\"sm\">Esc</Kbd> to close</span>\n\t</slot>\n</rb-command-footer>\n\n<script>\nimport \"./command\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/command/CommandGroup.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { listStackClass } from \"@/lib/ui/popup\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-command-group\n\tdata-slot={asChild ? undefined : \"command-group\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(listStackClass, className)}\n\t{...rest}\n>\n\t<slot />\n</ui-command-group>\n"
+    },
+    {
+      "path": "components/ui/command/CommandGroupLabel.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { listGroupLabelClass } from \"@/lib/ui/popup\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-command-group-label\n\tdata-slot={asChild ? undefined : \"command-group-label\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(listGroupLabelClass, \"px-3\", className)}\n\t{...rest}\n>\n\t<slot />\n</ui-command-group-label>\n"
+    },
+    {
+      "path": "components/ui/command/CommandInput.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport InputGroup from \"@/components/ui/input-group/InputGroup.astro\";\nimport InputGroupAddon from \"@/components/ui/input-group/InputGroupAddon.astro\";\nimport { inputGroupControlClass } from \"@/components/ui/input-group/variants\";\nimport { cn, passwordManagerIgnore } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"input\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n};\n\nconst { class: className, for: htmlFor, ...rest } = Astro.props;\n---\n\n{/* The kit's InputGroup, flush with the panel: no border of its own. What is slotted goes after the input. */}\n<InputGroup class=\"rounded-none border-0 bg-transparent ps-4.5! pe-4.5! mt-1.5\">\n\t<InputGroupAddon>\n\t\t<Icon name=\"search\" />\n\t</InputGroupAddon>\n\t<ui-command-input for={htmlFor} class=\"contents\">\n\t\t<input\n\t\t\tdata-slot=\"command-input\"\n\t\t\t{...passwordManagerIgnore}\n\t\t\tclass={cn(inputGroupControlClass, \"h-full!\", className)}\n\t\t\t{...rest}\n\t\t>\n\t</ui-command-input>\n\t{Astro.slots.has(\"default\") && (\n\t\t<InputGroupAddon align=\"inline-end\">\n\t\t\t<slot />\n\t\t</InputGroupAddon>\n\t)}\n</InputGroup>\n"
+    },
+    {
+      "path": "components/ui/command/CommandItem.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { listItemVariants, listLinkClass } from \"@/lib/ui/popup\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { commandItemClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Reported when the command runs. Must be unique in the list. */\n\tvalue: string;\n\t/** Shown dimmed and skipped by the keyboard. */\n\tdisabled?: boolean;\n\t/** Text to match when the content is not plain text. It is not the accessible name: use aria-label for that. */\n\tlabel?: string;\n\t/** More words that filtering matches, separated by commas. */\n\tkeywords?: string;\n\t/** Keys that run this command, like \"mod+p\". */\n\tshortcut?: string;\n\t/** The page this command opens: the value of a CommandPage. */\n\tpage?: string;\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tdisabled = false,\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-command-item\n\tdata-slot={asChild ? undefined : \"command-item\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tdisabled={disabled || undefined}\n\tclass={listItemVariants({\n\t\tclass: cn(listLinkClass, commandItemClass, className),\n\t})}\n\t{...rest}\n>\n\t<slot />\n</ui-command-item>\n"
+    },
+    {
+      "path": "components/ui/command/CommandItemIcon.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** Flips the icon in right-to-left text. */\n\tmirror?: boolean;\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tmirror,\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-command-item-icon\n\tdata-slot={asChild ? undefined : \"command-item-icon\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tmirror={mirror || undefined}\n\tclass={cn(\"text-muted-foreground [&_svg]:size-4\", className)}\n\t{...rest}\n>\n\t<slot />\n</ui-command-item-icon>\n"
+    },
+    {
+      "path": "components/ui/command/CommandItemText.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-command-item-text\n\tdata-slot={asChild ? undefined : \"command-item-text\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(\"min-w-0 flex-1 truncate\", className)}\n\t{...rest}\n>\n\t<slot />\n</ui-command-item-text>\n"
+    },
+    {
+      "path": "components/ui/command/CommandList.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { listScrollerClass } from \"@/lib/ui/popup\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-command-list\n\tdata-slot={asChild ? undefined : \"command-list\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(listScrollerClass, className)}\n\t{...rest}\n>\n\t<slot />\n</ui-command-list>\n"
+    },
+    {
+      "path": "components/ui/command/CommandPage.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { listStackClass } from \"@/lib/ui/popup\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** The name a command's `page` opens. Leave it out for the first page. */\n\tvalue?: string;\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-command-page\n\tdata-slot={asChild ? undefined : \"command-page\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(listStackClass, className)}\n\t{...rest}\n>\n\t<slot />\n</ui-command-page>\n"
+    },
+    {
+      "path": "components/ui/command/CommandSeparator.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { listSeparatorClass } from \"@/lib/ui/popup\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-command-separator\n\tdata-slot={asChild ? undefined : \"command-separator\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(listSeparatorClass, className)}\n\t{...rest}\n> </ui-command-separator>\n"
+    },
+    {
+      "path": "components/ui/command/CommandShortcut.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-command-shortcut\n\tdata-slot={asChild ? undefined : \"command-shortcut\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(\"tracking-widest\", className)}\n\t{...rest}\n>\n\t<slot />\n</ui-command-shortcut>\n"
+    },
+    {
+      "path": "components/ui/command/CommandStatus.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-command-status\n\tdata-slot={asChild ? undefined : \"command-status\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(\n\t\t\"block px-2.5 py-2 text-xs text-muted-foreground empty:hidden\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</ui-command-status>\n"
+    },
+    {
+      "path": "components/ui/command/command.ts",
+      "content": "import { definePrimitive } from \"@ui-sdk/core\";\nimport { createParts } from \"@ui-sdk/web\";\n\n/** The strip of key hints under a Command's list. */\nconst commandFooter = definePrimitive({\n  name: \"command-footer\",\n  state: () => ({}),\n  api: () => ({}),\n  slots: (slot) => ({ root: slot({}) }),\n});\n\ncreateParts(commandFooter, {\n  root: \"rb-command-footer\",\n});\n"
+    },
+    {
+      "path": "components/ui/command/variants.ts",
+      "content": "/** A command row: a list row with more room. A link inside it is the row, so it takes the same. */\nexport const commandItemClass = \"px-3 py-2 [&>a]:px-3 [&>a]:py-2\";\n\n/** Lines what sits outside the list (the search field, the footer) up with the rows' content. */\nexport const commandInsetClass = \"px-4.5\";\n"
+    }
+  ]
+}

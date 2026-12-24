@@ -119,6 +119,7 @@
   --ui-ring-border: var(--ring);
   --ui-shadow: var(--popup-shadow);
   --ui-radius: var(--radius);
+  /* The fonts, by name only: load them in your layout. font-sans and font-mono read these too. */
   --ui-font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --ui-font-mono:
     "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -183,8 +184,8 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--ui-font-sans);
+  --font-mono: var(--ui-font-mono);
 }
 
 /* Plain `border` / outlines pick up theme tokens */

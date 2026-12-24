@@ -1,0 +1,52 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** The command highlighted at first. Without it, the first one is. */
+	defaultValue?: string;
+	/** The search text when the page loads. */
+	defaultQuery?: string;
+	/** How typing narrows the list. false keeps every command, for results already filtered. Defaults to "fuzzy". */
+	filter?: "fuzzy" | "contains" | "startsWith" | false;
+	/** Whether arrow keys wrap from the last command to the first. Defaults to true. */
+	loop?: boolean;
+	/** Whether a command is highlighted while nothing else is, so Enter runs it. Defaults to true. */
+	autoHighlight?: boolean;
+	/** Whether results are loading or failed, for CommandEmpty and CommandStatus. */
+	status?: "idle" | "loading" | "success" | "error";
+	/** What screen readers hear once an action has been pending for a second. */
+	pendingAnnouncement?: string;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	defaultValue,
+	defaultQuery,
+	filter,
+	loop,
+	autoHighlight,
+	pendingAnnouncement,
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<ui-command
+	data-slot="command"
+	default-value={defaultValue}
+	default-query={defaultQuery}
+	filter={filter === false ? "false" : filter}
+	loop={loop === false ? "false" : loop}
+	auto-highlight={autoHighlight === false ? "false" : autoHighlight}
+	pending-announcement={pendingAnnouncement}
+	class={cn("w-full rounded-md bg-popover text-popover-foreground", className)}
+	{...rest}
+>
+	<slot />
+</ui-command>
+
+<script>
+import "@ui-sdk/web/command";
+</script>

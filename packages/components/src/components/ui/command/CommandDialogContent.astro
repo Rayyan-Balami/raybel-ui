@@ -1,0 +1,25 @@
+---
+import type { ComponentProps } from "astro/types";
+import DialogContent from "@/components/ui/dialog/DialogContent.astro";
+import DialogTitle from "@/components/ui/dialog/DialogTitle.astro";
+import { cn } from "@/lib/ui/utils";
+
+type Props = ComponentProps<typeof DialogContent> & {
+	/** Names the dialog for screen readers. Defaults to "Command menu". */
+	title?: string;
+};
+
+const { title = "Command menu", class: className, ...rest } = Astro.props;
+---
+
+{/* A DialogContent for a Command. It hangs from near the top, so the field stays put as the list changes. */}
+<DialogContent
+	{...rest}
+	class={cn(
+		"mt-[18dvh] mb-auto max-h-[72dvh] w-[min(36rem,calc(100%-2rem))] gap-0 overflow-hidden p-0 [&_ui-command]:rounded-none [&_ui-command]:border-0",
+		className,
+	)}
+>
+	<DialogTitle class="sr-only">{title}</DialogTitle>
+	<slot />
+</DialogContent>

@@ -8,6 +8,34 @@ type CodeBlockOptions = {
   onExpandedChange?: (expanded: boolean) => void;
 };
 
+// Only code that overflows takes focus, so the arrow keys can scroll it. A block can hold
+// several, one per tab, so this is kept on the element and not in the block's state.
+function focusWhenScrolling(el: HTMLElement) {
+  // A tabindex the page wrote is left alone.
+  if (el.hasAttribute("tabindex")) return;
+  const names = ["tabindex", "role", "aria-label"];
+  const reset = () => {
+    for (const name of names) el.removeAttribute(name);
+  };
+  const watch = new ResizeObserver(() => {
+    const scrolls =
+      el.scrollWidth > el.clientWidth + 1 ||
+      // Collapsed code hides what is below, and keys cannot scroll to it.
+      (el.scrollHeight > el.clientHeight + 1 &&
+        getComputedStyle(el).overflowY !== "hidden");
+    if (!scrolls) return reset();
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("role", "region");
+    el.setAttribute("aria-label", "Scrollable code");
+  });
+  watch.observe(el);
+  if (el.firstElementChild) watch.observe(el.firstElementChild);
+  return () => {
+    watch.disconnect();
+    reset();
+  };
+}
+
 /** A block of code with Show more and Show less for `collapsible` content. */
 const codeBlock = definePrimitive({
   name: "code-block",
@@ -48,7 +76,8 @@ const codeBlock = definePrimitive({
         id: part.props.collapsible ? `${part.id}-content` : undefined,
       }),
       bind: (el, part) => {
-        if (!part.props.collapsible) return;
+        const stopFocus = focusWhenScrolling(el);
+        if (!part.props.collapsible) return stopFocus;
         // It has no height yet inside a closed tab or <details>.
         const measure = () => {
           if (part.store.get().expanded) return;
@@ -71,6 +100,7 @@ const codeBlock = definePrimitive({
         return () => {
           fit.disconnect();
           stop();
+          stopFocus?.();
         };
       },
     }),

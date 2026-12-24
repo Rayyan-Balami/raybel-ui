@@ -1,8 +1,11 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import { type ListItemVariant, listItemVariants } from "@/lib/ui/popup";
+import {
+	type ListItemVariant,
+	listItemVariants,
+	listLinkClass,
+} from "@/lib/ui/popup";
 import { cn } from "@/lib/ui/utils";
-import { menuItemClass } from "./variants";
 
 type Props = HTMLAttributes<"div"> & {
 	/** Names the root when this part sits outside it. */
@@ -47,7 +50,7 @@ const {
 			: undefined}
 	class={listItemVariants({
 		variant,
-		class: cn(menuItemClass, className),
+		class: cn(listLinkClass, className),
 	})}
 	{...rest}
 >
