@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { listScrollerClass } from "@/lib/ui/popup";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const { class: className, asChild, ...rest } = Astro.props;
+---
+
+<ui-combobox-list
+	data-slot={asChild ? undefined : "combobox-list"}
+	class={cn(listScrollerClass, className)}
+	as-child={asChild || undefined}
+	{...rest}
+>
+	<slot />
+</ui-combobox-list>

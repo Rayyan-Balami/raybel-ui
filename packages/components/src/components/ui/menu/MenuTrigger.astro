@@ -1,0 +1,56 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type {
+	ButtonSize,
+	ButtonVariant,
+} from "@/components/ui/button/variants";
+import { buttonVariants } from "@/components/ui/button/variants";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"button"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Visual style. Defaults to "secondary". */
+	variant?: ButtonVariant;
+	/** Height and padding. Defaults to "default". */
+	size?: ButtonSize;
+	/** Accessible name for a trigger that shows only an icon. */
+	"aria-label"?: string;
+	/** Stop the trigger from opening or closing anything. */
+	disabled?: boolean;
+	/** Keep it in the tab order while disabled, so it can hold focus or show a tooltip. */
+	focusableWhenDisabled?: boolean;
+	/** Keys that press the trigger, such as "mod+k". */
+	shortcut?: string;
+};
+
+const {
+	variant = "secondary",
+	size,
+	"aria-label": ariaLabel,
+	class: className,
+	type = "button",
+	disabled = false,
+	focusableWhenDisabled,
+	shortcut,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-menu-trigger
+	for={htmlFor}
+	class="contents"
+	disabled={disabled || undefined}
+	focusable-when-disabled={focusableWhenDisabled || undefined}
+	shortcut={shortcut}
+>
+	<button
+		type={type}
+		aria-label={ariaLabel}
+		class={cn(buttonVariants({ variant, size }), className)}
+		{...rest}
+	>
+		<slot />
+	</button>
+</ui-menu-trigger>

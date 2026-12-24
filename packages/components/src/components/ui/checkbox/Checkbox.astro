@@ -1,0 +1,83 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import CheckboxIndicator from "./CheckboxIndicator.astro";
+
+type Props = Omit<
+	HTMLAttributes<"input">,
+	"class" | "type" | "checked" | "readonly"
+> & {
+	/** Checked when the page loads. "indeterminate" starts in the mixed state. */
+	defaultChecked?: boolean | "indeterminate";
+	/** Checks or unchecks every checkbox in the surrounding CheckboxGroup. */
+	parent?: boolean;
+	/** Focusable and sent with the form, but cannot be changed. */
+	readOnly?: boolean;
+	/** Classes for the checkbox. */
+	class?: string;
+	/** Whether it is on. Set it to control the checkbox. */
+	checked?: boolean | "indeterminate";
+	/** Turn the checkbox off: it cannot be used and is not sent with the form. */
+	disabled?: boolean;
+	/** A value must be chosen before the form can be sent. */
+	required?: boolean;
+	/** Name the value is sent under with the form. */
+	name?: string;
+	/** What it sends while checked. */
+	value?: string;
+	/** Id of a form elsewhere on the page that this checkbox belongs to. */
+	form?: string;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	defaultChecked = false,
+	parent = false,
+	readOnly = false,
+	class: className,
+	checked,
+	disabled,
+	required,
+	debug,
+	...rest
+} = Astro.props;
+const checkedAttr =
+	defaultChecked === "indeterminate"
+		? "indeterminate"
+		: defaultChecked
+			? ""
+			: undefined;
+// The state as the script will write it, so the first paint is already right.
+const state = checked ?? defaultChecked;
+---
+
+<ui-checkbox
+	data-slot="checkbox"
+	default-checked={checkedAttr}
+	data-checked={state === true || undefined}
+	data-unchecked={state === false || undefined}
+	data-indeterminate={state === "indeterminate" || undefined}
+	data-disabled={disabled || undefined}
+	parent={parent || undefined}
+	read-only={readOnly || undefined}
+	class={cn(
+		// Fixed: following --radius would turn a box this small into a circle.
+		"rounded-[5px]",
+		"not-data-disabled:not-data-checked:not-data-indeterminate:not-aria-invalid:hover:border-border-hover",
+		className,
+	)}
+	checked={checked === false ? "false" : checked}
+	disabled={disabled || undefined}
+	required={required || undefined}
+	debug={debug}
+	{...rest}
+>
+	<slot>
+		<CheckboxIndicator />
+	</slot>
+</ui-checkbox>
+
+<script>
+import "@ui-sdk/web/checkbox";
+</script>

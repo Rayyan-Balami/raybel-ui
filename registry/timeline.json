@@ -1,0 +1,40 @@
+{
+  "name": "timeline",
+  "registryDependencies": [
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/timeline/Timeline.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Direction of the events and their arrow keys. Defaults to \"vertical\". */\n\torientation?: \"vertical\" | \"horizontal\";\n\t/** Wrap arrow keys from the last event to the first. */\n\tloop?: boolean;\n\t/** Makes the events a feed of articles that loads more as people scroll. */\n\tfeed?: boolean;\n\t/** A feed is loading or changing events. */\n\tbusy?: boolean;\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\torientation = \"vertical\",\n\tloop,\n\tfeed,\n\tbusy,\n\tdebug,\n\tclass: className,\n\t...rest\n} = Astro.props;\n---\n\n<ui-timeline\n\tdata-slot=\"timeline\"\n\torientation={orientation}\n\tdata-orientation={orientation}\n\tloop={loop === false ? \"false\" : loop}\n\tfeed={feed}\n\tbusy={busy}\n\tdebug={debug}\n\tclass={cn(\n\t\t\"group/timeline flex min-w-0 flex-col text-sm data-[orientation=horizontal]:flex-row\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</ui-timeline>\n\n<script>\nimport \"@ui-sdk/web/timeline\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/timeline/TimelineConnector.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<ui-timeline-connector\n\tdata-slot=\"timeline-connector\"\n\tclass={cn(\n\t\t\"absolute start-3.5 top-8 bottom-1 col-start-1! block w-px bg-border data-complete:bg-foreground\",\n\t\t\"group-data-[orientation=horizontal]/timeline:start-8 group-data-[orientation=horizontal]/timeline:end-1 group-data-[orientation=horizontal]/timeline:top-3.5 group-data-[orientation=horizontal]/timeline:bottom-auto group-data-[orientation=horizontal]/timeline:h-px group-data-[orientation=horizontal]/timeline:w-auto\",\n\t\t// The SDK marks the last event only once it is defined, so CSS finds it.\n\t\t\"in-[ui-timeline-item:last-child]:hidden\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</ui-timeline-connector>\n"
+    },
+    {
+      "path": "components/ui/timeline/TimelineDescription.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<ui-timeline-description\n\tdata-slot=\"timeline-description\"\n\tclass={cn(\"block text-muted-foreground\", className)}\n\t{...rest}\n>\n\t<slot />\n</ui-timeline-description>\n"
+    },
+    {
+      "path": "components/ui/timeline/TimelineItem.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the event for the controller's `focus()`. */\n\tvalue?: string;\n\t/** Where the event stands in a process. */\n\tstatus?: \"complete\" | \"current\" | \"upcoming\";\n};\n\nconst { value, status, class: className, ...rest } = Astro.props;\n---\n\n{/* The first column is the line. Everything but the marker and connector goes beside it. */}\n<ui-timeline-item\n\tdata-slot=\"timeline-item\"\n\tvalue={value}\n\tstatus={status}\n\tclass={cn(\n\t\t\"relative grid min-w-0 grid-cols-[1.75rem_minmax(0,1fr)] content-start gap-x-3 pb-6 outline-none *:col-start-2 last:pb-0 focus-visible:[&>ui-timeline-marker]:ring-2 focus-visible:[&>ui-timeline-marker]:ring-ring\",\n\t\t\"group-data-[orientation=horizontal]/timeline:flex-1 group-data-[orientation=horizontal]/timeline:pe-4 group-data-[orientation=horizontal]/timeline:pb-0 group-data-[orientation=horizontal]/timeline:grid-cols-1 group-data-[orientation=horizontal]/timeline:*:col-start-1\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</ui-timeline-item>\n"
+    },
+    {
+      "path": "components/ui/timeline/TimelineMarker.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<ui-timeline-marker\n\tdata-slot=\"timeline-marker\"\n\tclass={cn(\n\t\t\"col-start-1! row-start-1 flex size-7 items-center justify-center rounded-full corner-round border border-transparent bg-muted text-xs font-medium text-foreground [&_svg]:size-3.5\",\n\t\t\"data-complete:bg-primary data-complete:text-primary-foreground data-current:border-foreground data-upcoming:text-muted-foreground\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</ui-timeline-marker>\n"
+    },
+    {
+      "path": "components/ui/timeline/TimelineTime.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<ui-timeline-time\n\tclass={cn(\"block text-xs text-muted-foreground\", className)}\n\t{...rest}\n>\n\t<slot />\n</ui-timeline-time>\n"
+    },
+    {
+      "path": "components/ui/timeline/TimelineTitle.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Binds the part to its first child, such as a heading. */\n\tasChild?: boolean;\n};\n\nconst { asChild, class: className, ...rest } = Astro.props;\n---\n\n<ui-timeline-title\n\tdata-slot={asChild ? undefined : \"timeline-title\"}\n\tas-child={asChild || undefined}\n\tclass={cn(\n\t\t\"flex min-h-7 min-w-0 flex-col justify-center font-medium group-data-[orientation=horizontal]/timeline:mt-2\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</ui-timeline-title>\n"
+    }
+  ]
+}

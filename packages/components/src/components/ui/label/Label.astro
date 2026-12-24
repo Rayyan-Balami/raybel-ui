@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"label"> & {
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const { class: className, for: htmlFor, debug, ...rest } = Astro.props;
+---
+
+<ui-label
+	data-slot="label"
+	for={htmlFor}
+	class={cn(
+		"text-sm font-medium text-foreground",
+		"peer-disabled:cursor-default peer-disabled:opacity-40",
+		className,
+	)}
+	debug={debug}
+	{...rest}
+>
+	<slot />
+</ui-label>
+
+<script>
+import "@ui-sdk/web/label";
+</script>

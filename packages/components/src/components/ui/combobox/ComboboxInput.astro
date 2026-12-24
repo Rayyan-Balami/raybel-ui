@@ -1,0 +1,56 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import {
+	type FieldSize,
+	fieldControlClass,
+	fieldFocusClass,
+	fieldSizeClass,
+} from "@/components/ui/field/variants";
+import { inputGroupControlClass } from "@/components/ui/input-group/variants";
+import { cn } from "@/lib/ui/utils";
+import { comboboxPanelInputVariants } from "./variants";
+
+/** Where the input sits. */
+export type ComboboxInputVariant = "default" | "panel" | "grouped";
+
+type Props = Omit<HTMLAttributes<"input">, "class" | "size"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/**
+	 * "default": a bordered field. "panel": the search row inside ComboboxContent.
+	 * "grouped": the input inside an InputGroup.
+	 */
+	variant?: ComboboxInputVariant;
+	/** Height and padding of the field. Defaults to "default". */
+	size?: FieldSize;
+	/** Classes for the outer input. Every other attribute goes on the native control. */
+	class?: string;
+};
+
+const {
+	placeholder,
+	"aria-label": ariaLabel,
+	variant = "default",
+	size = "default",
+	class: className,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-combobox-input for={htmlFor} class="contents">
+	<input
+		// A search row has no label of its own; a field is named by its label.
+		aria-label={ariaLabel ?? (variant === "panel" ? placeholder : undefined)}
+		placeholder={placeholder}
+		class={cn(
+			variant === "panel"
+				? comboboxPanelInputVariants({ size })
+				: variant === "grouped"
+					? inputGroupControlClass
+					: [fieldControlClass, fieldFocusClass, fieldSizeClass[size]],
+			className,
+		)}
+		{...rest}
+	>
+</ui-combobox-input>

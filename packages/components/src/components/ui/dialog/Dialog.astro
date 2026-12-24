@@ -1,0 +1,59 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Open when the page loads. */
+	defaultOpen?: boolean;
+	/** Whether Escape, an outside press and Back can close the dialog. Defaults to true. */
+	dismissible?: boolean;
+	/** Close when pressing outside. Defaults to true. */
+	closeOnOutsidePress?: boolean;
+	/** CSS selector of the element to render the dialog into, instead of in place. */
+	container?: string;
+	/** Whether the dialog is open. Set it to control the dialog. */
+	open?: boolean;
+	/** CSS selector of elements that stay usable while the dialog makes the page inert. */
+	persistentElements?: string;
+	/** What screen readers hear once an action has been pending for a second. */
+	pendingAnnouncement?: string;
+	/** true (default) makes the page inert. "trap-focus" traps focus and leaves the page usable. */
+	modal?: boolean | "trap-focus";
+	/** "sheet" slides it up from the bottom of the screen, and "auto" does that on small touch screens. */
+	presentation?: "dialog" | "sheet" | "auto";
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	defaultOpen = false,
+	dismissible = true,
+	closeOnOutsidePress = true,
+	class: className,
+	open,
+	persistentElements,
+	pendingAnnouncement,
+	modal,
+	debug,
+	...rest
+} = Astro.props;
+---
+
+<ui-dialog
+	default-open={defaultOpen || undefined}
+	dismissible={dismissible ? undefined : "false"}
+	close-on-outside-press={closeOnOutsidePress ? undefined : "false"}
+	class={cn("contents", className)}
+	open={open === false ? "false" : open}
+	persistent-elements={persistentElements}
+	pending-announcement={pendingAnnouncement}
+	modal={modal === false ? "false" : modal}
+	debug={debug}
+	{...rest}
+>
+	<slot />
+</ui-dialog>
+
+<script>
+import "@ui-sdk/web/dialog";
+</script>

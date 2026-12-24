@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Names the event for the controller's `focus()`. */
+	value?: string;
+	/** Where the event stands in a process. */
+	status?: "complete" | "current" | "upcoming";
+};
+
+const { value, status, class: className, ...rest } = Astro.props;
+---
+
+{/* The first column is the line. Everything but the marker and connector goes beside it. */}
+<ui-timeline-item
+	data-slot="timeline-item"
+	value={value}
+	status={status}
+	class={cn(
+		"relative grid min-w-0 grid-cols-[1.75rem_minmax(0,1fr)] content-start gap-x-3 pb-6 outline-none *:col-start-2 last:pb-0 focus-visible:[&>ui-timeline-marker]:ring-2 focus-visible:[&>ui-timeline-marker]:ring-ring",
+		"group-data-[orientation=horizontal]/timeline:flex-1 group-data-[orientation=horizontal]/timeline:pe-4 group-data-[orientation=horizontal]/timeline:pb-0 group-data-[orientation=horizontal]/timeline:grid-cols-1 group-data-[orientation=horizontal]/timeline:*:col-start-1",
+		className,
+	)}
+	{...rest}
+>
+	<slot />
+</ui-timeline-item>

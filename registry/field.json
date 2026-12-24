@@ -1,0 +1,43 @@
+{
+  "name": "field",
+  "registryDependencies": [
+    "theme"
+  ],
+  "dependencies": {
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/field/Field.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Marks the field invalid and shows its error. */\n\tinvalid?: boolean;\n\t/** Disables the control inside the field. */\n\tdisabled?: boolean;\n\t/** Name the value is sent under with the form. */\n\tname?: string;\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\tinvalid = false,\n\tdisabled = false,\n\tclass: className,\n\tdebug,\n\t...rest\n} = Astro.props;\n---\n\n<ui-field\n\tdata-slot=\"field\"\n\tinvalid={invalid || undefined}\n\tdisabled={disabled || undefined}\n\tclass={className}\n\tdebug={debug}\n\t{...rest}\n>\n\t<slot />\n</ui-field>\n\n<script>\nimport \"@ui-sdk/web/field\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/field/FieldDescription.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"p\"> & {\n\t/** Names the field when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the description to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-field-description\n\tdata-slot={asChild ? undefined : \"field-description\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={className}\n\t{...rest}\n>\n\t<slot />\n</ui-field-description>\n\n<script>\nimport \"@ui-sdk/web/field\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/field/FieldError.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"p\"> & {\n\t/** Which validation problem this error is for. \"true\" is an error from your own code. */\n\tmatch?: string | boolean;\n\t/** Names the field when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the error to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tmatch,\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-field-error\n\tdata-slot={asChild ? undefined : \"field-error\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tmatch={match === true ? \"true\" : match === false ? undefined : match}\n\thidden={match !== true}\n\tclass={className}\n\t{...rest}\n>\n\t<slot />\n</ui-field-error>\n\n<script>\nimport \"@ui-sdk/web/field\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/field/FieldGroup.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the field when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the group to its first child. */\n\tasChild?: boolean;\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\tdebug,\n\t...rest\n} = Astro.props;\n---\n\n<ui-field-group\n\tdata-slot={asChild ? undefined : \"field-group\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={className}\n\tdebug={debug}\n\t{...rest}\n>\n\t<slot />\n</ui-field-group>\n\n<script>\nimport \"@ui-sdk/web/field\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/field/FieldLabel.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"label\"> & {\n\t/** Names the field when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the label to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-field-label\n\tdata-slot={asChild ? undefined : \"field-label\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={className}\n\t{...rest}\n>\n\t<slot />\n</ui-field-label>\n\n<script>\nimport \"@ui-sdk/web/field\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/field/FieldLegend.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"legend\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n};\n\nconst { class: className, for: htmlFor, ...rest } = Astro.props;\n---\n\n{/* Native legend keeps the fieldset named before scripts run; ui-field-legend binds to it. */}\n<ui-field-legend for={htmlFor} as-child>\n\t<legend data-slot=\"field-legend\" class={className} {...rest}>\n\t\t<slot />\n\t</legend>\n</ui-field-legend>\n\n<script>\nimport \"@ui-sdk/web/field\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/field/FieldSet.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"fieldset\"> & {\n\t/** Disables every field in the set. */\n\tdisabled?: boolean;\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\tdisabled = false,\n\tdebug = false,\n\tclass: className,\n\t...rest\n} = Astro.props;\n---\n\n<ui-field-set debug={debug || undefined} disabled={disabled || undefined}>\n\t<fieldset\n\t\tdata-slot=\"field-set\"\n\t\tdisabled={disabled}\n\t\tclass={className}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</fieldset>\n</ui-field-set>\n\n<script>\nimport \"@ui-sdk/web/field\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/field/variants.ts",
+      "content": "/** Height and text size shared by every form field. */\nexport type FieldSize = \"xs\" | \"sm\" | \"default\" | \"lg\";\n\n/** Height and padding for Input-sized fields. */\nexport const fieldSizeClass: Record<FieldSize, string> = {\n  xs: \"h-7 px-2 text-xs\",\n  sm: \"h-8 px-2.5 text-sm\",\n  default: \"h-9 px-3 text-sm\",\n  lg: \"h-10 px-4 text-base\",\n};\n\n/** Min height and padding for Textarea. */\nexport const fieldAreaSizeClass: Record<FieldSize, string> = {\n  xs: \"min-h-16 px-2 py-1 text-xs\",\n  sm: \"min-h-20 px-2.5 py-1.5 text-sm\",\n  default: \"min-h-24 px-3 py-2 text-sm\",\n  lg: \"min-h-32 px-4 py-3 text-base\",\n};\n\n/** Shared chrome for Input and Textarea. Size classes stay on the control. */\nexport const fieldControlClass =\n  \"w-full rounded-md border border-input bg-card text-foreground placeholder:text-muted-foreground \" +\n  \"transition-colors duration-(--duration-ui) ease-[var(--ease-in)] not-disabled:not-focus:not-aria-invalid:not-user-invalid:hover:border-border-hover motion-reduce:transition-none \" +\n  \"outline-none \" +\n  \"aria-invalid:border-destructive user-invalid:border-destructive disabled:cursor-default disabled:opacity-40\";\n\n/** Inputs keep a strong border for as long as they are focused. */\nexport const fieldFocusClass = \"focus:border-border-strong\";\n"
+    }
+  ]
+}

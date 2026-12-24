@@ -1,0 +1,97 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "@/components/ui/icon/Icon.astro";
+import {
+	type ButtonSize,
+	type ButtonVariant,
+	buttonVariants,
+} from "./variants";
+
+type Props = (HTMLAttributes<"button"> | HTMLAttributes<"a">) & {
+	/** Visual style. Defaults to "default". */
+	variant?: ButtonVariant;
+	/** Height and padding. Defaults to "default". */
+	size?: ButtonSize;
+	/** Renders the button as a link to this URL. */
+	href?: string;
+	/** Turns the control off. Put this on ui-button so it can stay focusable. */
+	disabled?: boolean;
+	/** Keep it in the tab order while disabled, so it can hold focus or show a tooltip. */
+	focusableWhenDisabled?: boolean;
+	/** What screen readers hear once an action has been pending for a second. */
+	pendingAnnouncement?: string;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	variant = "default",
+	size = "default",
+	href,
+	disabled = false,
+	focusableWhenDisabled = false,
+	pendingAnnouncement,
+	debug = false,
+	class: className,
+	...rest
+} = Astro.props;
+const classes = buttonVariants({
+	variant,
+	size,
+	class: className ?? undefined,
+});
+const { type, id, ...buttonRest } = rest as HTMLAttributes<"button">;
+const {
+	id: _anchorId,
+	type: _anchorType,
+	...anchorRest
+} = rest as HTMLAttributes<"a"> & { type?: string };
+---
+
+<ui-button
+	disabled={disabled || undefined}
+	focusable-when-disabled={focusableWhenDisabled || undefined}
+	pending-announcement={pendingAnnouncement}
+	debug={debug || undefined}
+	class="contents"
+>
+	{href ? (
+		<a
+			id={id}
+			href={disabled ? undefined : href}
+			aria-disabled={disabled || undefined}
+			data-disabled={disabled || undefined}
+			class={classes}
+			{...anchorRest}
+		>
+			<span class="inline-flex items-center justify-[inherit] gap-[inherit] in-data-pending:opacity-0">
+				<slot />
+			</span>
+			<span class="absolute inset-0 hidden items-center justify-center in-data-pending:flex">
+				<Icon name="spinner" class="animate-spin motion-reduce:animate-none" />
+			</span>
+		</a>
+	) : (
+		<button
+			id={id}
+			type={type ?? "button"}
+			class={classes}
+			// Off before the script runs, too.
+			disabled={(disabled && !focusableWhenDisabled) || undefined}
+			aria-disabled={(disabled && focusableWhenDisabled) || undefined}
+			data-disabled={disabled || undefined}
+			{...buttonRest}
+		>
+			<span class="inline-flex items-center justify-[inherit] gap-[inherit] in-data-pending:opacity-0">
+				<slot />
+			</span>
+			<span class="absolute inset-0 hidden items-center justify-center in-data-pending:flex">
+				<Icon name="spinner" class="animate-spin motion-reduce:animate-none" />
+			</span>
+		</button>
+	)}
+</ui-button>
+
+<script>
+import "@ui-sdk/web/button";
+</script>

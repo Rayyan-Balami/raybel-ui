@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+{/* In a header it sits at the end. Without one it floats over the code. */}
+<div
+	data-slot="code-block-actions"
+	class={cn(
+		"absolute end-3 top-2.5 z-10 flex items-center gap-1 rounded-md bg-inherit in-data-[slot=code-block-header]:static in-data-[slot=code-block-header]:ms-auto",
+		className,
+	)}
+	{...rest}
+>
+	<slot />
+</div>

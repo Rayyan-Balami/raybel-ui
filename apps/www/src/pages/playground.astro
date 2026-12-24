@@ -1,0 +1,2657 @@
+---
+import Accordion from "@/components/ui/accordion/Accordion.astro";
+import AccordionHeader from "@/components/ui/accordion/AccordionHeader.astro";
+import AccordionItem from "@/components/ui/accordion/AccordionItem.astro";
+import AccordionPanel from "@/components/ui/accordion/AccordionPanel.astro";
+import AccordionTrigger from "@/components/ui/accordion/AccordionTrigger.astro";
+import Avatar from "@/components/ui/avatar/Avatar.astro";
+import AvatarBadge from "@/components/ui/avatar/AvatarBadge.astro";
+import AvatarFallback from "@/components/ui/avatar/AvatarFallback.astro";
+import AvatarGroup from "@/components/ui/avatar/AvatarGroup.astro";
+import AvatarGroupCount from "@/components/ui/avatar/AvatarGroupCount.astro";
+import AvatarImage from "@/components/ui/avatar/AvatarImage.astro";
+import BrowserFrame from "@/components/ui/browser-frame/BrowserFrame.astro";
+import Button from "@/components/ui/button/Button.astro";
+import { buttonVariants } from "@/components/ui/button/variants";
+import Checkbox from "@/components/ui/checkbox/Checkbox.astro";
+import CheckboxGroup from "@/components/ui/checkbox/CheckboxGroup.astro";
+import CheckboxIndicator from "@/components/ui/checkbox/CheckboxIndicator.astro";
+import Combobox from "@/components/ui/combobox/Combobox.astro";
+import ComboboxClear from "@/components/ui/combobox/ComboboxClear.astro";
+import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
+import ComboboxEmpty from "@/components/ui/combobox/ComboboxEmpty.astro";
+import ComboboxGroup from "@/components/ui/combobox/ComboboxGroup.astro";
+import ComboboxGroupLabel from "@/components/ui/combobox/ComboboxGroupLabel.astro";
+import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
+import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
+import ComboboxSeparator from "@/components/ui/combobox/ComboboxSeparator.astro";
+import ComboboxTrigger from "@/components/ui/combobox/ComboboxTrigger.astro";
+import DatePicker from "@/components/ui/date-picker/DatePicker.astro";
+import DatePickerContent from "@/components/ui/date-picker/DatePickerContent.astro";
+import DatePickerPresets from "@/components/ui/date-picker/DatePickerPresets.astro";
+import DatePickerTrigger from "@/components/ui/date-picker/DatePickerTrigger.astro";
+import Dialog from "@/components/ui/dialog/Dialog.astro";
+import DialogBackdrop from "@/components/ui/dialog/DialogBackdrop.astro";
+import DialogClose from "@/components/ui/dialog/DialogClose.astro";
+import DialogContent from "@/components/ui/dialog/DialogContent.astro";
+import DialogDescription from "@/components/ui/dialog/DialogDescription.astro";
+import DialogTitle from "@/components/ui/dialog/DialogTitle.astro";
+import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
+import Field from "@/components/ui/field/Field.astro";
+import FieldDescription from "@/components/ui/field/FieldDescription.astro";
+import FieldError from "@/components/ui/field/FieldError.astro";
+import FieldGroup from "@/components/ui/field/FieldGroup.astro";
+import FieldLabel from "@/components/ui/field/FieldLabel.astro";
+import FieldLegend from "@/components/ui/field/FieldLegend.astro";
+import FieldSet from "@/components/ui/field/FieldSet.astro";
+import Heatmap from "@/components/ui/heatmap/Heatmap.astro";
+import HeatmapLegend from "@/components/ui/heatmap/HeatmapLegend.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import Image from "@/components/ui/image/Image.astro";
+import Input from "@/components/ui/input/Input.astro";
+import InputClear from "@/components/ui/input/InputClear.astro";
+import InputGroup from "@/components/ui/input-group/InputGroup.astro";
+import InputGroupAddon from "@/components/ui/input-group/InputGroupAddon.astro";
+import InputGroupButton from "@/components/ui/input-group/InputGroupButton.astro";
+import InputGroupInput from "@/components/ui/input-group/InputGroupInput.astro";
+import InputGroupText from "@/components/ui/input-group/InputGroupText.astro";
+import InputGroupTextarea from "@/components/ui/input-group/InputGroupTextarea.astro";
+import { inputGroupIconSize } from "@/components/ui/input-group/variants";
+import Kbd from "@/components/ui/kbd/Kbd.astro";
+import KbdGroup from "@/components/ui/kbd/KbdGroup.astro";
+import Label from "@/components/ui/label/Label.astro";
+import Lightbox from "@/components/ui/lightbox/Lightbox.astro";
+import LightboxTrigger from "@/components/ui/lightbox/LightboxTrigger.astro";
+import Menu from "@/components/ui/menu/Menu.astro";
+import MenuCheckboxItem from "@/components/ui/menu/MenuCheckboxItem.astro";
+import MenuContent from "@/components/ui/menu/MenuContent.astro";
+import MenuGroup from "@/components/ui/menu/MenuGroup.astro";
+import MenuGroupLabel from "@/components/ui/menu/MenuGroupLabel.astro";
+import MenuItem from "@/components/ui/menu/MenuItem.astro";
+import MenuRadioGroup from "@/components/ui/menu/MenuRadioGroup.astro";
+import MenuRadioItem from "@/components/ui/menu/MenuRadioItem.astro";
+import MenuSeparator from "@/components/ui/menu/MenuSeparator.astro";
+import MenuSub from "@/components/ui/menu/MenuSub.astro";
+import MenuSubContent from "@/components/ui/menu/MenuSubContent.astro";
+import MenuSubTrigger from "@/components/ui/menu/MenuSubTrigger.astro";
+import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
+import PanelButton from "@/components/ui/panel-button/PanelButton.astro";
+import Popover from "@/components/ui/popover/Popover.astro";
+import PopoverClose from "@/components/ui/popover/PopoverClose.astro";
+import PopoverContent from "@/components/ui/popover/PopoverContent.astro";
+import PopoverDescription from "@/components/ui/popover/PopoverDescription.astro";
+import PopoverTitle from "@/components/ui/popover/PopoverTitle.astro";
+import PopoverTrigger from "@/components/ui/popover/PopoverTrigger.astro";
+import RadioGroup from "@/components/ui/radio-group/RadioGroup.astro";
+import RadioGroupItem from "@/components/ui/radio-group/RadioGroupItem.astro";
+import Select from "@/components/ui/select/Select.astro";
+import SelectContent from "@/components/ui/select/SelectContent.astro";
+import SelectItem from "@/components/ui/select/SelectItem.astro";
+import SelectList from "@/components/ui/select/SelectList.astro";
+import SelectTrigger from "@/components/ui/select/SelectTrigger.astro";
+import SelectValue from "@/components/ui/select/SelectValue.astro";
+import Separator from "@/components/ui/separator/Separator.astro";
+import Switch from "@/components/ui/switch/Switch.astro";
+import SwitchThumb from "@/components/ui/switch/SwitchThumb.astro";
+import Tabs from "@/components/ui/tabs/Tabs.astro";
+import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
+import TabsList from "@/components/ui/tabs/TabsList.astro";
+import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
+import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+import Textarea from "@/components/ui/textarea/Textarea.astro";
+import ThemeToggle from "@/components/ui/theme-toggle/ThemeToggle.astro";
+import Timeline from "@/components/ui/timeline/Timeline.astro";
+import TimelineConnector from "@/components/ui/timeline/TimelineConnector.astro";
+import TimelineDescription from "@/components/ui/timeline/TimelineDescription.astro";
+import TimelineItem from "@/components/ui/timeline/TimelineItem.astro";
+import TimelineMarker from "@/components/ui/timeline/TimelineMarker.astro";
+import TimelineTime from "@/components/ui/timeline/TimelineTime.astro";
+import TimelineTitle from "@/components/ui/timeline/TimelineTitle.astro";
+import Tooltip from "@/components/ui/tooltip/Tooltip.astro";
+import TooltipContent from "@/components/ui/tooltip/TooltipContent.astro";
+import TooltipTrigger from "@/components/ui/tooltip/TooltipTrigger.astro";
+import Layout from "../layouts/Layout.astro";
+
+const activity = Array.from({ length: 52 * 7 }, (_, i) => {
+	const day = i % 7;
+	const week = Math.floor(i / 7);
+	return (day > 0 && day < 6 ? 1 : 0) + ((week * 3 + day) % 7);
+});
+const heatmapValues = activity.map((value, i) => ({
+	value,
+	label: `${value} ${value === 1 ? "commit" : "commits"} on day ${i + 1}`,
+}));
+const triggerVariants = [
+	["default", "Default"],
+	["secondary", "Secondary"],
+	["secondary-outline", "Secondary outline"],
+	["outline", "Outline"],
+	["card", "Card"],
+	["link", "Link"],
+	["ghost", "Ghost"],
+	["ghost-strong", "Ghost strong"],
+	["destructive", "Destructive"],
+] as const;
+const selectSizes = [
+	["xs", "XS"],
+	["sm", "Small"],
+	["default", "Default"],
+	["lg", "Large"],
+] as const;
+
+const nav = [
+	{ name: "Actions", items: [{ id: "button", label: "Button" }] },
+	{
+		name: "Forms",
+		items: [
+			{ id: "field", label: "Field" },
+			{ id: "input", label: "Input" },
+			{ id: "textarea", label: "Textarea" },
+			{ id: "select", label: "Select" },
+			{ id: "combobox", label: "Combobox" },
+			{ id: "checkbox", label: "Checkbox" },
+			{ id: "radio-group", label: "Radio group" },
+			{ id: "switch", label: "Switch" },
+			{ id: "date-picker", label: "Date picker" },
+		],
+	},
+	{
+		name: "Display",
+		items: [
+			{ id: "avatar", label: "Avatar" },
+			{ id: "image", label: "Image" },
+			{ id: "browser-frame", label: "Browser frame" },
+			{ id: "lightbox", label: "Lightbox" },
+			{ id: "kbd", label: "Kbd" },
+			{ id: "separator", label: "Separator" },
+			{ id: "heatmap", label: "Heatmap" },
+		],
+	},
+	{
+		name: "Navigation",
+		items: [
+			{ id: "tabs", label: "Tabs" },
+			{ id: "accordion", label: "Accordion" },
+		],
+	},
+	{
+		name: "Overlays",
+		items: [
+			{ id: "menu", label: "Menu" },
+			{ id: "popover", label: "Popover" },
+			{ id: "dialog", label: "Dialog" },
+			{ id: "tooltip", label: "Tooltip" },
+		],
+	},
+	{ name: "Feedback", items: [{ id: "toast", label: "Toast" }] },
+	{
+		name: "Surfaces and status",
+		items: [
+			{ id: "card", label: "Card" },
+			{ id: "badge", label: "Badge" },
+			{ id: "alert", label: "Alert" },
+			{ id: "table", label: "Table" },
+			{ id: "loading", label: "Skeleton and Spinner" },
+			{ id: "empty", label: "Empty" },
+			{ id: "button-group", label: "Button group" },
+			{ id: "code", label: "Code block and Copy button" },
+			{ id: "theme-toggle", label: "Theme toggle" },
+		],
+	},
+];
+
+import Alert from "@/components/ui/alert/Alert.astro";
+import AlertAction from "@/components/ui/alert/AlertAction.astro";
+import AlertDescription from "@/components/ui/alert/AlertDescription.astro";
+import AlertTitle from "@/components/ui/alert/AlertTitle.astro";
+import Badge from "@/components/ui/badge/Badge.astro";
+import ButtonGroup from "@/components/ui/button-group/ButtonGroup.astro";
+import ButtonGroupSeparator from "@/components/ui/button-group/ButtonGroupSeparator.astro";
+import ButtonGroupText from "@/components/ui/button-group/ButtonGroupText.astro";
+import Card from "@/components/ui/card/Card.astro";
+import CardAction from "@/components/ui/card/CardAction.astro";
+import CardContent from "@/components/ui/card/CardContent.astro";
+import CardDescription from "@/components/ui/card/CardDescription.astro";
+import CardFooter from "@/components/ui/card/CardFooter.astro";
+import CardHeader from "@/components/ui/card/CardHeader.astro";
+import CardTitle from "@/components/ui/card/CardTitle.astro";
+import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
+import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro";
+import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
+import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
+import CodeBlockExpand from "@/components/ui/code-block/CodeBlockExpand.astro";
+import CodeBlockFooter from "@/components/ui/code-block/CodeBlockFooter.astro";
+import CodeBlockHeader from "@/components/ui/code-block/CodeBlockHeader.astro";
+import CodeBlockLine from "@/components/ui/code-block/CodeBlockLine.astro";
+import CodeBlockTitle from "@/components/ui/code-block/CodeBlockTitle.astro";
+import CopyButton from "@/components/ui/copy-button/CopyButton.astro";
+import DialogFooter from "@/components/ui/dialog/DialogFooter.astro";
+import DialogHeader from "@/components/ui/dialog/DialogHeader.astro";
+import Empty from "@/components/ui/empty/Empty.astro";
+import EmptyContent from "@/components/ui/empty/EmptyContent.astro";
+import EmptyDescription from "@/components/ui/empty/EmptyDescription.astro";
+import EmptyHeader from "@/components/ui/empty/EmptyHeader.astro";
+import EmptyMedia from "@/components/ui/empty/EmptyMedia.astro";
+import EmptyTitle from "@/components/ui/empty/EmptyTitle.astro";
+import Skeleton from "@/components/ui/skeleton/Skeleton.astro";
+import Spinner from "@/components/ui/spinner/Spinner.astro";
+import Table from "@/components/ui/table/Table.astro";
+import TableBody from "@/components/ui/table/TableBody.astro";
+import TableCaption from "@/components/ui/table/TableCaption.astro";
+import TableCell from "@/components/ui/table/TableCell.astro";
+import TableFooter from "@/components/ui/table/TableFooter.astro";
+import TableHead from "@/components/ui/table/TableHead.astro";
+import TableHeader from "@/components/ui/table/TableHeader.astro";
+import TableRow from "@/components/ui/table/TableRow.astro";
+
+const sample = `const greeting = "Hello";\nconsole.log(greeting);`;
+const buildError =
+	'Cannot find module "@/components/ui/button/Button.astro". Run raybel add button, then build again.';
+const longSample = Array.from(
+	{ length: 30 },
+	(_, i) => `export const step${i + 1} = ${i + 1};`,
+).join("\n");
+---
+
+<Layout title="UI">
+	<header class="sticky top-0 z-30 border-b bg-background/80 backdrop-blur-xs">
+		<div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
+			<h1 class="text-sm font-semibold">UI</h1>
+			<ThemeToggle />
+		</div>
+		<nav
+			aria-label="Components, jump to"
+			class="scroll-fade-x flex gap-1 overflow-x-auto px-4 pb-2 lg:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+		>
+			{nav
+				.flatMap((group) => group.items)
+				.map((item) => (
+					<a
+						href={`#${item.id}`}
+						class="shrink-0 rounded-md px-2.5 py-1 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
+					>
+						{item.label}
+					</a>
+				))}
+		</nav>
+	</header>
+
+	<div class="mx-auto flex max-w-6xl gap-16 px-6">
+		<aside class="hidden w-44 shrink-0 lg:block">
+			<nav
+				aria-label="Components"
+				class="sticky top-20 flex max-h-[calc(100dvh-6rem)] flex-col gap-6 overflow-y-auto py-4 scrollbar-thin"
+			>
+				{nav.map((group) => (
+					<div class="flex flex-col gap-1">
+						<p class="px-2.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+							{group.name}
+						</p>
+						{group.items.map((item) => (
+							<a
+								href={`#${item.id}`}
+								class="rounded-md px-2.5 py-1 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
+							>
+								{item.label}
+							</a>
+						))}
+					</div>
+				))}
+			</nav>
+		</aside>
+
+		<main class="flex min-w-0 max-w-3xl flex-1 flex-col gap-24 py-12">
+			<div class="flex flex-col gap-16">
+				<h2
+					class="text-xs font-semibold tracking-wider text-muted-foreground uppercase"
+				>
+					Actions
+				</h2>
+
+				<section
+					id="button"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Button</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Button, PanelButton.
+					</p>
+
+					<div class="flex flex-col gap-4">
+						<h4 class="text-sm font-medium text-muted-foreground">
+							Button variants
+						</h4>
+						<div class="flex flex-wrap items-center gap-3">
+							<Button variant="default">Default</Button>
+							<Button variant="secondary">Secondary</Button>
+							<Button variant="secondary-outline">Secondary outline</Button>
+							<Button variant="outline">Outline</Button>
+							<Button variant="card">Card</Button>
+							<Button variant="link">Link</Button>
+							<Button variant="ghost">Ghost</Button>
+							<Button variant="ghost-strong">Ghost strong</Button>
+							<Button variant="destructive">Destructive</Button>
+						</div>
+					</div>
+
+					<div class="flex flex-col gap-4">
+						<h4 class="text-sm font-medium text-muted-foreground">
+							Panel button
+						</h4>
+						<div class="flex flex-wrap items-center gap-3">
+							<PanelButton variant="secondary" />
+							<PanelButton variant="secondary" side="right" />
+							<PanelButton variant="outline" size="sm" side="left" />
+						</div>
+					</div>
+
+					<div class="flex flex-col gap-4">
+						<h4 class="text-sm font-medium text-muted-foreground">
+							Button sizes
+						</h4>
+						<div class="flex flex-wrap items-center gap-3">
+							<Button size="xs" variant="secondary">Extra small</Button>
+							<Button size="sm" variant="secondary">Small</Button>
+							<Button size="default" variant="secondary">Default</Button>
+							<Button size="lg" variant="secondary">Large</Button>
+							<Button size="icon" variant="secondary" aria-label="Add">
+								<Icon name="plus" />
+							</Button>
+							<Button size="icon-sm" variant="ghost" aria-label="Add small">
+								<Icon name="plus" />
+							</Button>
+						</div>
+						<div class="flex flex-wrap items-center gap-3">
+							<Button variant="secondary">
+								<Icon name="plus" data-icon="inline-start" />
+								New
+							</Button>
+							<Button variant="outline">
+								Next
+								<Icon name="caret-right" data-icon="inline-end" />
+							</Button>
+							<Button size="sm" variant="secondary">
+								<Icon name="plus" data-icon="inline-start" />
+								New
+							</Button>
+							<Button size="lg" variant="outline">
+								Next
+								<Icon name="caret-right" data-icon="inline-end" />
+							</Button>
+						</div>
+					</div>
+
+					<div class="flex flex-col gap-4">
+						<h4 class="text-sm font-medium text-muted-foreground">
+							Button states
+						</h4>
+						<div class="flex flex-wrap items-center gap-3">
+							<Button disabled>Disabled</Button>
+							<Button variant="secondary" disabled>Disabled secondary</Button>
+							<Button variant="outline" disabled>Disabled outline</Button>
+							<Button disabled focusableWhenDisabled>
+								Focusable when disabled
+							</Button>
+							<Button href="#button" variant="outline">Link button</Button>
+							<Button id="demo-button-pending" pendingAnnouncement="Saving">
+								Save changes
+							</Button>
+						</div>
+					</div>
+				</section>
+			</div>
+
+			<div class="flex flex-col gap-16">
+				<h2
+					class="text-xs font-semibold tracking-wider text-muted-foreground uppercase"
+				>
+					Forms
+				</h2>
+
+				<section
+					id="field"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Field</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Field, FieldLabel, FieldDescription, FieldError, FieldSet,
+						FieldLegend, FieldGroup, Label.
+					</p>
+					<FieldGroup class="max-w-sm">
+						<Field>
+							<FieldLabel>Email</FieldLabel>
+							<Input
+								name="field-email"
+								type="email"
+								placeholder="you@example.com"
+							/>
+							<FieldDescription>
+								Used for receipts and account mail.
+							</FieldDescription>
+						</Field>
+						<Field>
+							<Label for="standalone-name">Display name</Label>
+							<Input id="standalone-name" name="display-name" />
+						</Field>
+					</FieldGroup>
+				</section>
+
+				<section
+					id="input"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Input</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Input, InputClear, InputGroup, InputGroupInput,
+						InputGroupTextarea, InputGroupAddon, InputGroupText,
+						InputGroupButton. Addon and control slots use
+						`data-slot="input-group-addon"` and
+						`data-slot="input-group-control"`.
+					</p>
+
+					<div class="flex flex-col gap-6">
+						<h4 class="text-sm font-medium text-muted-foreground">
+							Field sizes
+						</h4>
+						<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+							<Field>
+								<FieldLabel>XS</FieldLabel>
+								<Input size="xs" name="size-xs" placeholder="Placeholder" />
+							</Field>
+							<Field>
+								<FieldLabel>Small</FieldLabel>
+								<Input size="sm" name="size-sm" placeholder="Placeholder" />
+							</Field>
+							<Field>
+								<FieldLabel>Default</FieldLabel>
+								<Input
+									size="default"
+									name="size-default"
+									placeholder="Placeholder"
+								/>
+							</Field>
+							<Field>
+								<FieldLabel>Large</FieldLabel>
+								<Input size="lg" name="size-lg" placeholder="Placeholder" />
+							</Field>
+							{selectSizes.map(([size, label]) => (
+								<Field>
+									<FieldLabel>{label}</FieldLabel>
+									<Select name={`select-${size}`} placeholder="Select">
+										<SelectTrigger size={size}>
+											<SelectValue placeholder="Select" />
+										</SelectTrigger>
+										<SelectContent>
+											<SelectList>
+												<SelectItem value="a">Option A</SelectItem>
+												<SelectItem value="b">Option B</SelectItem>
+											</SelectList>
+										</SelectContent>
+									</Select>
+								</Field>
+							))}
+							{(["xs", "sm", "default", "lg"] as const).map((size) => (
+								<Field>
+									<FieldLabel>
+										{size === "default"
+											? "Default"
+											: size === "xs"
+												? "XS"
+												: size === "sm"
+													? "Small"
+													: "Large"}
+									</FieldLabel>
+									<InputGroup size={size}>
+										<InputGroupInput
+											id={`group-size-${size}`}
+											placeholder="Search..."
+										/>
+										<InputGroupAddon>
+											<Icon name="search" />
+										</InputGroupAddon>
+									</InputGroup>
+								</Field>
+							))}
+						</div>
+						<div class="flex flex-wrap items-end gap-3">
+							<Button size="sm" variant="secondary">Button sm</Button>
+							<Field class="w-40">
+								<FieldLabel>Match sm</FieldLabel>
+								<Input size="sm" name="match-sm" placeholder="with button" />
+							</Field>
+							<Button size="default" variant="secondary">Button</Button>
+							<Field class="w-40">
+								<FieldLabel>Match default</FieldLabel>
+								<Input
+									size="default"
+									name="match-default"
+									placeholder="with button"
+								/>
+							</Field>
+							<Button size="lg" variant="secondary">Button lg</Button>
+							<Field class="w-40">
+								<FieldLabel>Match lg</FieldLabel>
+								<Input size="lg" name="match-lg" placeholder="with button" />
+							</Field>
+						</div>
+					</div>
+
+					<div class="flex flex-col gap-6">
+						<h4 class="text-sm font-medium text-muted-foreground">
+							Input states
+						</h4>
+						<div class="grid gap-6 sm:grid-cols-2">
+							<Field>
+								<FieldLabel>Default</FieldLabel>
+								<Input
+									name="email"
+									type="email"
+									placeholder="you@example.com"
+								/>
+							</Field>
+							<Field>
+								<FieldLabel>With description</FieldLabel>
+								<Input name="username" placeholder="satish" />
+								<FieldDescription>Letters and numbers only.</FieldDescription>
+							</Field>
+							<Field invalid>
+								<FieldLabel>Error</FieldLabel>
+								<Input
+									name="email-error"
+									type="email"
+									defaultValue="not-an-email"
+								/>
+								<FieldError match="true">
+									Enter a valid email address.
+								</FieldError>
+							</Field>
+							<Field invalid>
+								<FieldLabel>Invalid</FieldLabel>
+								<Input name="code" defaultValue="??" />
+								<FieldDescription>
+									Marked invalid without a message.
+								</FieldDescription>
+							</Field>
+							<Field>
+								<FieldLabel>Read only</FieldLabel>
+								<Input name="team" defaultValue="Acme Inc" readOnly />
+							</Field>
+							<Field disabled>
+								<FieldLabel>Disabled</FieldLabel>
+								<Input name="invite" defaultValue="locked" disabled />
+							</Field>
+						</div>
+					</div>
+
+					<div class="flex flex-col gap-6">
+						<h4 class="text-sm font-medium text-muted-foreground">
+							Input group
+						</h4>
+						<div class="grid gap-6 sm:grid-cols-2">
+							<Field>
+								<FieldLabel for="group-search">Search</FieldLabel>
+								<InputGroup>
+									<InputGroupInput id="group-search" placeholder="Search..." />
+									<InputGroupAddon>
+										<Icon name="search" />
+									</InputGroupAddon>
+								</InputGroup>
+							</Field>
+							<Field>
+								<FieldLabel for="group-email">Email</FieldLabel>
+								<InputGroup>
+									<InputGroupInput
+										id="group-email"
+										type="email"
+										placeholder="you@example.com"
+									/>
+									<InputGroupAddon align="inline-end">
+										<Icon name="check" />
+									</InputGroupAddon>
+								</InputGroup>
+							</Field>
+							<Field>
+								<FieldLabel for="group-amount">Amount</FieldLabel>
+								<InputGroup>
+									<InputGroupInput id="group-amount" placeholder="0.00" />
+									<InputGroupAddon>
+										<InputGroupText>$</InputGroupText>
+									</InputGroupAddon>
+									<InputGroupAddon align="inline-end">
+										<InputGroupText>USD</InputGroupText>
+									</InputGroupAddon>
+								</InputGroup>
+							</Field>
+							<Field>
+								<FieldLabel for="group-site">Website</FieldLabel>
+								<InputGroup>
+									<InputGroupInput id="group-site" placeholder="example.com" />
+									<InputGroupAddon>
+										<InputGroupText>https://</InputGroupText>
+									</InputGroupAddon>
+									<InputClear />
+									<InputGroupAddon align="inline-end">
+										<InputGroupButton
+											size={inputGroupIconSize.default}
+											aria-label="Copy"
+										>
+											<Icon name="check" />
+										</InputGroupButton>
+									</InputGroupAddon>
+								</InputGroup>
+							</Field>
+							<Field>
+								<FieldLabel for="group-command">Command</FieldLabel>
+								<InputGroup>
+									<InputGroupInput id="group-command" placeholder="Search..." />
+									<InputGroupAddon>
+										<Icon name="search" />
+									</InputGroupAddon>
+									<InputGroupAddon align="inline-end">
+										<Kbd size="sm">⌘K</Kbd>
+									</InputGroupAddon>
+								</InputGroup>
+							</Field>
+							<Field>
+								<FieldLabel for="group-note">Note</FieldLabel>
+								<InputGroup>
+									<InputGroupTextarea
+										id="group-note"
+										placeholder="Write a comment..."
+									/>
+									<InputGroupAddon align="block-end">
+										<InputGroupText>0/280</InputGroupText>
+										<InputGroupButton size="sm" class="ml-auto">
+											Post
+										</InputGroupButton>
+									</InputGroupAddon>
+								</InputGroup>
+							</Field>
+						</div>
+					</div>
+				</section>
+
+				<section
+					id="textarea"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Textarea</h3>
+					<p class="text-sm text-muted-foreground">Parts: Textarea.</p>
+
+					<div class="grid gap-6 sm:grid-cols-2">
+						<Field>
+							<FieldLabel>Default</FieldLabel>
+							<Textarea name="bio" placeholder="Write something…" />
+						</Field>
+						<Field>
+							<FieldLabel>With description</FieldLabel>
+							<Textarea name="notes" placeholder="Optional notes" />
+							<FieldDescription>A few sentences is fine.</FieldDescription>
+						</Field>
+						<Field invalid>
+							<FieldLabel>Error</FieldLabel>
+							<Textarea name="feedback" defaultValue="too short" />
+							<FieldError match="true">
+								Please write at least 20 characters.
+							</FieldError>
+						</Field>
+						<Field>
+							<FieldLabel>Read only</FieldLabel>
+							<Textarea
+								name="terms"
+								defaultValue="You agree to the terms of service."
+								readOnly
+							/>
+						</Field>
+						<Field class="sm:col-span-2" disabled>
+							<FieldLabel>Disabled</FieldLabel>
+							<Textarea
+								name="locked"
+								defaultValue="Cannot edit this."
+								disabled
+							/>
+						</Field>
+					</div>
+				</section>
+
+				<section
+					id="select"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Select</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Select, SelectLabel, SelectTrigger, SelectValue,
+						SelectValueIcon, SelectClear, SelectInput, SelectContent,
+						SelectList, SelectGroup, SelectGroupLabel, SelectItem,
+						SelectItemText, SelectItemIndicator, SelectItemIcon,
+						SelectSeparator, SelectEmpty, SelectStatus, SelectSelectAll,
+						SelectArrow, SelectScrollUpArrow, SelectScrollDownArrow,
+						SelectViewport.
+					</p>
+
+					<div class="grid gap-6 sm:grid-cols-2">
+						<Field>
+							<FieldLabel>Default</FieldLabel>
+							<Select name="role" placeholder="Choose a role">
+								<SelectTrigger>
+									<SelectValue placeholder="Choose a role" />
+								</SelectTrigger>
+								<SelectContent>
+									<SelectList>
+										<SelectItem value="admin">Admin</SelectItem>
+										<SelectItem value="editor">Editor</SelectItem>
+										<SelectItem value="viewer">Viewer</SelectItem>
+										<SelectItem value="remove">Remove access</SelectItem>
+									</SelectList>
+								</SelectContent>
+							</Select>
+						</Field>
+
+						<Field>
+							<FieldLabel>With value</FieldLabel>
+							<Select
+								name="role-filled"
+								defaultValue="editor"
+								placeholder="Choose a role"
+							>
+								<SelectTrigger>
+									<SelectValue placeholder="Choose a role" />
+								</SelectTrigger>
+								<SelectContent>
+									<SelectList>
+										<SelectItem value="admin">Admin</SelectItem>
+										<SelectItem value="editor">Editor</SelectItem>
+										<SelectItem value="viewer">Viewer</SelectItem>
+									</SelectList>
+								</SelectContent>
+							</Select>
+							<FieldDescription>Pre-selected value.</FieldDescription>
+						</Field>
+
+						<Field invalid>
+							<FieldLabel>Error</FieldLabel>
+							<Select name="role-error" placeholder="Choose a role">
+								<SelectTrigger>
+									<SelectValue placeholder="Choose a role" />
+								</SelectTrigger>
+								<SelectContent>
+									<SelectList>
+										<SelectItem value="admin">Admin</SelectItem>
+										<SelectItem value="editor">Editor</SelectItem>
+										<SelectItem value="viewer">Viewer</SelectItem>
+									</SelectList>
+								</SelectContent>
+							</Select>
+							<FieldError match="true">Pick a role to continue.</FieldError>
+						</Field>
+
+						<Field disabled>
+							<FieldLabel>Disabled</FieldLabel>
+							<Select
+								name="role-disabled"
+								defaultValue="viewer"
+								disabled
+								placeholder="Choose a role"
+							>
+								<SelectTrigger>
+									<SelectValue placeholder="Choose a role" />
+								</SelectTrigger>
+								<SelectContent>
+									<SelectList>
+										<SelectItem value="admin">Admin</SelectItem>
+										<SelectItem value="editor">Editor</SelectItem>
+										<SelectItem value="viewer">Viewer</SelectItem>
+									</SelectList>
+								</SelectContent>
+							</Select>
+						</Field>
+					</div>
+				</section>
+
+				<section
+					id="combobox"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Combobox</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Combobox, ComboboxLabel, ComboboxInput, ComboboxTrigger,
+						ComboboxClear, ComboboxContent, ComboboxList, ComboboxGroup,
+						ComboboxGroupLabel, ComboboxItem, ComboboxItemText,
+						ComboboxItemIndicator, ComboboxItemIcon, ComboboxSeparator,
+						ComboboxEmpty, ComboboxStatus, ComboboxSelectAll, ComboboxCreate,
+						ComboboxArrow, ComboboxValueIcon, ComboboxChips, ComboboxChip,
+						ComboboxChipRemove, ComboboxChipsOverflow, ComboboxViewport.
+					</p>
+
+					<div class="flex flex-col gap-6">
+						<div class="grid gap-6 sm:grid-cols-2">
+							<Field class="w-64 max-w-full">
+								<FieldLabel>Framework</FieldLabel>
+								<Combobox>
+									<ComboboxInput placeholder="Search frameworks" />
+									<ComboboxContent>
+										<ComboboxList>
+											<ComboboxEmpty>No framework found.</ComboboxEmpty>
+											<ComboboxItem value="astro">Astro</ComboboxItem>
+											<ComboboxItem value="next">Next.js</ComboboxItem>
+											<ComboboxItem value="nuxt" disabled>Nuxt</ComboboxItem>
+											<ComboboxItem value="remix">Remix</ComboboxItem>
+											<ComboboxItem value="sveltekit">SvelteKit</ComboboxItem>
+										</ComboboxList>
+									</ComboboxContent>
+								</Combobox>
+							</Field>
+
+							<Field class="w-64 max-w-full">
+								<FieldLabel>Food</FieldLabel>
+								<Combobox defaultValue="carrot">
+									<InputGroup>
+										<ComboboxInput
+											variant="grouped"
+											placeholder="Search food"
+										/>
+										<InputGroupAddon align="inline-end">
+											<ComboboxClear />
+										</InputGroupAddon>
+									</InputGroup>
+									<ComboboxContent>
+										<ComboboxList>
+											<ComboboxEmpty>No food found.</ComboboxEmpty>
+											<ComboboxGroup>
+												<ComboboxGroupLabel>Fruit</ComboboxGroupLabel>
+												<ComboboxItem value="apple">Apple</ComboboxItem>
+												<ComboboxItem value="banana">Banana</ComboboxItem>
+											</ComboboxGroup>
+											<ComboboxSeparator />
+											<ComboboxGroup>
+												<ComboboxGroupLabel>Vegetables</ComboboxGroupLabel>
+												<ComboboxItem value="carrot">Carrot</ComboboxItem>
+												<ComboboxItem value="leek">Leek</ComboboxItem>
+											</ComboboxGroup>
+										</ComboboxList>
+									</ComboboxContent>
+								</Combobox>
+							</Field>
+
+							<Field class="w-64 max-w-full">
+								<FieldLabel>Country</FieldLabel>
+								<Combobox>
+									<ComboboxTrigger>Choose a country</ComboboxTrigger>
+									<ComboboxContent>
+										<ComboboxInput
+											variant="panel"
+											placeholder="Search countries"
+										/>
+										<ComboboxList>
+											<ComboboxEmpty>No country found.</ComboboxEmpty>
+											<ComboboxItem value="np">Nepal</ComboboxItem>
+											<ComboboxItem value="in">India</ComboboxItem>
+											<ComboboxItem value="lk">Sri Lanka</ComboboxItem>
+											<ComboboxItem value="bd">Bangladesh</ComboboxItem>
+											<ComboboxItem value="nz">New Zealand</ComboboxItem>
+											<ComboboxItem value="au">Australia</ComboboxItem>
+											<ComboboxItem value="jp">Japan</ComboboxItem>
+											<ComboboxItem value="kr">South Korea</ComboboxItem>
+											<ComboboxItem value="sg">Singapore</ComboboxItem>
+											<ComboboxItem value="us">United States</ComboboxItem>
+										</ComboboxList>
+									</ComboboxContent>
+								</Combobox>
+							</Field>
+
+							<Field class="w-64 max-w-full">
+								<FieldLabel>Plan</FieldLabel>
+								<Combobox defaultValue="pro">
+									<ComboboxTrigger>Choose a plan</ComboboxTrigger>
+									<ComboboxContent>
+										<ComboboxInput variant="panel" placeholder="Search plans" />
+										<ComboboxList>
+											<ComboboxItem value="free">Free</ComboboxItem>
+											<ComboboxItem value="pro">Pro</ComboboxItem>
+											<ComboboxItem value="team">Team</ComboboxItem>
+										</ComboboxList>
+									</ComboboxContent>
+								</Combobox>
+							</Field>
+						</div>
+
+						<form
+							id="demo-combobox-form"
+							class="flex w-64 max-w-full flex-col items-start gap-4"
+						>
+							<Field class="w-full">
+								<FieldLabel>Plan</FieldLabel>
+								<Combobox name="plan" defaultValue="pro">
+									<ComboboxInput placeholder="Search plans" />
+									<ComboboxContent>
+										<ComboboxList>
+											<ComboboxItem value="free">Free</ComboboxItem>
+											<ComboboxItem value="pro">Pro</ComboboxItem>
+											<ComboboxItem value="team">Team</ComboboxItem>
+										</ComboboxList>
+									</ComboboxContent>
+								</Combobox>
+							</Field>
+							<Field class="w-full">
+								<FieldLabel>Region</FieldLabel>
+								<Combobox name="region" required>
+									<ComboboxTrigger>Choose a region</ComboboxTrigger>
+									<ComboboxContent>
+										<ComboboxInput
+											variant="panel"
+											placeholder="Search regions"
+										/>
+										<ComboboxList>
+											<ComboboxItem value="eu">Europe</ComboboxItem>
+											<ComboboxItem value="us">United States</ComboboxItem>
+										</ComboboxList>
+									</ComboboxContent>
+								</Combobox>
+								<FieldError match="valueMissing">Choose a region.</FieldError>
+							</Field>
+							<div class="flex gap-3">
+								<Button type="submit" size="sm">Save</Button>
+								<Button type="reset" size="sm" variant="secondary"
+									>Reset</Button
+								>
+							</div>
+							<output class="text-sm text-muted-foreground"></output>
+						</form>
+
+						<div class="grid gap-6 sm:grid-cols-2">
+							<Field class="w-64 max-w-full" disabled>
+								<FieldLabel>Disabled</FieldLabel>
+								<Combobox disabled defaultValue="a">
+									<ComboboxInput />
+									<ComboboxContent>
+										<ComboboxList>
+											<ComboboxItem value="a">Option A</ComboboxItem>
+										</ComboboxList>
+									</ComboboxContent>
+								</Combobox>
+							</Field>
+							<Field class="w-64 max-w-full" invalid>
+								<FieldLabel>Billing country</FieldLabel>
+								<Combobox>
+									<ComboboxTrigger>Choose a country</ComboboxTrigger>
+									<ComboboxContent>
+										<ComboboxInput
+											variant="panel"
+											placeholder="Search countries"
+										/>
+										<ComboboxList>
+											<ComboboxItem value="lk">Sri Lanka</ComboboxItem>
+											<ComboboxItem value="nz">New Zealand</ComboboxItem>
+										</ComboboxList>
+									</ComboboxContent>
+								</Combobox>
+								<FieldDescription>Used for invoices.</FieldDescription>
+								<FieldError match="true">
+									Choose a billing country.
+								</FieldError>
+							</Field>
+						</div>
+					</div>
+				</section>
+
+				<section
+					id="checkbox"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Checkbox</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Checkbox, CheckboxIndicator, CheckboxGroup.
+					</p>
+
+					<div class="flex flex-col items-start gap-4">
+						<label class="flex items-center gap-2 text-sm">
+							<Checkbox defaultChecked>
+								<CheckboxIndicator />
+							</Checkbox>
+							Remember me on this device
+						</label>
+						<label class="flex items-center gap-2 text-sm">
+							<Checkbox defaultChecked="indeterminate" />
+							Mixed
+						</label>
+						<label class="flex items-center gap-2 text-sm">
+							<Checkbox disabled />
+							Disabled
+						</label>
+						<label class="flex items-center gap-2 text-sm">
+							<Checkbox disabled defaultChecked />
+							Disabled and checked
+						</label>
+						<label class="flex items-center gap-2 text-sm">
+							<Checkbox readOnly defaultChecked />
+							Read only
+						</label>
+						<Checkbox aria-label="Select row" />
+						<Field invalid>
+							<label class="flex items-center gap-2 text-sm">
+								<Checkbox />
+								I accept the terms
+							</label>
+							<FieldDescription>
+								Required to create an account.
+							</FieldDescription>
+							<FieldError match="true">
+								Accept the terms to continue.
+							</FieldError>
+						</Field>
+					</div>
+
+					<CheckboxGroup
+						class="flex flex-col items-start gap-3"
+						allValues="comments,mentions,invites"
+						defaultValue="comments"
+					>
+						<label class="flex items-center gap-2 text-sm">
+							<Checkbox parent />
+							All notifications
+						</label>
+						<div class="flex flex-col items-start gap-3 pl-8">
+							<label class="flex items-center gap-2 text-sm">
+								<Checkbox value="comments" />
+								Comments
+							</label>
+							<label class="flex items-center gap-2 text-sm">
+								<Checkbox value="mentions" />
+								Mentions
+							</label>
+							<label class="flex items-center gap-2 text-sm">
+								<Checkbox value="invites" />
+								Invites
+							</label>
+						</div>
+					</CheckboxGroup>
+
+					<form id="demo-checkbox-form" class="flex flex-col items-start gap-4">
+						<label class="flex items-center gap-2 text-sm">
+							<Checkbox name="terms" value="accepted" required />
+							I accept the terms
+						</label>
+						<label class="flex items-center gap-2 text-sm">
+							<Checkbox name="newsletter" />
+							Send me the newsletter
+						</label>
+						<div class="flex gap-3">
+							<Button type="submit" size="sm">Sign up</Button>
+							<Button type="reset" size="sm" variant="secondary">Reset</Button>
+						</div>
+						<output class="text-sm text-muted-foreground"></output>
+					</form>
+				</section>
+
+				<section
+					id="radio-group"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Radio group</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: RadioGroup, RadioGroupItem, RadioGroupItemIndicator,
+						FieldSet, FieldLegend.
+					</p>
+
+					<div class="flex flex-col items-start gap-6">
+						<FieldSet>
+							<FieldLegend>Plan</FieldLegend>
+							<RadioGroup defaultValue="pro">
+								<label class="flex items-center gap-2 text-sm">
+									<RadioGroupItem value="free" />
+									Free
+								</label>
+								<label class="flex items-center gap-2 text-sm">
+									<RadioGroupItem value="pro" />
+									Pro
+								</label>
+								<label class="flex items-center gap-2 text-sm">
+									<RadioGroupItem value="team" />
+									Team
+								</label>
+							</RadioGroup>
+						</FieldSet>
+						<FieldSet>
+							<FieldLegend>Size</FieldLegend>
+							<RadioGroup defaultValue="m" class="flex-row gap-4">
+								<label class="flex items-center gap-2 text-sm">
+									<RadioGroupItem value="s" />
+									Small
+								</label>
+								<label class="flex items-center gap-2 text-sm">
+									<RadioGroupItem value="m" />
+									Medium
+								</label>
+								<label class="flex items-center gap-2 text-sm">
+									<RadioGroupItem value="l" />
+									Large
+								</label>
+							</RadioGroup>
+						</FieldSet>
+						<FieldSet>
+							<FieldLegend>Shipping</FieldLegend>
+							<RadioGroup defaultValue="standard">
+								<label class="flex items-start gap-2 text-sm">
+									<RadioGroupItem value="standard" />
+									<span>
+										Standard
+										<span class="block text-muted-foreground">
+											Arrives in 4 to 6 working days.
+										</span>
+									</span>
+								</label>
+								<label class="flex items-start gap-2 text-sm">
+									<RadioGroupItem value="express" />
+									<span>
+										Express
+										<span class="block text-muted-foreground">
+											Arrives the next working day.
+										</span>
+									</span>
+								</label>
+								<label class="flex items-start gap-2 text-sm">
+									<RadioGroupItem value="pickup" disabled />
+									<span>
+										Pick up in store
+										<span class="block text-muted-foreground">
+											Not available in your area yet.
+										</span>
+									</span>
+								</label>
+							</RadioGroup>
+						</FieldSet>
+						<FieldSet disabled>
+							<FieldLegend>Disabled</FieldLegend>
+							<RadioGroup defaultValue="on" disabled>
+								<label class="flex items-center gap-2 text-sm">
+									<RadioGroupItem value="on" />
+									On
+								</label>
+								<label class="flex items-center gap-2 text-sm">
+									<RadioGroupItem value="off" />
+									Off
+								</label>
+							</RadioGroup>
+						</FieldSet>
+						<FieldSet>
+							<FieldLegend>Read only</FieldLegend>
+							<RadioGroup defaultValue="yearly" readOnly>
+								<label class="flex items-center gap-2 text-sm">
+									<RadioGroupItem value="monthly" />
+									Monthly
+								</label>
+								<label class="flex items-center gap-2 text-sm">
+									<RadioGroupItem value="yearly" />
+									Yearly
+								</label>
+							</RadioGroup>
+						</FieldSet>
+						<FieldSet>
+							<FieldLegend>Payment</FieldLegend>
+							<Field invalid>
+								<RadioGroup>
+									<label class="flex items-center gap-2 text-sm">
+										<RadioGroupItem value="card" />
+										Card
+									</label>
+									<label class="flex items-center gap-2 text-sm">
+										<RadioGroupItem value="invoice" />
+										Invoice
+									</label>
+								</RadioGroup>
+								<FieldDescription>You can change this later.</FieldDescription>
+								<FieldError match="true">
+									Choose how you want to pay.
+								</FieldError>
+							</Field>
+						</FieldSet>
+					</div>
+
+					<form
+						id="demo-radio-group-form"
+						class="flex flex-col items-start gap-6"
+					>
+						<FieldSet>
+							<FieldLegend>Plan</FieldLegend>
+							<RadioGroup name="plan" defaultValue="pro">
+								<label class="flex items-center gap-2 text-sm">
+									<RadioGroupItem value="free" />
+									Free
+								</label>
+								<label class="flex items-center gap-2 text-sm">
+									<RadioGroupItem value="pro" />
+									Pro
+								</label>
+							</RadioGroup>
+						</FieldSet>
+						<FieldSet>
+							<FieldLegend>Region</FieldLegend>
+							<RadioGroup name="region" required>
+								<label class="flex items-center gap-2 text-sm">
+									<RadioGroupItem value="eu" />
+									Europe
+								</label>
+								<label class="flex items-center gap-2 text-sm">
+									<RadioGroupItem value="us" />
+									United States
+								</label>
+							</RadioGroup>
+						</FieldSet>
+						<div class="flex gap-3">
+							<Button type="submit" size="sm">Save</Button>
+							<Button type="reset" size="sm" variant="secondary">Reset</Button>
+						</div>
+						<output class="text-sm text-muted-foreground"></output>
+					</form>
+				</section>
+
+				<section
+					id="switch"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Switch</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Switch, SwitchThumb.
+					</p>
+
+					<div class="flex flex-col items-start gap-4">
+						<label class="flex items-center gap-3 text-sm">
+							<Switch>
+								<SwitchThumb />
+							</Switch>
+							Email notifications
+						</label>
+						<label class="flex items-center gap-3 text-sm">
+							<Switch defaultChecked />
+							Email notifications on
+						</label>
+						<label class="flex items-center gap-3 text-sm">
+							<Switch disabled />
+							Disabled
+						</label>
+						<label class="flex items-center gap-3 text-sm">
+							<Switch disabled defaultChecked />
+							Disabled and on
+						</label>
+						<label class="flex items-center gap-3 text-sm">
+							<Switch readOnly defaultChecked />
+							Read only
+						</label>
+						<Switch aria-label="Airplane mode" />
+						<Field invalid>
+							<label class="flex items-center gap-3 text-sm">
+								<Switch />
+								Find my device
+							</label>
+							<FieldDescription>Needs location access.</FieldDescription>
+							<FieldError match="true">
+								Allow location access in Settings first.
+							</FieldError>
+						</Field>
+					</div>
+				</section>
+
+				<section
+					id="date-picker"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Date picker</h3>
+					<p class="text-sm text-muted-foreground">
+						Button-based picker: DatePickerTrigger opens DatePickerContent. No
+						text input; value shows on the trigger.
+					</p>
+
+					<div class="flex flex-col items-start gap-6">
+						<Field class="w-80 max-w-full">
+							<FieldLabel>Trip dates</FieldLabel>
+							<DatePicker
+								mode="range"
+								months={2}
+								pageBy="page"
+								startName="arrival"
+								endName="checkout"
+								defaultValue="2028-02-10,2028-02-20"
+								class="w-full"
+							>
+								<DatePickerTrigger aria-label="Trip dates">
+									Pick dates
+								</DatePickerTrigger>
+								<DatePickerContent months={2}>
+									<DatePickerPresets mode="range" />
+								</DatePickerContent>
+							</DatePicker>
+						</Field>
+
+						<Field class="w-64 max-w-full">
+							<FieldLabel for="due-date">Due date (form field)</FieldLabel>
+							<DatePicker
+								name="due-date"
+								defaultValue="2028-06-15"
+								class="w-full"
+							>
+								<DatePickerTrigger id="due-date" aria-label="Due date">
+									Pick a date
+								</DatePickerTrigger>
+								<DatePickerContent>
+									<DatePickerPresets />
+								</DatePickerContent>
+							</DatePicker>
+						</Field>
+					</div>
+				</section>
+			</div>
+
+			<div class="flex flex-col gap-16">
+				<h2
+					class="text-xs font-semibold tracking-wider text-muted-foreground uppercase"
+				>
+					Display
+				</h2>
+
+				<section
+					id="avatar"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Avatar</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Avatar, AvatarImage, AvatarFallback, AvatarBadge,
+						AvatarGroup, AvatarGroupCount.
+					</p>
+					<div class="flex flex-wrap items-center gap-4">
+						<Avatar>
+							<AvatarImage src="/avatar-demo.svg" alt="Avery Lane" />
+							<AvatarFallback>AL</AvatarFallback>
+						</Avatar>
+						<Avatar>
+							<AvatarImage src="/missing-avatar.png" alt="Jordan Kim" />
+							<AvatarFallback>JK</AvatarFallback>
+						</Avatar>
+						<Avatar>
+							<AvatarFallback><Icon name="user" /></AvatarFallback>
+						</Avatar>
+						<Avatar>
+							<AvatarImage src="/avatar-demo.svg" alt="Avery Lane" />
+							<AvatarFallback delay={600}>AL</AvatarFallback>
+							<AvatarBadge />
+						</Avatar>
+					</div>
+					<div class="flex flex-wrap items-center gap-4">
+						{(["xs", "sm", "default", "lg"] as const).map((size) => (
+							<Avatar size={size}>
+								<AvatarFallback>AL</AvatarFallback>
+							</Avatar>
+						))}
+						{(["xs", "sm", "default", "lg"] as const).map((size) => (
+							<Avatar size={size}>
+								<AvatarFallback>
+									<Icon name="user" />
+								</AvatarFallback>
+							</Avatar>
+						))}
+					</div>
+					<AvatarGroup>
+						<Avatar>
+							<AvatarImage src="/avatar-demo.svg" alt="Avery Lane" />
+							<AvatarFallback>AL</AvatarFallback>
+						</Avatar>
+						<Avatar>
+							<AvatarFallback>JK</AvatarFallback>
+						</Avatar>
+						<Avatar>
+							<AvatarFallback><Icon name="user" /></AvatarFallback>
+						</Avatar>
+						<AvatarGroupCount>+3</AvatarGroupCount>
+					</AvatarGroup>
+				</section>
+
+				<section
+					id="image"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Image</h3>
+					<p class="text-sm text-muted-foreground">Parts: Image.</p>
+					<Image
+						src="/lightbox/balami-about.webp"
+						alt="Balami Clothing about page"
+						class="max-w-sm rounded-md border border-border"
+					/>
+				</section>
+
+				<section
+					id="browser-frame"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Browser frame</h3>
+					<p class="text-sm text-muted-foreground">Parts: BrowserFrame.</p>
+					<Lightbox rounded bordered class="max-w-xl">
+						<LightboxTrigger aria-label="ChipIn app">
+							<BrowserFrame url="chipin.ai">
+								<Image src="/lightbox/chipin-ai.webp" alt="ChipIn dashboard" />
+							</BrowserFrame>
+						</LightboxTrigger>
+					</Lightbox>
+				</section>
+
+				<section
+					id="lightbox"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Lightbox</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Lightbox, LightboxTrigger.
+					</p>
+					<div class="flex flex-col gap-4">
+						<Lightbox class="flex flex-wrap items-start gap-4" counter={false}>
+							<LightboxTrigger>
+								<Image
+									src="/lightbox/chipin-ai.webp"
+									alt="Chipin AI assistant screen"
+									class="w-44 rounded-md border"
+								/>
+							</LightboxTrigger>
+							<LightboxTrigger>
+								<Image
+									src="/lightbox/balami-about.webp"
+									alt="Balami Clothing about page"
+									class="w-44 rounded-md border"
+								/>
+							</LightboxTrigger>
+							<LightboxTrigger>
+								<Image
+									src="/lightbox/chipin-mobile.webp"
+									alt="Chipin mobile screen"
+									class="w-44 rounded-md border"
+								/>
+							</LightboxTrigger>
+							<LightboxTrigger aria-label="Pricing card">
+								<div
+									class="flex w-56 flex-col gap-2 rounded-md border bg-card p-4"
+								>
+									<h3 class="text-sm font-medium text-foreground">Pro plan</h3>
+									<p class="text-2xl font-semibold text-foreground">
+										$12<span class="text-sm font-normal text-muted-foreground">
+											/ month</span
+										>
+									</p>
+									<p class="text-sm text-muted-foreground">
+										Unlimited projects, priority support and early access to new
+										components.
+									</p>
+								</div>
+							</LightboxTrigger>
+						</Lightbox>
+						<p class="text-xs text-muted-foreground">
+							Move between items with the arrows, <Kbd>←</Kbd> and <Kbd>→</Kbd>,
+							or a swipe. Zoom with a pinch, the wheel, a double click or
+							<Kbd>+</Kbd> and
+							<Kbd>-</Kbd>, and drag to pan. <Kbd>Esc</Kbd> or the × closes it.
+						</p>
+						<Lightbox>
+							<LightboxTrigger>
+								<Image
+									src="/lightbox/chipin-ai.webp"
+									alt="Chipin AI assistant screen"
+									class="w-44 rounded-md border"
+								/>
+							</LightboxTrigger>
+						</Lightbox>
+						{(["horizontal", "vertical"] as const).map((direction) => (
+							<div class="flex flex-col gap-2">
+								<p class="text-xs text-muted-foreground">
+									direction="{direction}"
+								</p>
+								<Lightbox
+									direction={direction}
+									class="flex flex-wrap items-start gap-4"
+								>
+									<LightboxTrigger>
+										<Image
+											src="/lightbox/chipin-ai.webp"
+											alt="Chipin AI assistant screen"
+											class="w-32 rounded-md border"
+										/>
+									</LightboxTrigger>
+									<LightboxTrigger>
+										<Image
+											src="/lightbox/balami-about.webp"
+											alt="Balami Clothing about page"
+											class="w-32 rounded-md border"
+										/>
+									</LightboxTrigger>
+									<LightboxTrigger>
+										<Image
+											src="/lightbox/chipin-mobile.webp"
+											alt="Chipin mobile screen"
+											class="w-32 rounded-md border"
+										/>
+									</LightboxTrigger>
+								</Lightbox>
+							</div>
+						))}
+					</div>
+				</section>
+
+				<section
+					id="kbd"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Kbd</h3>
+					<p class="text-sm text-muted-foreground">Parts: Kbd, KbdGroup.</p>
+					<div class="flex flex-col gap-4">
+						<p class="text-sm text-foreground">
+							Press <Kbd>Enter</Kbd> or <Kbd>Space</Kbd> to activate the focused
+							control.
+						</p>
+						<div class="flex flex-wrap items-center gap-3">
+							<KbdGroup>
+								<Kbd aria-label="Command">⌘</Kbd>
+								<Kbd>K</Kbd>
+							</KbdGroup>
+							<KbdGroup>
+								<Kbd>Shift</Kbd>
+								<Kbd>Tab</Kbd>
+							</KbdGroup>
+							<Kbd aria-label="Option">⌥</Kbd>
+							<Kbd aria-label="Shift">⇧</Kbd>
+							<Kbd aria-label="Enter">↵</Kbd>
+							<Kbd aria-label="Up arrow">↑</Kbd>
+							<Kbd aria-label="Down arrow">↓</Kbd>
+						</div>
+						<p class="flex items-center gap-1.5 text-xs text-muted-foreground">
+							<Kbd size="sm" class="text-muted-foreground">Esc</Kbd> to close
+						</p>
+					</div>
+				</section>
+
+				<section
+					id="separator"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Separator</h3>
+					<p class="text-sm text-muted-foreground">Parts: Separator.</p>
+					<div class="flex max-w-sm flex-col gap-3 text-sm">
+						<p>Account</p>
+						<Separator />
+						<p class="text-muted-foreground">
+							Billing details stay on this page.
+						</p>
+					</div>
+					<div class="flex h-8 items-center gap-3 text-sm">
+						<span>Docs</span>
+						<Separator orientation="vertical" />
+						<span>API</span>
+					</div>
+				</section>
+
+				<section
+					id="heatmap"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Heatmap</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Heatmap, HeatmapLegend.
+					</p>
+					<Heatmap
+						interactive
+						aria-label="Commits per day over the last year, busiest midweek"
+						values={heatmapValues}
+					>
+						<HeatmapLegend slot="legend" class="self-end" />
+					</Heatmap>
+				</section>
+			</div>
+
+			<div class="flex flex-col gap-16">
+				<h2
+					class="text-xs font-semibold tracking-wider text-muted-foreground uppercase"
+				>
+					Navigation
+				</h2>
+
+				<section
+					id="tabs"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Tabs</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Tabs, TabsList, TabsTab, TabsTabIcon, TabsIndicator,
+						TabsPanel. Set `defaultSelected` when the tab is in `default-value`.
+					</p>
+					<Tabs defaultValue="account" class="w-full max-w-md">
+						<TabsList aria-label="Settings">
+							<TabsTab value="account" defaultSelected>Account</TabsTab>
+							<TabsTab value="password">Password</TabsTab>
+							<TabsTab value="billing" disabled>Billing</TabsTab>
+							<TabsTab value="notifications">Notifications</TabsTab>
+							<TabsIndicator />
+						</TabsList>
+						<TabsPanel value="account" defaultSelected>
+							Change your name and avatar.
+						</TabsPanel>
+						<TabsPanel value="password">Change your password.</TabsPanel>
+						<TabsPanel value="billing">Billing is coming soon.</TabsPanel>
+						<TabsPanel value="notifications">
+							Choose what we email you about.
+						</TabsPanel>
+					</Tabs>
+					<Tabs defaultValue="account">
+						<TabsList aria-label="Ghost style" variant="ghost">
+							<TabsTab value="account" defaultSelected>Account</TabsTab>
+							<TabsTab value="password">Password</TabsTab>
+							<TabsIndicator />
+						</TabsList>
+						<TabsPanel value="account" defaultSelected
+							>The ghost variant.</TabsPanel
+						>
+						<TabsPanel value="password"
+							>The outline slides between tabs.</TabsPanel
+						>
+					</Tabs>
+					<Tabs defaultValue="account">
+						<TabsList aria-label="Line style" variant="line">
+							<TabsTab value="account" defaultSelected>Account</TabsTab>
+							<TabsTab value="password">Password</TabsTab>
+							<TabsIndicator />
+						</TabsList>
+						<TabsPanel value="account" defaultSelected
+							>The line variant.</TabsPanel
+						>
+						<TabsPanel value="password">No surface behind the tabs.</TabsPanel>
+					</Tabs>
+				</section>
+
+				<section
+					id="accordion"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Accordion</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Accordion, AccordionItem, AccordionHeader, AccordionTrigger,
+						AccordionPanel. Use `defaultOpen` on a panel when its item is in
+						`default-value`; use `defaultSelected` on TabsPanel the same way.
+					</p>
+					<div class="flex w-full max-w-md flex-col gap-8">
+						<Accordion defaultValue="framework">
+							<AccordionItem value="framework">
+								<AccordionHeader>
+									<AccordionTrigger>
+										Does it work without a framework?
+									</AccordionTrigger>
+								</AccordionHeader>
+								<AccordionPanel defaultOpen>
+									Yes. Every component is a plain .astro file with a small
+									script.
+								</AccordionPanel>
+							</AccordionItem>
+							<AccordionItem value="styles">
+								<AccordionHeader>
+									<AccordionTrigger>Can I change the styles?</AccordionTrigger>
+								</AccordionHeader>
+								<AccordionPanel>
+									The code is copied into your project, so edit the classes
+									freely.
+								</AccordionPanel>
+							</AccordionItem>
+							<AccordionItem value="license">
+								<AccordionHeader>
+									<AccordionTrigger>What is the license?</AccordionTrigger>
+								</AccordionHeader>
+								<AccordionPanel>
+									MIT. Use it in personal and commercial projects.
+								</AccordionPanel>
+							</AccordionItem>
+						</Accordion>
+						<Accordion multiple defaultValue="shipping,returns">
+							<AccordionItem value="shipping">
+								<AccordionHeader>
+									<AccordionTrigger>Shipping</AccordionTrigger>
+								</AccordionHeader>
+								<AccordionPanel defaultOpen>
+									Orders leave the warehouse within two working days.
+								</AccordionPanel>
+							</AccordionItem>
+							<AccordionItem value="returns">
+								<AccordionHeader>
+									<AccordionTrigger>Returns</AccordionTrigger>
+								</AccordionHeader>
+								<AccordionPanel defaultOpen>
+									Send anything back within 30 days for a full refund.
+								</AccordionPanel>
+							</AccordionItem>
+							<AccordionItem value="warranty">
+								<AccordionHeader>
+									<AccordionTrigger>Warranty</AccordionTrigger>
+								</AccordionHeader>
+								<AccordionPanel>
+									Two years, covering faults in materials and assembly.
+								</AccordionPanel>
+							</AccordionItem>
+						</Accordion>
+						<Accordion collapsible={false} defaultValue="monthly">
+							<AccordionItem value="monthly">
+								<AccordionHeader>
+									<AccordionTrigger>Monthly</AccordionTrigger>
+								</AccordionHeader>
+								<AccordionPanel defaultOpen>Billed every month.</AccordionPanel>
+							</AccordionItem>
+							<AccordionItem value="yearly">
+								<AccordionHeader>
+									<AccordionTrigger>Yearly</AccordionTrigger>
+								</AccordionHeader>
+								<AccordionPanel>Billed once a year.</AccordionPanel>
+							</AccordionItem>
+						</Accordion>
+						<Accordion>
+							<AccordionItem value="profile">
+								<AccordionHeader as="h2">
+									<AccordionTrigger>Profile</AccordionTrigger>
+								</AccordionHeader>
+								<AccordionPanel>
+									Your name, avatar and time zone.
+								</AccordionPanel>
+							</AccordionItem>
+							<AccordionItem value="billing" disabled>
+								<AccordionHeader as="h2">
+									<AccordionTrigger>Billing</AccordionTrigger>
+								</AccordionHeader>
+								<AccordionPanel>
+									Only workspace owners can see billing.
+								</AccordionPanel>
+							</AccordionItem>
+							<AccordionItem value="security">
+								<AccordionHeader as="h2">
+									<AccordionTrigger>Security</AccordionTrigger>
+								</AccordionHeader>
+								<AccordionPanel>
+									Password, two-factor codes and active sessions.
+								</AccordionPanel>
+							</AccordionItem>
+						</Accordion>
+					</div>
+				</section>
+			</div>
+
+			<div class="flex flex-col gap-16">
+				<h2
+					class="text-xs font-semibold tracking-wider text-muted-foreground uppercase"
+				>
+					Overlays
+				</h2>
+
+				<section
+					id="menu"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Menu</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Menu, MenuTrigger, MenuContextTrigger, MenuContent,
+						MenuGroup, MenuGroupLabel, MenuItem, MenuItemIcon,
+						MenuItemIndicator, MenuCheckboxItem, MenuRadioGroup, MenuRadioItem,
+						MenuSeparator, MenuShortcut, MenuSub, MenuSubTrigger,
+						MenuSubContent, MenuArrow, MenuViewport.
+					</p>
+
+					<div class="flex flex-col items-start gap-2">
+						<Menu id="demo-menu-master" loop>
+							<MenuTrigger>Document</MenuTrigger>
+							<MenuContent class="min-w-56">
+								<MenuGroup>
+									<MenuGroupLabel>File</MenuGroupLabel>
+									<MenuItem value="new" closeOnSelect>
+										<Icon name="plus" />
+										New
+										<Kbd class="ml-auto" size="sm">⌘N</Kbd>
+									</MenuItem>
+									<MenuItem value="duplicate" closeOnSelect>Duplicate</MenuItem>
+									<MenuItem value="archive" disabled>Archive</MenuItem>
+									<MenuItem asChild value="home" closeOnSelect>
+										<a href="/">Open the home page</a>
+									</MenuItem>
+								</MenuGroup>
+								<MenuSeparator />
+								<MenuGroup>
+									<MenuGroupLabel>Show</MenuGroupLabel>
+									<MenuCheckboxItem value="toolbar" defaultChecked>
+										Toolbar
+									</MenuCheckboxItem>
+									<MenuCheckboxItem value="sidebar">Sidebar</MenuCheckboxItem>
+									<MenuCheckboxItem value="status" disabled>
+										Status bar
+									</MenuCheckboxItem>
+								</MenuGroup>
+								<MenuSeparator />
+								<MenuRadioGroup defaultValue="comfortable">
+									<MenuRadioItem value="compact">Compact</MenuRadioItem>
+									<MenuRadioItem value="comfortable">Comfortable</MenuRadioItem>
+									<MenuRadioItem value="spacious">Spacious</MenuRadioItem>
+								</MenuRadioGroup>
+								<MenuSeparator />
+								<MenuSub>
+									<MenuSubTrigger>Share</MenuSubTrigger>
+									<MenuSubContent>
+										<MenuItem value="email">Email</MenuItem>
+										<MenuItem value="messages">Messages</MenuItem>
+										<MenuCheckboxItem value="notify" closeOnSelect={false}>
+											Notify me
+										</MenuCheckboxItem>
+										<MenuSeparator />
+										<MenuSub>
+											<MenuSubTrigger>More</MenuSubTrigger>
+											<MenuSubContent>
+												<MenuItem value="copy-link">Copy link</MenuItem>
+												<MenuItem value="embed">Embed</MenuItem>
+												<MenuSeparator />
+												<MenuRadioGroup defaultValue="view">
+													<MenuRadioItem value="view">Can view</MenuRadioItem>
+													<MenuRadioItem value="edit">Can edit</MenuRadioItem>
+												</MenuRadioGroup>
+											</MenuSubContent>
+										</MenuSub>
+									</MenuSubContent>
+								</MenuSub>
+								<MenuSub>
+									<MenuSubTrigger disabled>Export</MenuSubTrigger>
+									<MenuSubContent>
+										<MenuItem value="pdf">PDF</MenuItem>
+									</MenuSubContent>
+								</MenuSub>
+								<MenuSeparator />
+								<MenuItem value="delete" variant="destructive" closeOnSelect>
+									Delete
+								</MenuItem>
+							</MenuContent>
+						</Menu>
+						<p class="text-sm text-muted-foreground">
+							Chosen:
+							<output id="demo-menu-master-output">nothing yet</output>
+						</p>
+					</div>
+
+					<div class="flex flex-wrap items-center gap-3">
+						{triggerVariants.map(([variant, label]) => (
+							<Menu>
+								<MenuTrigger variant={variant}>{label}</MenuTrigger>
+								<MenuContent>
+									<MenuItem value={variant}>{label}</MenuItem>
+								</MenuContent>
+							</Menu>
+						))}
+					</div>
+
+					<div class="flex flex-wrap items-start gap-6">
+						<Menu>
+							<MenuTrigger>Actions</MenuTrigger>
+							<MenuContent>
+								<MenuItem value="edit">Edit</MenuItem>
+								<MenuItem value="duplicate">Duplicate</MenuItem>
+								<MenuItem value="archive" disabled>Archive</MenuItem>
+								<MenuItem asChild value="home">
+									<a href="/">Open the home page</a>
+								</MenuItem>
+								<MenuSeparator />
+								<MenuItem value="delete" variant="destructive">Delete</MenuItem>
+							</MenuContent>
+						</Menu>
+						<div class="flex flex-col items-start gap-2">
+							<Menu id="demo-menu-events">
+								<MenuTrigger>Sort by</MenuTrigger>
+								<MenuContent>
+									<MenuItem value="name">Name</MenuItem>
+									<MenuItem value="date">Date modified</MenuItem>
+									<MenuItem value="size">Size</MenuItem>
+								</MenuContent>
+							</Menu>
+							<p class="text-sm text-muted-foreground">
+								Chosen:
+								<output id="demo-menu-events-output">nothing yet</output>
+							</p>
+						</div>
+						<Menu>
+							<MenuTrigger>View</MenuTrigger>
+							<MenuContent>
+								<MenuGroup>
+									<MenuGroupLabel>Show</MenuGroupLabel>
+									<MenuCheckboxItem value="toolbar" defaultChecked>
+										Toolbar
+									</MenuCheckboxItem>
+									<MenuCheckboxItem value="sidebar">Sidebar</MenuCheckboxItem>
+								</MenuGroup>
+								<MenuSeparator />
+								<MenuRadioGroup defaultValue="comfortable">
+									<MenuRadioItem value="compact">Compact</MenuRadioItem>
+									<MenuRadioItem value="comfortable">Comfortable</MenuRadioItem>
+									<MenuRadioItem value="spacious">Spacious</MenuRadioItem>
+								</MenuRadioGroup>
+							</MenuContent>
+						</Menu>
+						<Menu>
+							<Tooltip>
+								<TooltipTrigger>
+									<MenuTrigger size="icon" aria-label="More">
+										<Icon name="dots-three" />
+									</MenuTrigger>
+								</TooltipTrigger>
+								<TooltipContent>More options</TooltipContent>
+							</Tooltip>
+							<MenuContent side="bottom" align="end">
+								<MenuItem value="rename">Rename</MenuItem>
+								<MenuItem value="share">Share</MenuItem>
+							</MenuContent>
+						</Menu>
+						<Menu>
+							<MenuTrigger>Top</MenuTrigger>
+							<MenuContent side="top">
+								<MenuItem value="above">Opens above</MenuItem>
+							</MenuContent>
+						</Menu>
+						<Menu>
+							<MenuTrigger>Right</MenuTrigger>
+							<MenuContent side="right" sideOffset={16}>
+								<MenuItem value="beside">16px from the trigger</MenuItem>
+							</MenuContent>
+						</Menu>
+					</div>
+				</section>
+
+				<section
+					id="popover"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Popover</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Popover, PopoverTrigger, PopoverContent, PopoverTitle,
+						PopoverDescription, PopoverClose, PopoverArrow, PopoverShortcut.
+					</p>
+					<div class="flex flex-col gap-4">
+						<div class="flex flex-wrap items-center gap-3">
+							{triggerVariants.map(([variant, label]) => (
+								<Popover>
+									<PopoverTrigger variant={variant}>{label}</PopoverTrigger>
+									<PopoverContent aria-label={label} class="w-44">
+										{label} popover.
+									</PopoverContent>
+								</Popover>
+							))}
+						</div>
+						<div class="flex flex-wrap items-center gap-3">
+							<Popover>
+								<PopoverTrigger>Share</PopoverTrigger>
+								<PopoverContent>
+									<PopoverTitle>Share this page</PopoverTitle>
+									<PopoverDescription>
+										Anyone with the link can view it.
+									</PopoverDescription>
+									<div class="flex gap-2">
+										<Button size="sm">Copy link</Button>
+										<PopoverClose>Done</PopoverClose>
+									</div>
+								</PopoverContent>
+							</Popover>
+							<Popover>
+								<PopoverTrigger>Top</PopoverTrigger>
+								<PopoverContent aria-label="Top" class="w-44" side="top">
+									Opens above the trigger.
+								</PopoverContent>
+							</Popover>
+							<Popover>
+								<PopoverTrigger>Right</PopoverTrigger>
+								<PopoverContent aria-label="Right" class="w-44" side="right">
+									Opens beside the trigger.
+								</PopoverContent>
+							</Popover>
+							<Popover>
+								<PopoverTrigger>Bottom start</PopoverTrigger>
+								<PopoverContent
+									aria-label="Bottom start"
+									class="w-44"
+									align="start"
+									sideOffset={16}
+								>
+									Lined up with the left edge, 16px away.
+								</PopoverContent>
+							</Popover>
+							<Popover modal>
+								<PopoverTrigger>Rename</PopoverTrigger>
+								<PopoverContent>
+									<PopoverTitle>Rename project</PopoverTitle>
+									<Field>
+										<FieldLabel>Project name</FieldLabel>
+										<Input name="project-name" defaultValue="raybel-ui" />
+									</Field>
+									<div class="flex gap-2">
+										<Button size="sm">Save</Button>
+										<PopoverClose>Cancel</PopoverClose>
+									</div>
+								</PopoverContent>
+							</Popover>
+						</div>
+					</div>
+				</section>
+
+				<section
+					id="dialog"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Dialog</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Dialog, DialogTrigger, DialogBackdrop, DialogViewport,
+						DialogContent, DialogTitle, DialogDescription, DialogClose,
+						DialogShortcut.
+					</p>
+					<div class="flex flex-wrap items-center gap-3">
+						<Dialog>
+							<Tooltip>
+								<TooltipTrigger>
+									<DialogTrigger>Open dialog</DialogTrigger>
+								</TooltipTrigger>
+								<TooltipContent>Edit your display name</TooltipContent>
+							</Tooltip>
+							<DialogBackdrop />
+							<DialogContent>
+								<DialogTitle>Edit profile</DialogTitle>
+								<DialogDescription>
+									Update your display name. Changes apply immediately.
+								</DialogDescription>
+								<Field>
+									<FieldLabel>Display name</FieldLabel>
+									<Input name="display-name" placeholder="satish" />
+								</Field>
+								<div class="flex justify-end gap-2">
+									<DialogClose>Cancel</DialogClose>
+									<DialogClose variant="default">Save</DialogClose>
+								</div>
+							</DialogContent>
+						</Dialog>
+
+						<Dialog>
+							<DialogTrigger variant="destructive"
+								>Delete project</DialogTrigger
+							>
+							<DialogBackdrop />
+							<DialogContent>
+								<DialogTitle>Delete project?</DialogTitle>
+								<DialogDescription>
+									This permanently removes the project and its data. You can’t
+									undo this.
+								</DialogDescription>
+								<div class="flex justify-end gap-2">
+									<DialogClose>Cancel</DialogClose>
+									<DialogClose variant="destructive">Delete</DialogClose>
+								</div>
+							</DialogContent>
+						</Dialog>
+					</div>
+				</section>
+
+				<section
+					id="tooltip"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Tooltip</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Tooltip, TooltipTrigger, TooltipContent, TooltipArrow,
+						TooltipShortcut.
+					</p>
+					<div class="flex flex-wrap items-center gap-3">
+						<Tooltip>
+							<TooltipTrigger>
+								<button
+									type="button"
+									class={buttonVariants({ variant: "secondary" })}
+								>
+									Copy link
+								</button>
+							</TooltipTrigger>
+							<TooltipContent>Copy the link to this page</TooltipContent>
+						</Tooltip>
+						<Tooltip>
+							<TooltipTrigger>
+								<button
+									type="button"
+									class={buttonVariants({ variant: "secondary" })}
+								>
+									Top
+								</button>
+							</TooltipTrigger>
+							<TooltipContent side="top">Above</TooltipContent>
+						</Tooltip>
+						<Tooltip>
+							<TooltipTrigger>
+								<button
+									type="button"
+									class={buttonVariants({ variant: "secondary" })}
+								>
+									Right
+								</button>
+							</TooltipTrigger>
+							<TooltipContent side="right">Beside</TooltipContent>
+						</Tooltip>
+						<Tooltip>
+							<TooltipTrigger>
+								<button
+									type="button"
+									class={buttonVariants({ variant: "secondary" })}
+								>
+									Bottom
+								</button>
+							</TooltipTrigger>
+							<TooltipContent side="bottom" sideOffset={12}>
+								Below, 12px away
+							</TooltipContent>
+						</Tooltip>
+						<Tooltip delay={0} closeDelay={0}>
+							<TooltipTrigger>
+								<button
+									type="button"
+									class={buttonVariants({ variant: "secondary" })}
+								>
+									No delay
+								</button>
+							</TooltipTrigger>
+							<TooltipContent>Opens at once</TooltipContent>
+						</Tooltip>
+						<Tooltip>
+							<TooltipTrigger>
+								<button
+									type="button"
+									class={buttonVariants({ variant: "secondary" })}
+								>
+									Search
+								</button>
+							</TooltipTrigger>
+							<TooltipContent>
+								<span class="flex items-center gap-2">
+									Search the docs <Kbd size="sm">/</Kbd>
+								</span>
+							</TooltipContent>
+						</Tooltip>
+					</div>
+				</section>
+			</div>
+
+			<div class="flex flex-col gap-16">
+				<h2
+					class="text-xs font-semibold tracking-wider text-muted-foreground uppercase"
+				>
+					Feedback
+				</h2>
+
+				<section
+					id="toast"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Toast</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Toaster, Toast, ToastTitle, ToastDescription, ToastAction,
+						ToastClose, ToastProgress.
+					</p>
+					<div class="flex flex-wrap items-center gap-3">
+						<Button id="toast-default" variant="secondary">Default</Button>
+						<Button id="toast-success" variant="secondary">Success</Button>
+						<Button id="toast-info" variant="secondary">Info</Button>
+						<Button id="toast-warning" variant="secondary">Warning</Button>
+						<Button id="toast-error" variant="secondary">Error</Button>
+						<Button id="toast-action" variant="secondary">Action</Button>
+						<Button id="toast-promise" variant="secondary">Promise</Button>
+					</div>
+				</section>
+
+				<section
+					id="card"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Card</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Card, CardHeader, CardTitle, CardDescription, CardAction,
+						CardContent, CardFooter.
+					</p>
+					<Card class="max-w-sm">
+						<CardHeader>
+							<CardTitle>Team plan</CardTitle>
+							<CardDescription>Billed every month.</CardDescription>
+							<CardAction
+								><Badge variant="secondary">Current</Badge></CardAction
+							>
+						</CardHeader>
+						<CardContent>Five seats, unlimited projects.</CardContent>
+						<CardFooter>
+							<Button size="sm">Upgrade</Button>
+							<Dialog>
+								<DialogTrigger size="sm">Cancel plan</DialogTrigger>
+								<DialogBackdrop />
+								<DialogContent>
+									<DialogHeader>
+										<DialogTitle>Cancel your plan?</DialogTitle>
+										<DialogDescription
+											>You keep access until the month ends.</DialogDescription
+										>
+									</DialogHeader>
+									<DialogFooter>
+										<DialogClose>Keep plan</DialogClose>
+										<DialogClose variant="destructive">Cancel plan</DialogClose>
+									</DialogFooter>
+								</DialogContent>
+							</Dialog>
+						</CardFooter>
+					</Card>
+				</section>
+
+				<section
+					id="badge"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Badge</h3>
+					<p class="text-sm text-muted-foreground">Parts: Badge.</p>
+					<div class="flex flex-wrap items-center gap-2">
+						<Badge>Default</Badge>
+						<Badge variant="secondary">Secondary</Badge>
+						<Badge variant="outline">Outline</Badge>
+						<Badge variant="destructive">Failed</Badge>
+						<Badge variant="secondary"><Icon name="check" />Verified</Badge>
+						<Badge variant="outline" href="#badge">Link</Badge>
+					</div>
+				</section>
+
+				<section
+					id="alert"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Alert</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Alert, AlertTitle, AlertDescription, AlertAction.
+					</p>
+					<div class="flex max-w-md flex-col gap-3">
+						<Alert>
+							<Icon name="info" />
+							<AlertTitle>A new version is out</AlertTitle>
+							<AlertDescription
+								>Reload when you finish editing.</AlertDescription
+							>
+							<AlertAction
+								><Button size="sm" variant="secondary"
+									>Reload</Button
+								></AlertAction
+							>
+						</Alert>
+						<Alert variant="destructive">
+							<Icon name="warning" />
+							<AlertTitle>Payment failed</AlertTitle>
+							<AlertDescription
+								>Check your card details and try again.</AlertDescription
+							>
+						</Alert>
+					</div>
+				</section>
+
+				<section
+					id="table"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Table</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Table, TableCaption, TableHeader, TableBody, TableFooter,
+						TableRow, TableHead, TableCell.
+					</p>
+					<Card class="max-w-xl py-2">
+						<CardContent class="px-2">
+							<Table>
+								<TableCaption>Recent invoices.</TableCaption>
+								<TableHeader>
+									<TableRow
+										><TableHead>Invoice</TableHead><TableHead>Status</TableHead
+										><TableHead class="text-end">Amount</TableHead></TableRow
+									>
+								</TableHeader>
+								<TableBody>
+									<TableRow
+										><TableCell>INV-001</TableCell
+										><TableCell
+											><Badge variant="secondary">Paid</Badge></TableCell
+										><TableCell class="text-end tabular-nums"
+											>$250.00</TableCell
+										></TableRow
+									>
+									<TableRow
+										><TableCell>INV-002</TableCell
+										><TableCell
+											><Badge variant="destructive">Overdue</Badge></TableCell
+										><TableCell class="text-end tabular-nums"
+											>$150.00</TableCell
+										></TableRow
+									>
+								</TableBody>
+								<TableFooter>
+									<TableRow
+										><TableCell colspan="2">Total</TableCell
+										><TableCell class="text-end tabular-nums"
+											>$400.00</TableCell
+										></TableRow
+									>
+								</TableFooter>
+							</Table>
+						</CardContent>
+					</Card>
+				</section>
+
+				<section
+					id="loading"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">
+						Skeleton and Spinner
+					</h3>
+					<p class="text-sm text-muted-foreground">Parts: Skeleton, Spinner.</p>
+					<div class="flex flex-wrap items-center gap-8">
+						<div class="flex items-center gap-3" aria-busy="true">
+							<Skeleton class="size-10 rounded-full" />
+							<div class="flex flex-col gap-2">
+								<Skeleton class="h-4 w-48" /><Skeleton class="h-4 w-32" />
+							</div>
+						</div>
+						<Spinner />
+						<Spinner class="size-6" aria-label="Loading invoices" />
+					</div>
+				</section>
+
+				<section
+					id="empty"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Empty</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription,
+						EmptyContent.
+					</p>
+					<Empty class="max-w-md">
+						<EmptyHeader>
+							<EmptyMedia variant="icon"><Icon name="search" /></EmptyMedia>
+							<EmptyTitle>No projects yet</EmptyTitle>
+							<EmptyDescription
+								>Create a project to see it here.</EmptyDescription
+							>
+						</EmptyHeader>
+						<EmptyContent><Button size="sm">New project</Button></EmptyContent>
+					</Empty>
+				</section>
+
+				<section
+					id="button-group"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Button group</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: ButtonGroup, ButtonGroupText, ButtonGroupSeparator.
+					</p>
+					<div class="flex flex-wrap items-start gap-4">
+						<ButtonGroup aria-label="View">
+							<Button variant="outline">Day</Button>
+							<Button variant="outline">Week</Button>
+							<Button variant="outline">Month</Button>
+						</ButtonGroup>
+						<ButtonGroup aria-label="Save">
+							<Button>Save</Button>
+							<ButtonGroupSeparator />
+							<Menu>
+								<MenuTrigger
+									variant="default"
+									size="icon"
+									aria-label="More ways to save"
+									><Icon name="caret-down" /></MenuTrigger
+								>
+								<MenuContent align="end">
+									<MenuItem value="draft">Save as draft</MenuItem>
+									<MenuItem value="copy">Save a copy</MenuItem>
+								</MenuContent>
+							</Menu>
+						</ButtonGroup>
+						<ButtonGroup aria-label="Address">
+							<ButtonGroupText>https://</ButtonGroupText>
+							<Button variant="outline">raybel.dev</Button>
+						</ButtonGroup>
+						<ButtonGroup orientation="vertical" aria-label="Zoom">
+							<Button variant="outline" size="icon" aria-label="Zoom in"
+								><Icon name="plus" /></Button
+							>
+							<Button variant="outline" size="icon" aria-label="Zoom out"
+								><Icon name="minus" /></Button
+							>
+						</ButtonGroup>
+					</div>
+				</section>
+
+				<section
+					id="code"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">
+						Code block and Copy button
+					</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockActions,
+						CodeBlockCopyButton, CodeBlockContent, CodeBlockLine,
+						CodeBlockFooter, CodeBlockExpand, CopyButton.
+					</p>
+					<div class="flex max-w-xl flex-col gap-4">
+						<CodeBlock>
+							<CodeBlockHeader>
+								<CodeBlockTitle>
+									<Icon name="file" slot="icon" />greet.ts
+								</CodeBlockTitle>
+								<CodeBlockActions>
+									<CodeBlockCopyButton value={sample} />
+								</CodeBlockActions>
+							</CodeBlockHeader>
+							<CodeBlockContent
+								code={sample}
+								lang="ts"
+								lineNumbers
+								highlight={[2]}
+							/>
+						</CodeBlock>
+						<CodeBlock>
+							<CodeBlockContent
+								code={sample}
+								lang="ts"
+								removed={[1]}
+								added={[2]}
+							/>
+							<CodeBlockActions>
+								<CodeBlockCopyButton value={sample} />
+							</CodeBlockActions>
+						</CodeBlock>
+						<CodeBlock size="sm" variant="destructive">
+							<CodeBlockHeader>
+								<CodeBlockTitle>Build failed</CodeBlockTitle>
+							</CodeBlockHeader>
+							<CodeBlockContent wrap>
+								<CodeBlockLine>$ pnpm build</CodeBlockLine>
+								<CodeBlockLine variant="highlighted"
+									>{buildError}</CodeBlockLine
+								>
+							</CodeBlockContent>
+						</CodeBlock>
+						<CodeBlock>
+							<CodeBlockContent
+								code={longSample}
+								lang="ts"
+								lineNumbers
+								collapsible
+							/>
+							<CodeBlockFooter><CodeBlockExpand /></CodeBlockFooter>
+						</CodeBlock>
+						<div class="flex items-center gap-2">
+							<CopyButton
+								value="raybel add button"
+								variant="outline"
+								size="icon"
+							/>
+							<CopyButton value="raybel add button" variant="outline" size="sm">
+								<Icon name="copy" class="in-data-copied:hidden" />
+								<Icon name="check" class="hidden in-data-copied:block" />
+								Copy command
+							</CopyButton>
+						</div>
+					</div>
+				</section>
+
+				<section id="timeline" class="flex scroll-mt-20 flex-col gap-6">
+					<h2 class="text-xl font-semibold tracking-tight">Timeline</h2>
+					<p class="text-sm text-muted-foreground">
+						Parts: Timeline, TimelineConnector, TimelineDescription,
+						TimelineItem, TimelineMarker, TimelineTime, TimelineTitle.
+					</p>
+					<div class="grid max-w-3xl gap-8">
+						{(["vertical", "horizontal"] as const).map((orientation) => (
+							<Timeline
+								orientation={orientation}
+								aria-label={`Order, ${orientation}`}
+							>
+								{(
+									[
+										["complete", "Ordered", "2026-11-01", "Nov 1"],
+										["current", "Shipped", "2026-11-03", "Nov 3"],
+										["upcoming", "Delivered", "2026-11-05", "Nov 5"],
+									] as const
+								).map(([status, title, date, text], index) => (
+									<TimelineItem status={status}>
+										<TimelineMarker>{index + 1}</TimelineMarker>
+										<TimelineConnector />
+										<TimelineTitle>{title}</TimelineTitle>
+										<TimelineTime>
+											<time datetime={date}>{text}</time>
+										</TimelineTime>
+										<TimelineDescription>
+											Step {index + 1} of 3.
+										</TimelineDescription>
+									</TimelineItem>
+								))}
+							</Timeline>
+						))}
+					</div>
+				</section>
+				<section
+					id="theme-toggle"
+					class="flex scroll-mt-28 flex-col gap-8 lg:scroll-mt-20"
+				>
+					<h3 class="text-xl font-semibold tracking-tight">Theme toggle</h3>
+					<p class="text-sm text-muted-foreground">
+						Parts: ThemeToggle, ThemeToggleScript (in the head). The working one
+						is in the header.
+					</p>
+				</section>
+			</div>
+		</main>
+	</div>
+</Layout>
+
+<script>
+import { type ToastOptions, toast } from "@/components/ui/toast/toast";
+
+document
+	.getElementById("demo-button-pending")
+	?.closest("ui-button")
+	?.addEventListener("action", (event) => {
+		(
+			event as CustomEvent<{ waitUntil: (promise: Promise<unknown>) => void }>
+		).detail.waitUntil(
+			new Promise((resolve) => window.setTimeout(resolve, 1200)),
+		);
+	});
+
+const toastDemos: Record<string, ToastOptions> = {
+	"toast-default": {
+		title: "Event created",
+		description: "Sunday, December 3 at 9:00 AM",
+	},
+	"toast-success": {
+		type: "success",
+		title: "Changes saved",
+		description: "Your deployment is live.",
+	},
+	"toast-info": {
+		type: "info",
+		title: "Update ready",
+		description: "Reload when you finish editing.",
+	},
+	"toast-warning": {
+		type: "warning",
+		title: "Storage almost full",
+		description: "92% of your quota is in use.",
+	},
+	"toast-error": {
+		type: "error",
+		title: "Could not save",
+		description: "Check your connection and try again.",
+	},
+};
+for (const [id, options] of Object.entries(toastDemos)) {
+	document
+		.getElementById(id)
+		?.addEventListener("click", () =>
+			toast(options as Parameters<typeof toast>[0]),
+		);
+}
+document.getElementById("toast-action")?.addEventListener("click", () => {
+	const id = toast({
+		title: "Event created",
+		description: "You can undo this action.",
+		action: {
+			label: "Undo",
+			onAction() {
+				toast.dismiss(id);
+				toast({ title: "Event creation undone" });
+			},
+		},
+	});
+});
+document.getElementById("toast-promise")?.addEventListener("click", () => {
+	toast.promise(
+		new Promise<string>((resolve) => setTimeout(() => resolve("Event"), 1200)),
+		{
+			loading: { title: "Creating event", description: "This takes a moment." },
+			success: (name) => ({
+				title: `${name} created`,
+				description: "Sunday, December 3 at 9:00 AM",
+			}),
+			error: {
+				title: "Could not create event",
+				description: "Check your connection and try again.",
+			},
+		},
+	);
+});
+
+for (const form of document.querySelectorAll<HTMLFormElement>(
+	"#demo-combobox-form, #demo-checkbox-form, #demo-radio-group-form",
+)) {
+	const output = form.querySelector("output");
+	if (!output) continue;
+	form.addEventListener("submit", (event) => {
+		event.preventDefault();
+		const data = new URLSearchParams(
+			new FormData(form) as unknown as Record<string, string>,
+		);
+		output.value = `Sent: ${data.toString() || "(nothing)"}`;
+	});
+	form.addEventListener("reset", () => {
+		output.value = "";
+	});
+}
+
+const writeMenuChoice = (id: string, outputId: string) => {
+	document.getElementById(id)?.addEventListener("action", (event) => {
+		const output = document.getElementById(outputId);
+		if (!output || !(event instanceof CustomEvent)) return;
+		const detail = event.detail as {
+			value?: string;
+			checked?: boolean;
+		};
+		if (detail.checked !== undefined)
+			output.textContent = `${detail.value} ${detail.checked ? "on" : "off"}`;
+		else output.textContent = detail.value ?? "nothing yet";
+	});
+};
+writeMenuChoice("demo-menu-events", "demo-menu-events-output");
+writeMenuChoice("demo-menu-master", "demo-menu-master-output");
+</script>

@@ -1,0 +1,40 @@
+{
+  "name": "avatar",
+  "registryDependencies": [
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/avatar/Avatar.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { type AvatarSize, avatarClass, avatarSizeClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** Diameter of the circle. Defaults to \"default\" (32px). */\n\tsize?: AvatarSize;\n\t/** Logs every loading-status change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\tsize = \"default\",\n\tdebug = false,\n\tclass: className,\n\t...rest\n} = Astro.props;\n---\n\n<ui-avatar\n\tdata-slot=\"avatar\"\n\tdata-size={size}\n\tdebug={debug || undefined}\n\tclass={cn(avatarClass, avatarSizeClass[size], className)}\n\t{...rest}\n>\n\t<slot />\n</ui-avatar>\n\n<script>\nimport \"@ui-sdk/web/avatar\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/avatar/AvatarBadge.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<span\n\tdata-slot=\"avatar-badge\"\n\tclass={cn(\n\t\t\"absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground ring-2 ring-background select-none\",\n\t\t\"group-data-[size=xs]/avatar:size-1.5 group-data-[size=xs]/avatar:[&_svg]:hidden\",\n\t\t\"group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&_svg]:hidden\",\n\t\t\"group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&_svg]:size-2\",\n\t\t\"group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&_svg]:size-2\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</span>\n"
+    },
+    {
+      "path": "components/ui/avatar/AvatarFallback.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** Milliseconds to wait before showing the fallback, so a fast image does not flash initials. */\n\tdelay?: number;\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the fallback to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tdelay,\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n{/* Initials or an <Icon>. Hidden once the image has loaded, so it is not read out twice. */}\n<ui-avatar-fallback\n\tdata-slot={asChild ? undefined : \"avatar-fallback\"}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tdelay={delay}\n\tclass={cn(\n\t\t\"flex size-full items-center justify-center rounded-full bg-muted font-medium text-muted-foreground\",\n\t\t\"text-sm group-data-[size=sm]/avatar:text-xs group-data-[size=xs]/avatar:text-[0.625rem]\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</ui-avatar-fallback>\n"
+    },
+    {
+      "path": "components/ui/avatar/AvatarGroup.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"avatar-group\"\n\tclass={cn(\n\t\t\"group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+    },
+    {
+      "path": "components/ui/avatar/AvatarGroupCount.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { avatarSizeClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"avatar-group-count\"\n\tclass={cn(\n\t\t\"relative flex shrink-0 items-center justify-center rounded-full bg-muted text-sm text-muted-foreground ring-2 ring-background\",\n\t\tavatarSizeClass.default,\n\t\t\"group-has-[[data-size=xs]]/avatar-group:size-5 group-has-[[data-size=xs]]/avatar-group:text-[0.625rem]\",\n\t\t\"group-has-[[data-size=sm]]/avatar-group:size-6 group-has-[[data-size=sm]]/avatar-group:text-xs\",\n\t\t\"group-has-[[data-size=lg]]/avatar-group:size-10 group-has-[[data-size=lg]]/avatar-group:text-base\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+    },
+    {
+      "path": "components/ui/avatar/AvatarImage.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"img\"> & {\n\t/** The person's name, or \"\" when their name is already written next to the avatar. */\n\talt: string;\n};\n\nconst { alt, class: className, ...rest } = Astro.props;\n---\n\n<img\n\tdata-slot=\"avatar-image\"\n\talt={alt}\n\tclass={cn(\"aspect-square size-full rounded-full object-cover\", className)}\n\t{...rest}\n>\n"
+    },
+    {
+      "path": "components/ui/avatar/variants.ts",
+      "content": "/** Diameter, text size and icon size of an avatar. */\nexport type AvatarSize = \"xs\" | \"sm\" | \"default\" | \"lg\";\n\n/** The circle, by size. Text and icon sizes are set here and inherited by the fallback. */\nexport const avatarSizeClass: Record<AvatarSize, string> = {\n  xs: \"size-5 text-[0.625rem] [&_svg]:size-3\",\n  sm: \"size-6 text-xs [&_svg]:size-3.5\",\n  default: \"size-8 text-sm [&_svg]:size-4\",\n  lg: \"size-10 text-base [&_svg]:size-5\",\n};\n\n/**\n * The circle every avatar shares. The image and fallback clip themselves to the\n * circle so a badge can sit on the corner.\n */\nexport const avatarClass =\n  \"group/avatar relative isolate inline-flex shrink-0 select-none overflow-visible rounded-full border border-border align-middle \" +\n  // Until the script runs, an image and its fallback would sit side by side.\n  \"[&:not(:defined):has(>img)>ui-avatar-fallback]:hidden\";\n"
+    }
+  ]
+}

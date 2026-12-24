@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"thead">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<thead
+	data-slot="table-header"
+	class={cn("[&_tr]:border-b", className)}
+	{...rest}
+>
+	<slot />
+</thead>

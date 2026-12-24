@@ -1,0 +1,81 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { listPanelClass, listScrollerClass, popupClass } from "@/lib/ui/popup";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Side of the submenu trigger the menu opens on. Defaults to "right". */
+	side?:
+		| "top"
+		| "bottom"
+		| "left"
+		| "right"
+		| "start"
+		| "end"
+		| "inline-start"
+		| "inline-end";
+	/** Alignment along that side. Defaults to "start". */
+	align?: "start" | "center" | "end";
+	/** Gap between the trigger and the menu, in pixels. */
+	sideOffset?: number;
+	/** Shift along the anchor, in pixels. */
+	alignOffset?: number;
+	/** Space kept from the viewport edges, in pixels. */
+	collisionPadding?: number;
+	/** Space kept between the arrow and the submenu's corners, in pixels. */
+	arrowPadding?: number;
+	/** CSS selector of the element to place the submenu against, instead of the trigger. */
+	anchor?: string;
+	/** Where focus goes when the submenu closes: "trigger", "none" or a CSS selector. */
+	finalFocus?: "none" | string | "trigger";
+	/** Keep the submenu in the page, hidden, while closed. */
+	keepMounted?: boolean;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	side = "right",
+	align = "start",
+	sideOffset,
+	class: className,
+	alignOffset,
+	collisionPadding,
+	arrowPadding,
+	finalFocus,
+	keepMounted,
+	asChild,
+	...rest
+} = Astro.props;
+---
+
+<ui-menu-sub-content
+	data-slot={asChild ? undefined : "menu-content"}
+	hidden
+	side={side}
+	align={align}
+	side-offset={sideOffset}
+	class={cn(
+		"z-50 flex origin-(--transform-origin) rounded-md flex-col overflow-hidden has-[>ui-menu-arrow]:overflow-visible",
+		popupClass,
+		listPanelClass,
+		// After listPanelClass, or its anchor width would replace this.
+		"min-w-48",
+		className,
+	)}
+	align-offset={alignOffset}
+	collision-padding={collisionPadding}
+	arrow-padding={arrowPadding}
+	final-focus={finalFocus}
+	keep-mounted={keepMounted === false ? "false" : keepMounted}
+	as-child={asChild || undefined}
+	{...rest}
+>
+	{/* An arrow sits outside the scroller, which would clip it. */}
+	<slot name="arrow" />
+	<div class={listScrollerClass}>
+		<slot />
+	</div>
+</ui-menu-sub-content>

@@ -1,0 +1,100 @@
+---
+import { Code } from "astro:components";
+import type { ComponentProps, HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** The source to highlight. Leave it out to write CodeBlockLine parts yourself. */
+	code?: string;
+	/** Highlighting language. Defaults to "astro". */
+	lang?: ComponentProps<typeof Code>["lang"];
+	/** Numbers each line. */
+	lineNumbers?: boolean;
+	/** The number of the first line. Defaults to 1. */
+	startLine?: number;
+	/** Wraps long lines instead of scrolling sideways. */
+	wrap?: boolean;
+	/** Lines of `code` to highlight, counting from 1. */
+	highlight?: number[];
+	/** Lines of `code` marked as added. */
+	added?: number[];
+	/** Lines of `code` marked as removed. */
+	removed?: number[];
+	/** Caps the height until a CodeBlockExpand in the footer opens it. */
+	collapsible?: boolean;
+};
+
+const {
+	code,
+	lang = "astro",
+	lineNumbers = false,
+	startLine = 1,
+	wrap = false,
+	highlight = [],
+	added = [],
+	removed = [],
+	collapsible = false,
+	tabindex = 0,
+	class: className,
+	...rest
+} = Astro.props;
+
+const variantOf = (line: number) =>
+	(highlight.includes(line) && "highlighted") ||
+	(added.includes(line) && "added") ||
+	(removed.includes(line) && "removed") ||
+	"default";
+
+/** Marks each highlighted line the way CodeBlockLine does. */
+const lines = {
+	line(node: { properties: Record<string, unknown> }, line: number) {
+		node.properties["data-slot"] = "code-block-line";
+		node.properties["data-variant"] = variantOf(line);
+	},
+};
+
+// A <pre> keeps every space, so hand-written lines are trimmed before they go in.
+const written =
+	code === undefined ? (await Astro.slots.render("default")).trim() : "";
+---
+
+{/* This element scrolls, so a `max-h-*` class caps it. The highlighter sets colours inline, so overriding them needs `!`. */}
+<div
+	data-slot="code-block-content"
+	data-collapsible={collapsible || undefined}
+	dir="ltr"
+	tabindex={tabindex}
+	style={lineNumbers ? `--code-line: ${startLine - 1}` : undefined}
+	class={cn(
+		"overflow-auto outline-none scrollbar-thin focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+		"[&_pre]:m-0 [&_pre]:w-max [&_pre]:min-w-full [&_pre]:overflow-visible! [&_pre]:bg-transparent! [&_pre]:py-3.5 [&_pre]:font-mono [&_pre]:text-[0.8125rem] [&_pre]:leading-[1.65] in-data-[size=sm]:[&_pre]:py-2.5 in-data-[size=sm]:[&_pre]:text-xs",
+		"[&_code]:grid [&_code]:bg-transparent [&_code]:p-0 [&_span]:font-mono dark:[&_span]:text-(--shiki-dark)!",
+		"[&_code>*]:relative [&_code>*]:min-h-[1lh] [&_code>*]:px-4",
+		// Keeps a long line clear of floating actions.
+		"group-has-[>[data-slot=code-block-actions]]/code-block:[&_code>*]:pe-14",
+		"[&_[data-variant=highlighted]]:bg-muted [&_[data-variant=highlighted]]:shadow-[inset_2px_0_0_var(--muted-foreground)]",
+		// The + and - say what a line is without relying on its colour.
+		"[&_[data-variant=added]]:bg-emerald-500/12 [&_[data-variant=added]]:after:content-['+'] [&_[data-variant=removed]]:bg-destructive/12 [&_[data-variant=removed]]:after:content-['-'] [&_code>*]:after:absolute [&_code>*]:after:start-1.5",
+		lineNumbers &&
+			"[&_pre]:[counter-reset:line_var(--code-line)] [&_code>*]:ps-14 [&_code>*]:after:start-11.5 [&_code>*]:[counter-increment:line] [&_code>*]:before:absolute [&_code>*]:before:start-0 [&_code>*]:before:w-10 [&_code>*]:before:select-none [&_code>*]:before:text-end [&_code>*]:before:text-muted-foreground [&_code>*]:before:content-[counter(line)]",
+		wrap && "[&_pre]:w-full [&_pre]:whitespace-pre-wrap [&_pre]:break-words",
+		"scroll-fade-xy",
+		// Collapsed code fades at the bottom however little is hidden.
+		collapsible &&
+			"max-h-64 overflow-x-auto overflow-y-hidden in-data-expanded:max-h-none in-data-expanded:overflow-y-auto [animation-range:0_1px,calc(100%-1px)_100%,0_6rem,calc(100%-6rem)_100%]! not-supports-[animation-timeline:scroll()]:not-in-data-expanded:[--scroll-fade-end:2.5rem]",
+		className,
+	)}
+	{...rest}
+>
+	{code === undefined ? (
+		<Fragment set:html={`<pre><code>${written}</code></pre>`} />
+	) : (
+		<Code
+			code={code.trimEnd()}
+			lang={lang}
+			wrap={wrap}
+			transformers={[lines]}
+			themes={{ light: "github-light", dark: "github-dark" }}
+		/>
+	)}
+</div>

@@ -1,0 +1,23 @@
+{
+  "name": "badge",
+  "registryDependencies": [
+    "define",
+    "theme",
+    "utils"
+  ],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "components/ui/badge/Badge.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { type BadgeVariant, badgeVariants } from \"./variants\";\n\ntype Props = (HTMLAttributes<\"span\"> | HTMLAttributes<\"a\">) & {\n\t/** Visual style. Defaults to \"default\". */\n\tvariant?: BadgeVariant;\n\t/** Renders the badge as a link to this URL. */\n\thref?: string;\n};\n\nconst { variant = \"default\", href, class: className, ...rest } = Astro.props;\nconst Tag = href ? \"a\" : \"span\";\nconst classes = badgeVariants({ variant, class: className });\n---\n\n<rb-badge class=\"contents\">\n\t<Tag data-ui=\"badge\" data-slot=\"badge\" href={href} class={classes} {...rest}>\n\t\t<slot />\n\t</Tag>\n</rb-badge>\n\n<script>\nimport \"./badge\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/badge/badge.ts",
+      "content": "import { defineElement } from \"@/lib/ui/define\";\n\n// A small label. The primitive binds to the element inside <rb-badge>.\ndefineElement(\"badge\", { child: '[data-slot=\"badge\"]' });\n"
+    },
+    {
+      "path": "components/ui/badge/variants.ts",
+      "content": "import { cn } from \"@/lib/ui/utils\";\n\n/** Visual style of a badge. */\nexport type BadgeVariant = \"default\" | \"secondary\" | \"outline\" | \"destructive\";\n\nconst base =\n  \"inline-flex w-fit max-w-full shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-sm border border-transparent px-2 py-0.5 text-xs font-medium no-underline [&_svg]:size-3 [&_svg]:shrink-0\";\n\nconst variants: Record<BadgeVariant, string> = {\n  default: \"bg-primary text-primary-foreground\",\n  secondary: \"bg-secondary text-secondary-foreground\",\n  outline: \"border-input bg-card text-foreground\",\n  destructive: \"bg-destructive/10 text-destructive\",\n};\n\n/** Classes for a badge. */\nexport function badgeVariants(\n  opts: { variant?: BadgeVariant; class?: Parameters<typeof cn>[0] } = {},\n) {\n  const { variant = \"default\" } = opts;\n  return cn(base, variants[variant], opts.class);\n}\n"
+    }
+  ]
+}

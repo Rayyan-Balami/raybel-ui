@@ -1,0 +1,20 @@
+---
+import type { ComponentProps } from "astro/types";
+import Button from "@/components/ui/button/Button.astro";
+
+type Props = ComponentProps<typeof Button>;
+
+const { variant = "link", size = "xs", ...rest } = Astro.props;
+---
+
+{/* Opens a `collapsible` CodeBlockContent. Its footer hides when the code already fits. */}
+<Button
+	{...rest}
+	variant={variant}
+	size={size}
+	data-part="code-block-expand-trigger"
+	aria-expanded="false"
+>
+	<span class="in-aria-expanded:hidden">Show more</span>
+	<span class="hidden in-aria-expanded:inline">Show less</span>
+</Button>

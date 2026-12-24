@@ -1,0 +1,29 @@
+---
+import Sidebar from "../components/site/Sidebar.astro";
+import Site from "./Site.astro";
+
+type Props = {
+	/** Page name. The site name is added. */
+	title: string;
+	/** For search engines and link previews. */
+	description: string;
+};
+const column =
+	"sticky top-17.5 hidden h-[calc(100dvh-4.375rem)] shrink-0 overflow-y-auto pt-10 pb-8 scrollbar-thin";
+---
+
+<Site {...Astro.props}>
+	<div class="flex px-4 sm:px-10">
+		<aside class:list={[column, "-ms-2.5 w-52 pe-4 lg:block"]}>
+			<Sidebar />
+		</aside>
+		<main id="content" class="min-w-0 flex-1">
+			<div class="mx-auto max-w-3xl pt-10 pb-24 lg:px-10">
+				<slot />
+			</div>
+		</main>
+		<aside class:list={[column, "w-64 ps-6 xl:block"]}>
+			<slot name="aside" />
+		</aside>
+	</div>
+</Site>

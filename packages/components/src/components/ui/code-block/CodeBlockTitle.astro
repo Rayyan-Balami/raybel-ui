@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+{/* A file name or a short label. An <Icon slot="icon"> goes before it. */}
+<div
+	data-slot="code-block-title"
+	class={cn(
+		"flex min-w-0 flex-1 items-center gap-2 font-mono text-xs in-data-[variant=destructive]:text-destructive [&>svg]:opacity-70",
+		className,
+	)}
+	{...rest}
+>
+	<slot name="icon" />
+	<span class="truncate"><slot /></span>
+</div>

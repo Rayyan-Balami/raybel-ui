@@ -1,0 +1,62 @@
+---
+import type { MarkdownHeading } from "astro";
+
+type Props = {
+	/** The page's headings. */
+	headings: MarkdownHeading[];
+};
+const shown = Astro.props.headings.filter(
+	(h) => h.depth === 2 || h.depth === 3,
+);
+---
+
+{shown.length > 0 && (
+	<nav
+		aria-label="On this page"
+		class="flex flex-col text-[0.8125rem]"
+		data-toc
+	>
+		<p class="mb-3 font-mono text-[0.6875rem] tracking-widest text-muted-foreground uppercase">
+			On this page
+		</p>
+		{shown.map((heading) => (
+			<a
+				href={`#${heading.slug}`}
+				class:list={[
+					"py-[3px] text-muted-foreground no-underline hover:text-foreground data-active:font-medium data-active:text-foreground",
+					heading.depth === 3 && "ps-3",
+				]}
+			>
+				{heading.text}
+			</a>
+		))}
+		<a
+			href="#content"
+			class="mt-4 text-muted-foreground no-underline hover:text-foreground"
+		>
+			Scroll to top
+		</a>
+	</nav>
+)}
+
+<script>
+const links = [
+	...document.querySelectorAll<HTMLAnchorElement>(
+		"[data-toc] a:not([href='#content'])",
+	),
+];
+const targets = links.map((a) => document.getElementById(a.hash.slice(1)));
+// The current section is the last heading that has passed the header.
+const update = () => {
+	let current = 0;
+	targets.forEach((target, i) => {
+		if (target && target.getBoundingClientRect().top < 100) current = i;
+	});
+	for (const [i, a] of links.entries())
+		a.toggleAttribute("data-active", i === current);
+};
+if (links.length) {
+	addEventListener("scroll", update, { passive: true });
+	update();
+}
+</script>

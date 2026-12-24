@@ -1,0 +1,93 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import Dialog from "@/components/ui/dialog/Dialog.astro";
+import DialogBackdrop from "@/components/ui/dialog/DialogBackdrop.astro";
+import DialogContent from "@/components/ui/dialog/DialogContent.astro";
+import DialogTitle from "@/components/ui/dialog/DialogTitle.astro";
+import DialogTrigger from "@/components/ui/dialog/DialogTrigger.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import ThemeToggle from "@/components/ui/theme-toggle/ThemeToggle.astro";
+import { navLinkClass } from "../../lib/nav";
+import Search from "./Search.astro";
+import Sidebar from "./Sidebar.astro";
+
+const path = Astro.url.pathname;
+const links = [
+	{
+		label: "Docs",
+		href: "/docs",
+		active: path.startsWith("/docs") && !path.startsWith("/docs/components"),
+	},
+	{
+		label: "Components",
+		href: "/docs/components",
+		active: path.startsWith("/docs/components"),
+	},
+];
+---
+
+{/* The fade hangs under the solid bar and thins out early, so it does not read as a glow. */}
+<header
+	class="sticky top-0 z-30 bg-background px-4 sm:px-10 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-8 after:bg-linear-to-b after:from-background after:via-background/50 after:via-35% after:to-transparent"
+	data-pagefind-ignore
+>
+	<div class="flex h-17.5 items-center gap-3">
+		<Dialog>
+			<DialogTrigger
+				variant="ghost"
+				size="icon-sm"
+				class="lg:hidden"
+				aria-label="Open menu"
+			>
+				<Icon name="panel-left" />
+			</DialogTrigger>
+			<DialogBackdrop />
+			<DialogContent class="max-h-[80dvh] w-full max-w-xs overflow-y-auto">
+				<DialogTitle class="sr-only">Menu</DialogTitle>
+				<nav aria-label="Main" class="mb-4 flex flex-col border-b pb-4">
+					{links.map((link) => (
+						<a
+							href={link.href}
+							aria-current={link.active ? "page" : undefined}
+							class={navLinkClass}
+						>
+							{link.label}
+						</a>
+					))}
+				</nav>
+				<Sidebar />
+			</DialogContent>
+		</Dialog>
+		<a
+			href="/"
+			class="font-semibold tracking-tight text-foreground no-underline"
+			>raybel/ui</a
+		>
+		<nav aria-label="Main" class="ms-6 hidden items-center gap-6 sm:flex">
+			{links.map((link) => (
+				<a
+					href={link.href}
+					aria-current={link.active ? "page" : undefined}
+					class="text-sm text-muted-foreground no-underline hover:text-foreground aria-[current=page]:text-foreground"
+				>
+					{link.label}
+				</a>
+			))}
+		</nav>
+		<div class="ms-auto flex items-center gap-2 sm:gap-4">
+			<Button href="/docs/installation" size="sm" class="hidden md:inline-flex">
+				Quickstart
+			</Button>
+			<Search />
+			<Button
+				href="https://github.com/Rayyan-Balami/raybel-ui"
+				variant="outline"
+				size="icon-sm"
+				aria-label="GitHub"
+			>
+				<Icon name="github" />
+			</Button>
+			<ThemeToggle variant="outline" size="icon-sm" />
+		</div>
+	</div>
+</header>

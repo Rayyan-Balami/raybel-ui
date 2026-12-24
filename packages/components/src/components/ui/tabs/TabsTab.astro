@@ -1,0 +1,50 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = Omit<HTMLAttributes<"button">, "type" | "role" | "value"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Unique value that links this tab to its TabsPanel. */
+	value: string;
+	/** Stops this tab from being selected. */
+	disabled?: boolean;
+	/** Marks the tab in the tabs `defaultValue`, so it looks selected before the script runs. */
+	defaultSelected?: boolean;
+};
+
+const {
+	value,
+	disabled = false,
+	defaultSelected = false,
+	class: className,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-tabs-tab
+	for={htmlFor}
+	value={value}
+	disabled={disabled || undefined}
+	class="contents"
+>
+	<button
+		type="button"
+		data-selected={defaultSelected || undefined}
+		class={cn(
+			"m-0 inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent px-3 text-sm font-medium text-muted-foreground",
+			"transition-[color,border-color] duration-(--duration-ui) ease-[var(--ease-in)] motion-reduce:transition-none hover:text-foreground data-selected:text-foreground",
+			"outline-none focus-visible:border-border-strong",
+			// The sliding indicator needs the script, so until then the tab carries the fill.
+			"in-[ui-tabs-tab:not(:defined)]:group-data-[variant=default]/tabs-list:data-selected:border-border in-[ui-tabs-tab:not(:defined)]:group-data-[variant=default]/tabs-list:data-selected:bg-card",
+			"in-[ui-tabs-tab:not(:defined)]:group-data-[variant=ghost]/tabs-list:data-selected:border-border in-[ui-tabs-tab:not(:defined)]:group-data-[variant=ghost]/tabs-list:data-selected:bg-muted",
+			"group-data-[variant=line]/tabs-list:rounded-none group-data-[variant=line]/tabs-list:px-0",
+			"disabled:pointer-events-none disabled:opacity-40 data-disabled:pointer-events-none data-disabled:opacity-40 [&_svg]:size-4",
+			className,
+		)}
+		{...rest}
+	>
+		<slot />
+	</button>
+</ui-tabs-tab>

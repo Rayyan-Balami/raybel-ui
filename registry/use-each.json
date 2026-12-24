@@ -1,0 +1,11 @@
+{
+  "name": "use-each",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/ui/use-each.ts",
+      "content": "/** Run `setup` once on every element matching `selector`, including those added to the page later. */\nexport function useEach<T extends Element = HTMLElement>(\n  selector: string,\n  setup: (element: T) => void,\n) {\n  const done = new WeakSet<Element>();\n  const scan = () => {\n    for (const element of document.querySelectorAll<T>(selector)) {\n      if (done.has(element)) continue;\n      done.add(element);\n      setup(element);\n    }\n  };\n  scan();\n  const observer = new MutationObserver(scan);\n  observer.observe(document.documentElement, {\n    childList: true,\n    subtree: true,\n  });\n  return { stop: () => observer.disconnect() };\n}\n"
+    }
+  ]
+}

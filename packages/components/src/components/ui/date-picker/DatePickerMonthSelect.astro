@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import ComboboxItem from "@/components/ui/combobox/ComboboxItem.astro";
+import DatePickerHeaderCombobox from "./DatePickerHeaderCombobox.astro";
+import { calendarMonthOptions } from "./months";
+
+type Props = HTMLAttributes<"div">;
+
+const { ...rest } = Astro.props;
+---
+
+<DatePickerHeaderCombobox
+	{...rest}
+	control="month"
+	triggerLabel="Month"
+	searchPlaceholder="Search month"
+	emptyLabel="No month found."
+>
+	{calendarMonthOptions.map((month) => (
+		<ComboboxItem value={month.value} label={month.label}>
+			{month.label}
+		</ComboboxItem>
+	))}
+</DatePickerHeaderCombobox>

@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"span"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+	/** Keys shown beside the hint, like "mod+s". */
+	shortcut?: string;
+};
+
+const {
+	class: className,
+	asChild = false,
+	for: htmlFor,
+	shortcut,
+	...rest
+} = Astro.props;
+---
+
+<ui-tooltip-shortcut
+	for={htmlFor}
+	as-child={asChild || undefined}
+	class={cn("ms-1.5 opacity-70", className)}
+	shortcut={shortcut}
+	{...rest}
+>
+	<slot />
+</ui-tooltip-shortcut>

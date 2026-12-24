@@ -1,0 +1,15 @@
+{
+  "name": "panel-button",
+  "registryDependencies": [
+    "button",
+    "icon",
+    "theme"
+  ],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "components/ui/panel-button/PanelButton.astro",
+      "content": "---\nimport type { ComponentProps } from \"astro/types\";\nimport Button from \"@/components/ui/button/Button.astro\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\n\ntype Props = ComponentProps<typeof Button> & {\n\t/** Which edge the panel sits on: the icon shows a panel on that side. Defaults to \"left\". */\n\tside?: \"left\" | \"right\";\n};\n\nconst {\n\tside = \"left\",\n\tsize = \"icon\",\n\t\"aria-label\": ariaLabel = \"Toggle panel\",\n\tclass: className,\n\t...rest\n} = Astro.props;\n---\n\n<Button {...rest} size={size} aria-label={ariaLabel} class={className}>\n\t<slot><Icon name={`panel-${side}`} /></slot>\n</Button>\n"
+    }
+  ]
+}

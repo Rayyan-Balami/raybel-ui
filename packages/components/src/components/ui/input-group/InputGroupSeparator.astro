@@ -1,0 +1,38 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { FieldSize } from "@/components/ui/field/variants";
+import { cn } from "@/lib/ui/utils";
+import {
+	inputGroupSeparatorLineClass,
+	inputGroupSeparatorTextVariants,
+} from "./variants";
+
+type Props = HTMLAttributes<"span"> & {
+	/** Matches `InputGroup` size. Defaults to `default`. */
+	size?: FieldSize;
+};
+
+const { size = "default", class: className, ...rest } = Astro.props;
+const hasLabel = Astro.slots.has("default");
+---
+
+{hasLabel ? (
+	<span
+		data-slot="input-group-separator"
+		aria-hidden="true"
+		class={inputGroupSeparatorTextVariants({
+			size,
+			class: className ?? undefined,
+		})}
+		{...rest}
+	>
+		<slot />
+	</span>
+) : (
+	<span
+		data-slot="input-group-separator"
+		aria-hidden="true"
+		class={cn(inputGroupSeparatorLineClass, className)}
+		{...rest}
+	/>
+)}

@@ -1,0 +1,133 @@
+---
+import "./date-picker.css";
+import type { HTMLAttributes } from "astro/types";
+import { popupClass } from "@/lib/ui/popup";
+import { cn } from "@/lib/ui/utils";
+import DatePickerDay from "./DatePickerDay.astro";
+import DatePickerGrid from "./DatePickerGrid.astro";
+import DatePickerHeading from "./DatePickerHeading.astro";
+import DatePickerMonthSelect from "./DatePickerMonthSelect.astro";
+import DatePickerNext from "./DatePickerNext.astro";
+import DatePickerPrevious from "./DatePickerPrevious.astro";
+import DatePickerWeekday from "./DatePickerWeekday.astro";
+import DatePickerWeekdays from "./DatePickerWeekdays.astro";
+import DatePickerWeeks from "./DatePickerWeeks.astro";
+import DatePickerYearSelect from "./DatePickerYearSelect.astro";
+
+type Props = HTMLAttributes<"div"> & {
+	/** How many month grids to show. Defaults to 1. Use 2 for a range; a narrow screen shows one. */
+	months?: 1 | 2;
+	/** Side of the trigger the popup opens on. It flips when there is no room. */
+	side?:
+		| "top"
+		| "bottom"
+		| "left"
+		| "right"
+		| "start"
+		| "end"
+		| "inline-start"
+		| "inline-end";
+	/** How the popup lines up with its trigger along that side. */
+	align?: "center" | "start" | "end";
+	/** Gap between the trigger and the popup, in pixels. */
+	sideOffset?: number;
+	/** Shift along the anchor, in pixels. */
+	alignOffset?: number;
+	/** Space kept from the viewport edges, in pixels. */
+	collisionPadding?: number;
+	/** Space kept between the arrow and the popup's corners, in pixels. */
+	arrowPadding?: number;
+	/** CSS selector of the element to render the popup into, instead of in place. */
+	container?: string;
+	/** CSS selector of the element to place the popup against, instead of the trigger. */
+	anchor?: string;
+	/** Where focus goes when the popup closes: "trigger", "none" or a CSS selector. */
+	finalFocus?: "none" | string | "trigger";
+	/** Keep the popup in the page, hidden, while closed. */
+	keepMounted?: boolean;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	months = 1,
+	side = "bottom",
+	align = "start",
+	sideOffset,
+	class: className,
+	alignOffset,
+	collisionPadding,
+	arrowPadding,
+	finalFocus,
+	keepMounted,
+	asChild,
+	...rest
+} = Astro.props;
+---
+
+<ui-date-picker-content
+	data-slot={asChild ? undefined : "date-picker-content"}
+	hidden
+	side={side}
+	align={align}
+	side-offset={sideOffset}
+	class={cn(
+		"z-50 flex origin-(--transform-origin) flex-col gap-3 rounded-md border p-3 text-sm outline-none sm:flex-row sm:items-start",
+		popupClass,
+		className,
+	)}
+	align-offset={alignOffset}
+	collision-padding={collisionPadding}
+	arrow-padding={arrowPadding}
+	final-focus={finalFocus}
+	keep-mounted={keepMounted === false ? "false" : keepMounted}
+	as-child={asChild || undefined}
+	{...rest}
+>
+	<div class="flex flex-col items-center gap-3">
+		<DatePickerHeading class="sr-only" />
+		<div class="flex items-center justify-between gap-1 self-stretch">
+			<DatePickerPrevious />
+			<div class="flex items-center gap-1">
+				<DatePickerMonthSelect />
+				<DatePickerYearSelect />
+			</div>
+			<DatePickerNext />
+		</div>
+		<div class="flex gap-4">
+			{[0, 1].slice(0, months).map((offset) => (
+				<DatePickerGrid
+					offset={offset}
+					class={offset ? "max-sm:hidden" : undefined}
+				>
+					<DatePickerWeekdays>
+						<template>
+							<DatePickerWeekday />
+						</template>
+					</DatePickerWeekdays>
+					<DatePickerWeeks>
+						<template>
+							<DatePickerDay />
+						</template>
+					</DatePickerWeeks>
+				</DatePickerGrid>
+			))}
+		</div>
+	</div>
+	{/* Quick options: a column before the calendar, or under it on a narrow screen, where they take no width of their own so they wrap instead of widening the popup. */}
+	{Astro.slots.has("default") && (
+		<div class="w-0 min-w-full sm:order-first sm:w-32 sm:min-w-0 sm:self-stretch">
+			<slot />
+		</div>
+	)}
+</ui-date-picker-content>
+
+<script>
+import { mountDatePickerCalendarControls } from "./calendar-controls";
+
+void customElements.whenDefined("ui-date-picker").then(() => {
+	mountDatePickerCalendarControls();
+});
+</script>

@@ -1,0 +1,38 @@
+---
+import type { ComponentProps } from "astro/types";
+import Icon from "@/components/ui/icon/Icon.astro";
+import Menu from "@/components/ui/menu/Menu.astro";
+import MenuContent from "@/components/ui/menu/MenuContent.astro";
+import MenuRadioGroup from "@/components/ui/menu/MenuRadioGroup.astro";
+import MenuRadioItem from "@/components/ui/menu/MenuRadioItem.astro";
+import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
+
+type Props = ComponentProps<typeof MenuTrigger>;
+
+const {
+	variant = "outline",
+	size = "icon",
+	"aria-label": ariaLabel = "Toggle theme",
+	...rest
+} = Astro.props;
+---
+
+<rb-theme-toggle data-ui="theme-toggle" class="contents">
+	<Menu>
+		<MenuTrigger {...rest} variant={variant} size={size} aria-label={ariaLabel}>
+			<Icon name="sun" class="dark:hidden" />
+			<Icon name="moon" class="hidden dark:block" />
+		</MenuTrigger>
+		<MenuContent align="end" class="min-w-32">
+			<MenuRadioGroup>
+				<MenuRadioItem value="light" closeOnSelect>Light</MenuRadioItem>
+				<MenuRadioItem value="dark" closeOnSelect>Dark</MenuRadioItem>
+				<MenuRadioItem value="system" closeOnSelect>System</MenuRadioItem>
+			</MenuRadioGroup>
+		</MenuContent>
+	</Menu>
+</rb-theme-toggle>
+
+<script>
+import "./theme-toggle";
+</script>

@@ -1,0 +1,59 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import { heatmapHeat } from "./scale";
+import {
+	type HeatmapSize,
+	heatmapCellClass,
+	heatmapLegendSizeClass,
+} from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Match the heatmap's `levels`. */
+	levels?: number;
+	/** Match the heatmap's `size`. Defaults to "default". */
+	size?: HeatmapSize;
+	/** Text at the empty end. */
+	less?: string;
+	/** Text at the full end. */
+	more?: string;
+};
+
+const {
+	levels = 4,
+	size = "default",
+	less = "Less",
+	more = "More",
+	class: className,
+	...rest
+} = Astro.props;
+const steps = Array.from({ length: levels + 1 }, (_, level) => level);
+---
+
+<div
+	data-part="legend"
+	class={cn(
+		"inline-flex items-center text-xs text-muted-foreground",
+		heatmapLegendSizeClass[size],
+		className,
+	)}
+	{...rest}
+>
+	<span class="me-1">{less}</span>
+	{steps.map((level) => (
+		<button
+			type="button"
+			aria-pressed="false"
+			aria-label={
+				level === 0 ? "Show empty cells" : `Show level ${level} of ${levels}`
+			}
+			data-level={level}
+			class={cn(
+				heatmapCellClass,
+				"m-0 w-(--heatmap-cell) shrink-0 cursor-pointer p-0 outline-offset-2 outline-ring focus-visible:outline-2",
+			)}
+			style={`--heat:${heatmapHeat(level, levels)}`}
+		/>
+	))}
+	<span class="ms-1">{more}</span>
+</div>

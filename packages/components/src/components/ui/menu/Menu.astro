@@ -1,0 +1,61 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** CSS selector of the element to render the menu into, instead of in place. */
+	container?: string;
+	/** Whether the menu is open. Set it to control the menu. */
+	open?: boolean;
+	/** Start with the menu open. */
+	defaultOpen?: boolean;
+	/** What screen readers hear once an action has been pending for a second. */
+	pendingAnnouncement?: string;
+	/** Milliseconds the pointer rests on a submenu trigger before its submenu opens. */
+	delay?: number;
+	/** "sheet" slides it up from the bottom of the screen, and "auto" does that on small touch screens. */
+	presentation?: "popover" | "sheet" | "auto";
+	/** false leaves the page usable, "pointer" makes an outside press only close it, true also locks scroll. Defaults to false. */
+	modal?: boolean | "pointer";
+	/** Run the shortcuts of a data menu's items while the menu is closed. */
+	itemShortcuts?: boolean | string | number;
+	/** Wrap arrow keys from the last to the first. */
+	loop?: boolean | string | number;
+	/** Let Escape, an outside press or a swipe close the menu. Defaults to true. */
+	dismissible?: boolean | string | number;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	modal = false,
+	class: className,
+	open,
+	defaultOpen,
+	pendingAnnouncement,
+	itemShortcuts,
+	loop,
+	dismissible,
+	debug,
+	...rest
+} = Astro.props;
+---
+
+<ui-menu
+	class={cn("contents", className)}
+	open={open === false ? "false" : open}
+	default-open={defaultOpen === false ? "false" : defaultOpen}
+	pending-announcement={pendingAnnouncement}
+	item-shortcuts={itemShortcuts === false ? "false" : itemShortcuts}
+	loop={loop === false ? "false" : loop}
+	dismissible={dismissible === false ? "false" : dismissible}
+	debug={debug}
+	modal={modal === false ? "false" : modal}
+	{...rest}
+>
+	<slot />
+</ui-menu>
+
+<script>
+import "@ui-sdk/web/menu";
+</script>

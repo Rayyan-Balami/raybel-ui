@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Follow the tab under the pointer, and return to the selected one when it leaves. */
+	followHover?: boolean;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const { class: className, followHover, asChild, ...rest } = Astro.props;
+---
+
+<ui-tabs-indicator
+	data-slot={asChild ? undefined : "tabs-indicator"}
+	class={cn(
+		"absolute top-(--active-tab-top) left-(--active-tab-left) -z-10 h-(--active-tab-height) w-(--active-tab-width) rounded-md bg-card",
+		"shadow-[0_0_0_1px_var(--border)]",
+		"not-data-visible:opacity-0",
+		// A border sits inside the box: a shadow ring would be cut off where the list has no padding.
+		"group-data-[variant=ghost]/tabs-list:border group-data-[variant=ghost]/tabs-list:border-border group-data-[variant=ghost]/tabs-list:bg-muted group-data-[variant=ghost]/tabs-list:shadow-none",
+		"group-data-[variant=line]/tabs-list:top-[calc(var(--active-tab-top)+var(--active-tab-height)-2px)] group-data-[variant=line]/tabs-list:h-0.5 group-data-[variant=line]/tabs-list:rounded-none group-data-[variant=line]/tabs-list:bg-foreground group-data-[variant=line]/tabs-list:shadow-none",
+		"transition-[top,left,width,height] duration-(--duration-ui) ease-[var(--ease-in)] motion-reduce:transition-none",
+		className,
+	)}
+	follow-hover={followHover === false ? "false" : followHover}
+	as-child={asChild || undefined}
+	{...rest}
+></ui-tabs-indicator>

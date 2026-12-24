@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"h3"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const { class: className, asChild, ...rest } = Astro.props;
+---
+
+<ui-popover-title
+	data-slot={asChild ? undefined : "popover-title"}
+	class={cn("text-sm font-semibold tracking-[-0.01em]", className)}
+	as-child={asChild || undefined}
+	{...rest}
+>
+	<slot />
+</ui-popover-title>

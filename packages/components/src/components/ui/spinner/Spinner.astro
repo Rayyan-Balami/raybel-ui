@@ -1,0 +1,33 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "@/components/ui/icon/Icon.astro";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"span"> & {
+	/** What a screen reader says. Defaults to "Loading". */
+	"aria-label"?: string;
+};
+
+const {
+	"aria-label": ariaLabel = "Loading",
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<rb-spinner
+	data-ui="spinner"
+	role="status"
+	aria-label={ariaLabel}
+	class={cn("inline-flex size-4 shrink-0 text-muted-foreground", className)}
+	{...rest}
+>
+	<Icon
+		name="spinner"
+		class="size-full animate-spin motion-reduce:animate-none"
+	/>
+</rb-spinner>
+
+<script>
+import "./spinner";
+</script>

@@ -1,0 +1,48 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Direction of the events and their arrow keys. Defaults to "vertical". */
+	orientation?: "vertical" | "horizontal";
+	/** Wrap arrow keys from the last event to the first. */
+	loop?: boolean;
+	/** Makes the events a feed of articles that loads more as people scroll. */
+	feed?: boolean;
+	/** A feed is loading or changing events. */
+	busy?: boolean;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	orientation = "vertical",
+	loop,
+	feed,
+	busy,
+	debug,
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<ui-timeline
+	data-slot="timeline"
+	orientation={orientation}
+	data-orientation={orientation}
+	loop={loop === false ? "false" : loop}
+	feed={feed}
+	busy={busy}
+	debug={debug}
+	class={cn(
+		"group/timeline flex min-w-0 flex-col text-sm data-[orientation=horizontal]:flex-row",
+		className,
+	)}
+	{...rest}
+>
+	<slot />
+</ui-timeline>
+
+<script>
+import "@ui-sdk/web/timeline";
+</script>

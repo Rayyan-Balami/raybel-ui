@@ -1,0 +1,33 @@
+{
+  "name": "accordion",
+  "registryDependencies": [
+    "icon",
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/accordion/Accordion.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Open item values when the page loads. A comma-separated string, matching UI-SDK. */\n\tdefaultValue?: string;\n\t/** Let more than one item stay open at a time. */\n\tmultiple?: boolean;\n\t/** Let the open item be closed again. Only matters when multiple is off. Defaults to true. */\n\tcollapsible?: boolean;\n\t/** Disable every item. */\n\tdisabled?: boolean;\n\t/** Values of the open items, separated by commas. Set it to control the accordion. */\n\tvalue?: string;\n\t/** Keep closed panels in the page, hidden. */\n\tkeepMounted?: boolean;\n\t/** Let the browser's find in page search closed panels and open them. */\n\thiddenUntilFound?: boolean;\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\tdefaultValue,\n\tmultiple = false,\n\tcollapsible = true,\n\tdisabled = false,\n\tclass: className,\n\tkeepMounted,\n\thiddenUntilFound,\n\tdebug,\n\t...rest\n} = Astro.props;\n---\n\n<ui-accordion\n\tdata-slot=\"accordion\"\n\tdefault-value={defaultValue}\n\tmultiple={multiple || undefined}\n\tcollapsible={collapsible ? undefined : \"false\"}\n\tdisabled={disabled || undefined}\n\tclass={className}\n\tkeep-mounted={keepMounted === false ? \"false\" : keepMounted}\n\thidden-until-found={hiddenUntilFound === false ? \"false\" : hiddenUntilFound}\n\tdebug={debug}\n\t{...rest}\n>\n\t<slot />\n</ui-accordion>\n\n<script>\nimport \"@ui-sdk/web/accordion\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/accordion/AccordionHeader.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Heading element that wraps the trigger. Pick the level that fits the page outline. */\n\tas?: \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\";\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n};\n\nconst {\n\tas: Heading = \"h3\",\n\tclass: className,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-accordion-header for={htmlFor} class={cn(\"flex\", className)} {...rest}>\n\t<Heading data-slot=\"accordion-header\" class=\"flex flex-1\">\n\t\t<slot />\n\t</Heading>\n</ui-accordion-header>\n"
+    },
+    {
+      "path": "components/ui/accordion/AccordionItem.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Unique value that names this item in the accordion. */\n\tvalue: string;\n\t/** Stops this item from opening or closing. */\n\tdisabled?: boolean;\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the item to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tvalue,\n\tdisabled = false,\n\tasChild = false,\n\tclass: className,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-accordion-item\n\tdata-slot={asChild ? undefined : \"accordion-item\"}\n\tvalue={value}\n\tdisabled={disabled || undefined}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={className}\n\t{...rest}\n>\n\t<slot />\n</ui-accordion-item>\n"
+    },
+    {
+      "path": "components/ui/accordion/AccordionPanel.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Keep the closed panel in the page, hidden. */\n\tkeepMounted?: boolean;\n\t/** Keep the closed panel findable with hidden=\"until-found\". */\n\thiddenUntilFound?: boolean;\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the panel to its first child. */\n\tasChild?: boolean;\n\t/** Leave off `hidden` for SSR when this item is in the accordion `default-value`. */\n\tdefaultOpen?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tkeepMounted = false,\n\thiddenUntilFound = false,\n\tdefaultOpen = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\nconst hiddenAttr = defaultOpen\n\t? undefined\n\t: hiddenUntilFound\n\t\t? \"until-found\"\n\t\t: true;\n---\n\n<ui-accordion-panel\n\tdata-slot={asChild ? undefined : \"accordion-panel\"}\n\thidden={hiddenAttr}\n\tkeep-mounted={keepMounted || undefined}\n\thidden-until-found={hiddenUntilFound || undefined}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(\n\t\t\"overflow-hidden pb-0\",\n\t\t\"h-(--accordion-panel-height) data-starting-style:h-0 data-ending-style:h-0\",\n\t\t\"transition-[height] duration-(--duration-in) ease-[var(--ease-in)] motion-reduce:transition-none\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t{asChild ? (\n\t\t<slot />\n\t) : (\n\t\t<div class=\"pb-4 [&_p:not(:last-child)]:mb-4\">\n\t\t\t<slot />\n\t\t</div>\n\t)}\n</ui-accordion-panel>\n"
+    },
+    {
+      "path": "components/ui/accordion/AccordionTrigger.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = Omit<HTMLAttributes<\"button\">, \"type\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Stop the trigger from opening or closing anything. */\n\tdisabled?: boolean;\n};\n\nconst {\n\tclass: className,\n\tdisabled = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-accordion-trigger\n\tfor={htmlFor}\n\tclass=\"contents\"\n\tdisabled={disabled || undefined}\n>\n\t<button\n\t\tdata-slot=\"accordion-trigger\"\n\t\ttype=\"button\"\n\t\tclass={cn(\"group/accordion\", className)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t\t<Icon\n\t\t\tname=\"caret-down\"\n\t\t\tclass=\"size-4 shrink-0 text-muted-foreground transition-transform duration-(--duration-ui) group-data-open/accordion:rotate-180 motion-reduce:transition-none\"\n\t\t/>\n\t</button>\n</ui-accordion-trigger>\n"
+    }
+  ]
+}

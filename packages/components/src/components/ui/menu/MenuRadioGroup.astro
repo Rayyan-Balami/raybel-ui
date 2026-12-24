@@ -1,0 +1,28 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { listStackClass } from "@/lib/ui/popup";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Value of the MenuRadioItem chosen when the page loads. */
+	defaultValue?: string;
+	/** The selected value. Set it to control the group. */
+	value?: string;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const { defaultValue, class: className, asChild, ...rest } = Astro.props;
+---
+
+<ui-menu-radio-group
+	data-slot={asChild ? undefined : "menu-radio-group"}
+	default-value={defaultValue}
+	class={cn(listStackClass, className)}
+	as-child={asChild || undefined}
+	{...rest}
+>
+	<slot />
+</ui-menu-radio-group>

@@ -1,0 +1,46 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Accessible name for the tab list. */
+	"aria-label"?: string;
+	/** "default" is a segmented control, "ghost" drops the surface around it and "line" is an underline. Defaults to "default". */
+	variant?: "default" | "ghost" | "line";
+	/** Id of the element that names the tab list. */
+	"aria-labelledby"?: string;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	"aria-label": ariaLabel,
+	"aria-labelledby": ariaLabelledby,
+	class: className,
+	asChild,
+	variant = "default",
+	...rest
+} = Astro.props;
+---
+
+<ui-tabs-list
+	data-slot={asChild ? undefined : "tabs-list"}
+	data-variant={variant}
+	aria-label={ariaLabel}
+	aria-labelledby={ariaLabelledby}
+	class={cn(
+		"group/tabs-list relative isolate inline-flex w-fit max-w-full gap-1 rounded-lg border border-border bg-muted p-1",
+		"scroll-fade-x overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+		"group-data-[orientation=vertical]/tabs:flex-col",
+		// Only the segmented control has a surface.
+		"not-data-[variant=default]:rounded-none not-data-[variant=default]:border-0 not-data-[variant=default]:bg-transparent not-data-[variant=default]:p-0",
+		"data-[variant=line]:gap-4",
+		className,
+	)}
+	as-child={asChild || undefined}
+	{...rest}
+>
+	<slot />
+</ui-tabs-list>

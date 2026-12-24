@@ -1,0 +1,106 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Field name sent with the form. */
+	name?: string;
+	/** Value of the SelectItem chosen when the page loads. */
+	defaultValue?: string;
+	/** Turns the select off: it cannot be focused or opened and is not sent with the form. */
+	disabled?: boolean;
+	/** A value must be chosen before the form can be sent. */
+	required?: boolean;
+	/** Focusable and sent with the form, but cannot be changed. */
+	readOnly?: boolean;
+	/** Id of a form elsewhere on the page that this select belongs to. */
+	form?: string;
+	/** Shown in the trigger while nothing is chosen. */
+	placeholder?: string;
+	/** Choose more than one value. */
+	multiple?: boolean;
+	/** CSS selector of the element to render the list into, instead of in place. */
+	container?: string;
+	/** The chosen value. Set it to control the select. */
+	value?: string;
+	/** Whether the list is open. Set it to control the list. */
+	open?: boolean;
+	/** Start with the list open. */
+	defaultOpen?: boolean;
+	/** The search text. Set it to control the filtering. */
+	query?: string;
+	/** Search text on load. */
+	defaultQuery?: string;
+	/** How typing narrows the list. false keeps every item, for results already filtered by a server. */
+	filter?: false | "startsWith" | "contains";
+	/** Whether results are loading or failed, for the empty and status parts. */
+	status?: "error" | "idle" | "loading";
+	/** Keep focus on the trigger while the list is open, as a native select does. */
+	virtualFocus?: boolean;
+	/** false leaves the page usable, "pointer" makes an outside press only close it, true also locks scroll. Defaults to false. */
+	modal?: boolean | "pointer";
+	/** "sheet" slides it up from the bottom of the screen, and "auto" does that on small touch screens. */
+	presentation?: "popover" | "sheet" | "auto";
+	/** A hint for the browser's autofill, such as "country". */
+	autoComplete?: string;
+	/** Wrap arrow keys from the last to the first. */
+	loop?: boolean | string | number;
+	/** Let Escape, an outside press or a swipe close the list. Defaults to true. */
+	dismissible?: boolean | string | number;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	name,
+	defaultValue,
+	disabled = false,
+	required = false,
+	readOnly = false,
+	form,
+	placeholder,
+	multiple = false,
+	modal = false,
+	class: className,
+	open,
+	defaultOpen,
+	defaultQuery,
+	filter,
+	virtualFocus,
+	autoComplete,
+	loop,
+	dismissible,
+	debug,
+	...rest
+} = Astro.props;
+---
+
+<ui-select
+	data-slot="select"
+	name={name}
+	default-value={defaultValue}
+	multiple={multiple || undefined}
+	disabled={disabled || undefined}
+	required={required || undefined}
+	read-only={readOnly || undefined}
+	form={form}
+	placeholder={placeholder}
+	class={cn("contents", className)}
+	open={open === false ? "false" : open}
+	default-open={defaultOpen === false ? "false" : defaultOpen}
+	default-query={defaultQuery}
+	filter={filter === false ? "false" : filter}
+	virtual-focus={virtualFocus === false ? "false" : virtualFocus}
+	auto-complete={autoComplete}
+	loop={loop === false ? "false" : loop}
+	dismissible={dismissible === false ? "false" : dismissible}
+	debug={debug}
+	modal={modal === false ? "false" : modal}
+	{...rest}
+>
+	<slot />
+</ui-select>
+
+<script>
+import "@ui-sdk/web/select";
+</script>

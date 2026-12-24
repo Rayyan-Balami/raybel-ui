@@ -1,0 +1,14 @@
+{
+  "name": "utils",
+  "registryDependencies": [],
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "files": [
+    {
+      "path": "lib/ui/utils.ts",
+      "content": "import { type ClassValue, clsx } from \"clsx\";\nimport { twMerge } from \"tailwind-merge\";\n\n/** Merge class names, letting later Tailwind classes win over earlier ones. */\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\n/** Unique, stable-enough id for a component instance rendered on the server. */\nexport function uid(prefix: string) {\n  return `${prefix}-${Math.random().toString(36).slice(2, 10)}`;\n}\n\n/** Run `after` whenever code sets `element[property]`, which fires no event. */\nexport function onPropertySet(\n  element: HTMLElement,\n  property: string,\n  after: () => void,\n) {\n  void customElements.whenDefined(element.localName).then(() => {\n    let owner = element;\n    let found: PropertyDescriptor | undefined;\n    while (!found && owner) {\n      found = Object.getOwnPropertyDescriptor(owner, property);\n      owner = Object.getPrototypeOf(owner);\n    }\n    if (!found?.set) return;\n    const { get, set } = found;\n    Object.defineProperty(element, property, {\n      configurable: true,\n      get: () => get?.call(element),\n      set: (value: unknown) => {\n        set.call(element, value);\n        after();\n      },\n    });\n    after();\n  });\n}\n"
+    }
+  ]
+}

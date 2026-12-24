@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<div
+	data-slot="empty-title"
+	class={cn("text-base font-semibold", className)}
+	{...rest}
+>
+	<slot />
+</div>

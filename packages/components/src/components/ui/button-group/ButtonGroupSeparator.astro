@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"span">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+{/* A line between buttons that have no border of their own. */}
+<span
+	data-slot="button-group-separator"
+	aria-hidden="true"
+	class={cn(
+		"z-1 w-px self-stretch bg-background in-data-[orientation=vertical]:h-px in-data-[orientation=vertical]:w-full",
+		className,
+	)}
+	{...rest}
+></span>

@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"span"> & {
+	/** Milliseconds to wait before showing the fallback, so a fast image does not flash initials. */
+	delay?: number;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the fallback to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	delay,
+	class: className,
+	asChild = false,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+{/* Initials or an <Icon>. Hidden once the image has loaded, so it is not read out twice. */}
+<ui-avatar-fallback
+	data-slot={asChild ? undefined : "avatar-fallback"}
+	for={htmlFor}
+	as-child={asChild || undefined}
+	delay={delay}
+	class={cn(
+		"flex size-full items-center justify-center rounded-full bg-muted font-medium text-muted-foreground",
+		"text-sm group-data-[size=sm]/avatar:text-xs group-data-[size=xs]/avatar:text-[0.625rem]",
+		className,
+	)}
+	{...rest}
+>
+	<slot />
+</ui-avatar-fallback>

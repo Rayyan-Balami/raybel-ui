@@ -1,0 +1,35 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Unique value that names this item in the accordion. */
+	value: string;
+	/** Stops this item from opening or closing. */
+	disabled?: boolean;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the item to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	value,
+	disabled = false,
+	asChild = false,
+	class: className,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-accordion-item
+	data-slot={asChild ? undefined : "accordion-item"}
+	value={value}
+	disabled={disabled || undefined}
+	for={htmlFor}
+	as-child={asChild || undefined}
+	class={className}
+	{...rest}
+>
+	<slot />
+</ui-accordion-item>

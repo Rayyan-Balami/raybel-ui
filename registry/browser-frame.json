@@ -1,0 +1,20 @@
+{
+  "name": "browser-frame",
+  "registryDependencies": [
+    "define",
+    "icon",
+    "theme",
+    "utils"
+  ],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "components/ui/browser-frame/BrowserFrame.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Address shown in the title bar. Leave it out for an empty address bar. */\n\turl?: string;\n};\n\nconst { url, class: className, ...rest } = Astro.props;\n---\n\n{/* A browser window around a screenshot or video. Pure markup: wrap it in a LightboxTrigger to make it open large. data-fluid tells the Lightbox it resizes to its width (its header is in cqw), so the Lightbox lays it out at the enlarged size instead of scaling it, which would thicken every border in it. */}\n<rb-browser-frame\n\tdata-fluid\n\tclass={cn(\n\t\t\"@container block overflow-hidden rounded-md border border-border bg-card\",\n\t\t\"[&_img]:block [&_img]:h-auto [&_img]:w-full [&_video]:block [&_video]:h-auto [&_video]:w-full\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t{/* The header is drawn in cqw (1cqw is 1% of the frame's width) from a 1203px wide window, so it scales with the screenshot instead of keeping a fixed height. Each icon has its own size: the glyphs fill their 24px boxes differently (a plus is 14px across, a shield 22px tall), so equal boxes would look unequal. */}\n\t<div\n\t\tdata-part=\"header\"\n\t\taria-hidden=\"true\"\n\t\tclass=\"grid h-[4.3cqw] grid-cols-[1fr_55.4cqw_1fr] items-center border-b border-border px-[1.8cqw] text-muted-foreground\"\n\t>\n\t\t<div class=\"flex items-center gap-[2cqw]\">\n\t\t\t<div class=\"flex gap-[0.7cqw]\">\n\t\t\t\t<span class=\"size-[1cqw] rounded-full bg-border-strong\"></span>\n\t\t\t\t<span class=\"size-[1cqw] rounded-full bg-border-strong\"></span>\n\t\t\t\t<span class=\"size-[1cqw] rounded-full bg-border-strong\"></span>\n\t\t\t</div>\n\t\t\t<div class=\"flex items-center gap-[1.8cqw]\">\n\t\t\t\t<Icon name=\"panel-left\" class=\"size-[1.5cqw]\" />\n\t\t\t\t<Icon name=\"chevron-left\" class=\"size-[1.5cqw]\" />\n\t\t\t\t<Icon name=\"chevron-right\" class=\"size-[1.5cqw]\" />\n\t\t\t</div>\n\t\t</div>\n\t\t<div\n\t\t\tclass=\"relative flex h-[2.5cqw] items-center justify-center gap-[0.5cqw] rounded-sm bg-secondary px-[3cqw] text-[1cqw]\"\n\t\t>\n\t\t\t<Icon name=\"shield\" class=\"absolute start-[0.8cqw] size-[1.3cqw]\" />\n\t\t\t<Icon name=\"lock\" class=\"size-[1.2cqw]\" />\n\t\t\t<span class=\"truncate\">{url}</span>\n\t\t\t<Icon name=\"refresh\" class=\"absolute end-[0.8cqw] size-[1.2cqw]\" />\n\t\t</div>\n\t\t<div class=\"flex items-center justify-end gap-[1.8cqw]\">\n\t\t\t<Icon name=\"share\" class=\"size-[1.65cqw]\" />\n\t\t\t<Icon name=\"plus\" class=\"size-[1.9cqw]\" />\n\t\t\t<Icon name=\"copy\" class=\"size-[1.5cqw]\" />\n\t\t</div>\n\t</div>\n\t<slot />\n</rb-browser-frame>\n\n<script>\nimport \"./browser-frame\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/browser-frame/browser-frame.ts",
+      "content": "import { defineElement } from \"@/lib/ui/define\";\n\ndefineElement(\"browser-frame\");\n"
+    }
+  ]
+}

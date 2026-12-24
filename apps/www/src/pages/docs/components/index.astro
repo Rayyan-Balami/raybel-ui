@@ -1,0 +1,36 @@
+---
+import PageHeader from "../../../components/docs/PageHeader.astro";
+import Docs from "../../../layouts/Docs.astro";
+import { href, navigation } from "../../../lib/nav";
+
+const groups = (await navigation()).filter(
+	(group) => group.name !== "Getting started",
+);
+---
+
+<Docs title="Components" description="Every component in raybel/ui.">
+	<article class="prose">
+		<PageHeader
+			title="Components"
+			description="Every component in raybel/ui."
+		/>
+		{groups.map((group) => (
+			<>
+				<h2>{group.name}</h2>
+				<div class="docs-block grid gap-3 sm:grid-cols-2">
+					{group.pages.map((page) => (
+						<a
+							href={href(page)}
+							class="rounded-lg border bg-card p-4 text-foreground no-underline hover:bg-muted"
+						>
+							<p class="font-medium">{page.data.title}</p>
+							<p class="mt-1 text-sm text-muted-foreground">
+								{page.data.description}
+							</p>
+						</a>
+					))}
+				</div>
+			</>
+		))}
+	</article>
+</Docs>

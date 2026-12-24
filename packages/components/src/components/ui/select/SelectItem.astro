@@ -1,0 +1,50 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { listItemVariants } from "@/lib/ui/popup";
+import { cn } from "@/lib/ui/utils";
+import SelectItemIndicator from "./SelectItemIndicator.astro";
+import SelectItemText from "./SelectItemText.astro";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Sent with the form. Must be unique in the select. */
+	value: string;
+	/** The option cannot be highlighted or chosen. */
+	disabled?: boolean;
+	/** Text to match when the content is not plain text. It is not the accessible name: use aria-label for that. */
+	label?: string;
+	/** Position among all visible items, for a virtualized list that renders only some. */
+	index?: number;
+	/** Binds the item to its first child. */
+	asChild?: boolean;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+};
+
+const {
+	value,
+	disabled = false,
+	asChild = false,
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<ui-select-item
+	data-slot={asChild ? undefined : "select-item"}
+	value={value}
+	disabled={disabled || undefined}
+	as-child={asChild || undefined}
+	class={cn(listItemVariants({ class: "justify-between gap-3" }), className)}
+	{...rest}
+>
+	{asChild ? (
+		<slot />
+	) : (
+		<>
+			<SelectItemText>
+				<slot />
+			</SelectItemText>
+			<SelectItemIndicator />
+		</>
+	)}
+</ui-select-item>

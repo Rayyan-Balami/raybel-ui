@@ -1,0 +1,95 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+import ButtonGroup from "@/components/ui/button-group/ButtonGroup.astro";
+import ButtonGroupSeparator from "@/components/ui/button-group/ButtonGroupSeparator.astro";
+import CopyButton from "@/components/ui/copy-button/CopyButton.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import Menu from "@/components/ui/menu/Menu.astro";
+import MenuContent from "@/components/ui/menu/MenuContent.astro";
+import MenuItem from "@/components/ui/menu/MenuItem.astro";
+import MenuItemIcon from "@/components/ui/menu/MenuItemIcon.astro";
+import MenuTrigger from "@/components/ui/menu/MenuTrigger.astro";
+import { markdown, markdownHref } from "../../lib/markdown";
+import { href, type Page } from "../../lib/nav";
+
+type Props = {
+	/** The page being read. */
+	page: Page;
+	/** The page before it, if there is one. */
+	previous?: Page;
+	/** The page after it, if there is one. */
+	next?: Page;
+};
+const { page, previous, next } = Astro.props;
+const raw = markdownHref(page);
+const assistants = [
+	["chatgpt", "Open in ChatGPT", "https://chatgpt.com/?q="],
+	["claude", "Open in Claude", "https://claude.ai/new?q="],
+] as const;
+const arrows = [
+	["arrow-left", "Previous", previous],
+	["arrow-right", "Next", next],
+] as const;
+---
+
+<div class="flex shrink-0 gap-2" data-pagefind-ignore>
+	<ButtonGroup aria-label="Page actions">
+		<CopyButton
+			value={markdown(page)}
+			label="Copy page"
+			variant="secondary"
+			size="sm"
+		>
+			<Icon name="copy" class="in-data-copied:hidden" />
+			<Icon name="check" class="hidden in-data-copied:block" />
+			Copy page
+		</CopyButton>
+		<ButtonGroupSeparator />
+		<Menu>
+			<MenuTrigger size="icon-sm" aria-label="More page actions">
+				<Icon name="caret-down" />
+			</MenuTrigger>
+			<MenuContent align="end">
+				<MenuItem value="markdown" asChild>
+					<a href={raw}>
+						<MenuItemIcon><Icon name="markdown" /></MenuItemIcon>
+						View as Markdown
+					</a>
+				</MenuItem>
+				{assistants.map(([icon, label, url]) => (
+					<MenuItem value={icon} asChild>
+						<a href={url} target="_blank" rel="noreferrer" data-ask={raw}>
+							<MenuItemIcon>
+								<Icon name={icon} />
+							</MenuItemIcon>
+							{label}
+						</a>
+					</MenuItem>
+				))}
+			</MenuContent>
+		</Menu>
+	</ButtonGroup>
+	{arrows.map(([icon, label, other]) => (
+		<Button
+			href={other && href(other)}
+			disabled={!other}
+			variant="secondary"
+			size="icon-sm"
+			aria-label={other ? `${label}: ${other.data.title}` : `${label} page`}
+		>
+			<Icon name={icon} />
+		</Button>
+	))}
+</div>
+
+<script>
+// The address is only known in the browser, so the question is added here.
+for (const link of document.querySelectorAll<HTMLAnchorElement>(
+	"a[data-ask]",
+)) {
+	const page = new URL(link.dataset.ask ?? "", location.origin);
+	link.href += encodeURIComponent(
+		`Read ${page} so I can ask questions about it.`,
+	);
+}
+</script>

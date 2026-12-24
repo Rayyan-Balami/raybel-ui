@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+{/* Give it a size with `class`. Screen readers skip it: say that the region is busy on its container. */}
+<rb-skeleton
+	data-ui="skeleton"
+	aria-hidden="true"
+	class={cn(
+		"block animate-pulse rounded-md bg-muted motion-reduce:animate-none",
+		className,
+	)}
+	{...rest}
+>
+	<slot />
+</rb-skeleton>
+
+<script>
+import "./skeleton";
+</script>

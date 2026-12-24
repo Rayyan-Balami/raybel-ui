@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import { type AlertVariant, alertClass } from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Visual style. Defaults to "default". */
+	variant?: AlertVariant;
+};
+
+const { variant = "default", class: className, ...rest } = Astro.props;
+---
+
+<rb-alert
+	data-ui="alert"
+	role="alert"
+	class={cn(
+		"grid w-full grid-cols-[minmax(0,1fr)] items-start gap-y-1 rounded-lg border border-border bg-card px-4 py-3 text-sm",
+		"has-[>svg]:grid-cols-[1rem_minmax(0,1fr)] has-[>svg]:gap-x-3 [&>svg]:row-span-2 [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg~*]:col-start-2",
+		alertClass[variant],
+		className,
+	)}
+	{...rest}
+>
+	<slot />
+</rb-alert>
+
+<script>
+import "./alert";
+</script>

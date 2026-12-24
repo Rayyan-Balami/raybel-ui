@@ -1,0 +1,27 @@
+{
+  "name": "button-group",
+  "registryDependencies": [
+    "define",
+    "theme",
+    "utils"
+  ],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "components/ui/button-group/ButtonGroup.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Which way the buttons run. Defaults to \"horizontal\". */\n\torientation?: \"horizontal\" | \"vertical\";\n};\n\nconst { orientation = \"horizontal\", class: className, ...rest } = Astro.props;\n---\n\n{/* biome-ignore lint/a11y/useSemanticElements: A fieldset would bring form behaviour and its own box. */}\n<rb-button-group\n\tdata-ui=\"button-group\"\n\tdata-orientation={orientation}\n\trole=\"group\"\n\tclass={cn(\n\t\t\"inline-flex w-fit items-stretch data-[orientation=vertical]:flex-col\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</rb-button-group>\n\n<script>\nimport \"./button-group\";\n</script>\n\n<style is:global>\n/* Square the corners where two controls meet, and share their border. A control can sit inside a\n   wrapper such as <ui-button>, and what a popup holds is not part of the group. */\n:where([data-ui=\"button-group\"][data-orientation=\"horizontal\"])\n\t> :not(:first-child):where(button, a, input, [data-slot=\"button-group-text\"]),\n:where([data-ui=\"button-group\"][data-orientation=\"horizontal\"])\n\t> :not(:first-child)\n\t:where(button, a, input):not([popover] *) {\n\tmargin-inline-start: -1px;\n\tborder-start-start-radius: 0;\n\tborder-end-start-radius: 0;\n}\n\n:where([data-ui=\"button-group\"][data-orientation=\"horizontal\"])\n\t> :not(:last-child):where(button, a, input, [data-slot=\"button-group-text\"]),\n:where([data-ui=\"button-group\"][data-orientation=\"horizontal\"])\n\t> :not(:last-child)\n\t:where(button, a, input):not([popover] *) {\n\tborder-start-end-radius: 0;\n\tborder-end-end-radius: 0;\n}\n\n:where([data-ui=\"button-group\"][data-orientation=\"vertical\"])\n\t> :not(:first-child):where(button, a, input, [data-slot=\"button-group-text\"]),\n:where([data-ui=\"button-group\"][data-orientation=\"vertical\"])\n\t> :not(:first-child)\n\t:where(button, a, input):not([popover] *) {\n\tmargin-block-start: -1px;\n\tborder-start-start-radius: 0;\n\tborder-start-end-radius: 0;\n}\n\n:where([data-ui=\"button-group\"][data-orientation=\"vertical\"])\n\t> :not(:last-child):where(button, a, input, [data-slot=\"button-group-text\"]),\n:where([data-ui=\"button-group\"][data-orientation=\"vertical\"])\n\t> :not(:last-child)\n\t:where(button, a, input):not([popover] *) {\n\tborder-end-start-radius: 0;\n\tborder-end-end-radius: 0;\n}\n\n/* The focused one draws its border over its neighbours. */\n:where([data-ui=\"button-group\"]) :focus-visible {\n\tposition: relative;\n\tz-index: 1;\n}\n</style>\n"
+    },
+    {
+      "path": "components/ui/button-group/ButtonGroupSeparator.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* A line between buttons that have no border of their own. */}\n<span\n\tdata-slot=\"button-group-separator\"\n\taria-hidden=\"true\"\n\tclass={cn(\n\t\t\"z-1 w-px self-stretch bg-background in-data-[orientation=vertical]:h-px in-data-[orientation=vertical]:w-full\",\n\t\tclassName,\n\t)}\n\t{...rest}\n></span>\n"
+    },
+    {
+      "path": "components/ui/button-group/ButtonGroupText.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<span\n\tdata-slot=\"button-group-text\"\n\tclass={cn(\n\t\t\"inline-flex items-center gap-2 rounded-md border border-input bg-muted px-3 text-sm font-medium [&_svg]:size-4\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</span>\n"
+    },
+    {
+      "path": "components/ui/button-group/button-group.ts",
+      "content": "import { defineElement } from \"@/lib/ui/define\";\n\n// Buttons joined into one control. It has no behaviour.\ndefineElement(\"button-group\");\n"
+    }
+  ]
+}

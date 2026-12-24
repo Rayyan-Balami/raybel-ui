@@ -1,0 +1,15 @@
+---
+import Button from "@/components/ui/button/Button.astro";
+---
+
+<Button data-demo="pending" pendingAnnouncement="Saving">Save changes</Button>
+
+<script>
+for (const button of document.querySelectorAll('[data-demo="pending"]'))
+	button.closest("ui-button")?.addEventListener("action", (event) => {
+		// The button stays pending until the promise settles.
+		(
+			event as CustomEvent<{ waitUntil(p: Promise<unknown>): void }>
+		).detail.waitUntil(new Promise((resolve) => setTimeout(resolve, 1500)));
+	});
+</script>

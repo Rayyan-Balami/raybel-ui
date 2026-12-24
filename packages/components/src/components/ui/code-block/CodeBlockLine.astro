@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"span"> & {
+	/** How the line is marked. Defaults to "default". */
+	variant?: "default" | "highlighted" | "added" | "removed";
+};
+
+const { variant = "default", ...rest } = Astro.props;
+---
+
+{/* One line written by hand, inside a CodeBlockContent without `code`, which styles it. */}
+<span data-slot="code-block-line" data-variant={variant} {...rest}
+	><slot /></span
+>

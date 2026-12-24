@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<div
+	data-slot="code-block-header"
+	class={cn(
+		"flex min-h-10 items-center gap-2 border-b border-border/60 py-1 ps-4 pe-2",
+		className,
+	)}
+	{...rest}
+>
+	<slot />
+</div>

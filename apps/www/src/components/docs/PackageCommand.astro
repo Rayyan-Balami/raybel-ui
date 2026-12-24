@@ -1,0 +1,58 @@
+---
+import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
+import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro";
+import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
+import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
+import CodeBlockHeader from "@/components/ui/code-block/CodeBlockHeader.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import Tabs from "@/components/ui/tabs/Tabs.astro";
+import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
+import TabsList from "@/components/ui/tabs/TabsList.astro";
+import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
+import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+
+type Props = {
+	/** Run a package: what follows npx, such as "raybel@latest add button". */
+	run?: string;
+	/** Install packages, such as "clsx@^2.1.1". */
+	add?: string;
+};
+const { run, add } = Astro.props;
+const managers = [
+	["npm", "npx", "npm install"],
+	["pnpm", "pnpm dlx", "pnpm add"],
+	["yarn", "yarn dlx", "yarn add"],
+	["bun", "bunx", "bun add"],
+] as const;
+---
+
+<CodeBlock>
+	<Tabs defaultValue="npm" class="w-full gap-0" data-package-manager>
+		<CodeBlockHeader class="ps-3">
+			<Icon name="terminal" class="size-4 text-muted-foreground" />
+			<TabsList aria-label="Package manager" variant="ghost">
+				{managers.map(([name]) => (
+					<TabsTab
+						value={name}
+						defaultSelected={name === "npm"}
+						class="h-7 px-2.5 font-mono text-xs"
+					>
+						{name}
+					</TabsTab>
+				))}
+				<TabsIndicator />
+			</TabsList>
+		</CodeBlockHeader>
+		{managers.map(([name, exec, install]) => {
+			const command = run ? `${exec} ${run}` : `${install} ${add}`;
+			return (
+				<TabsPanel value={name} defaultSelected={name === "npm"}>
+					<CodeBlockContent lang="bash" code={command} wrap />
+					<CodeBlockActions class="top-2 end-2">
+						<CodeBlockCopyButton value={command} label="Copy command" />
+					</CodeBlockActions>
+				</TabsPanel>
+			);
+		})}
+	</Tabs>
+</CodeBlock>

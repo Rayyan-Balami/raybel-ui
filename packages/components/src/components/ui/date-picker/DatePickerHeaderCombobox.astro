@@ -1,0 +1,66 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Combobox from "@/components/ui/combobox/Combobox.astro";
+import ComboboxContent from "@/components/ui/combobox/ComboboxContent.astro";
+import ComboboxEmpty from "@/components/ui/combobox/ComboboxEmpty.astro";
+import ComboboxInput from "@/components/ui/combobox/ComboboxInput.astro";
+import ComboboxList from "@/components/ui/combobox/ComboboxList.astro";
+import ComboboxTrigger from "@/components/ui/combobox/ComboboxTrigger.astro";
+import { cn } from "@/lib/ui/utils";
+import { datePickerHeaderWidthClass, datePickerListClass } from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Marks the control for `calendar-controls` (`month` or `year`). */
+	control: "month" | "year";
+	/** Visible trigger text before a value is chosen. */
+	triggerLabel: string;
+	/** Panel search field placeholder. */
+	searchPlaceholder: string;
+	/** Shown when filtering returns no items. */
+	emptyLabel: string;
+};
+
+const {
+	control,
+	triggerLabel,
+	searchPlaceholder,
+	emptyLabel,
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<div
+	class={cn(
+		"inline-flex max-w-full",
+		datePickerHeaderWidthClass[control],
+		className,
+	)}
+	data-date-picker-month={control === "month" ? true : undefined}
+	data-date-picker-year={control === "year" ? true : undefined}
+	{...rest}
+>
+	<Combobox
+		filter="contains"
+		class={cn(datePickerHeaderWidthClass[control], "gap-0")}
+	>
+		<ComboboxTrigger
+			size="sm"
+			class="w-full gap-1 px-1.5"
+			aria-label={triggerLabel}
+		>
+			{triggerLabel}
+		</ComboboxTrigger>
+		<ComboboxContent
+			align="center"
+			collisionPadding={12}
+			class={datePickerListClass}
+		>
+			<ComboboxInput variant="panel" placeholder={searchPlaceholder} />
+			<ComboboxList>
+				<ComboboxEmpty>{emptyLabel}</ComboboxEmpty>
+				<slot />
+			</ComboboxList>
+		</ComboboxContent>
+	</Combobox>
+</div>

@@ -1,60 +1,22 @@
 {
-  "name": "raybel-ui",
-  "description": "Astro UI kit built on UI SDK custom elements.",
+  "name": "raybel-ui-workspace",
+  "private": true,
   "type": "module",
-  "version": "0.0.1",
-  "exports": {
-    ".": "./src/index.ts",
-    "./styles.css": "./src/styles/global.css",
-    "./toast": "./src/components/ui/toast/index.ts",
-    "./components/*": "./src/components/*",
-    "./lib/ui/utils": "./src/lib/ui/utils.ts",
-    "./lib/ui/define": "./src/lib/ui/define.ts",
-    "./hooks/ui/use-breakpoint": "./src/hooks/ui/use-breakpoint.ts"
-  },
-  "types": "./src/index.ts",
-  "files": [
-    "src/index.ts",
-    "src/components/ui",
-    "src/lib/ui",
-    "src/hooks/ui",
-    "src/styles",
-    "README.md",
-    "CONVENTIONS.md"
-  ],
   "engines": {
     "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "biome check . && pnpm run check:conventions && pnpm run check:types",
+    "dev": "pnpm --filter www dev",
+    "build": "pnpm --filter www build",
+    "preview": "pnpm --filter www preview",
+    "check": "biome check . && pnpm run check:conventions && pnpm run check:registry && pnpm --filter www check:types && pnpm test",
     "check:fix": "biome check --write .",
-    "check:format": "biome format .",
-    "check:lint": "biome lint .",
-    "check:types": "astro sync && tsc --noEmit --runExternalCode",
-    "check:conventions": "node scripts/check-conventions.mjs"
-  },
-  "dependencies": {
-    "@tailwindcss/vite": "^4.3.5",
-    "@ui-sdk/core": "0.1.0-beta.26",
-    "@ui-sdk/web": "0.1.0-beta.26",
-    "astro": "^7.5.1",
-    "clsx": "^2.1.1",
-    "remixicon": "^4.9.1",
-    "tailwind-merge": "^3.7.3",
-    "tailwindcss": "^4.3.5"
-  },
-  "peerDependencies": {
-    "@ui-sdk/core": "0.1.0-beta.26",
-    "@ui-sdk/web": "0.1.0-beta.26",
-    "astro": "^7.5.1",
-    "tailwindcss": "^4.3.5"
+    "check:conventions": "node scripts/check-conventions.mjs",
+    "registry": "node scripts/build-registry.mjs",
+    "check:registry": "node scripts/build-registry.mjs --check",
+    "test": "pnpm --filter raybel test"
   },
   "devDependencies": {
-    "@astrojs/ts-content-mapper": "^0.2.1",
-    "@biomejs/biome": "2.6.11",
-    "typescript": "^7.1.2"
+    "@biomejs/biome": "2.6.11"
   }
 }

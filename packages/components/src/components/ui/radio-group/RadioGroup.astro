@@ -1,0 +1,57 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Field name sent with the form. */
+	name?: string;
+	/** Value of the RadioGroupItem checked when the page loads. */
+	defaultValue?: string;
+	/** Turns the group off. */
+	disabled?: boolean;
+	/** A value must be chosen before the form can be sent. */
+	required?: boolean;
+	/** Focusable and sent with the form, but cannot be changed. */
+	readOnly?: boolean;
+	/** Id of a form elsewhere on the page that this group belongs to. */
+	form?: string;
+	/** The checked item's value. Set it to control the group. */
+	value?: string;
+	/** Wrap arrow keys from the last to the first. */
+	loop?: boolean | string | number;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	name,
+	defaultValue,
+	disabled = false,
+	required = false,
+	readOnly = false,
+	form,
+	class: className,
+	loop,
+	debug,
+	...rest
+} = Astro.props;
+---
+
+<ui-radio-group
+	data-slot="radio-group"
+	name={name}
+	default-value={defaultValue}
+	disabled={disabled || undefined}
+	required={required || undefined}
+	read-only={readOnly || undefined}
+	form={form}
+	class={className}
+	loop={loop === false ? "false" : loop}
+	debug={debug}
+	{...rest}
+>
+	<slot />
+</ui-radio-group>
+
+<script>
+import "@ui-sdk/web/radio";
+</script>

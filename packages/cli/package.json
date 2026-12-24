@@ -1,0 +1,31 @@
+{
+  "name": "raybel",
+  "version": "0.1.0",
+  "description": "Add raybel-ui components to an Astro project. The source is copied in, so you own it.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Rayyan Balami",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rayyan-Balami/raybel-ui.git",
+    "directory": "packages/cli"
+  },
+  "keywords": [
+    "astro",
+    "ui",
+    "components",
+    "tailwind"
+  ],
+  "bin": {
+    "raybel": "src/cli.mjs"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

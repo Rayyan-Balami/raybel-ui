@@ -1,0 +1,114 @@
+---
+import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
+import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro";
+import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
+import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
+import CodeBlockExpand from "@/components/ui/code-block/CodeBlockExpand.astro";
+import CodeBlockFooter from "@/components/ui/code-block/CodeBlockFooter.astro";
+import CodeBlockHeader from "@/components/ui/code-block/CodeBlockHeader.astro";
+import CodeBlockTitle from "@/components/ui/code-block/CodeBlockTitle.astro";
+import Icon from "@/components/ui/icon/Icon.astro";
+import Tabs from "@/components/ui/tabs/Tabs.astro";
+import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
+import TabsList from "@/components/ui/tabs/TabsList.astro";
+import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
+import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+import Timeline from "@/components/ui/timeline/Timeline.astro";
+import TimelineConnector from "@/components/ui/timeline/TimelineConnector.astro";
+import TimelineItem from "@/components/ui/timeline/TimelineItem.astro";
+import TimelineMarker from "@/components/ui/timeline/TimelineMarker.astro";
+import TimelineTitle from "@/components/ui/timeline/TimelineTitle.astro";
+import { item, needs, packages } from "../../lib/registry";
+import PackageCommand from "./PackageCommand.astro";
+
+type Props = {
+	/** Registry item name. */
+	item: string;
+};
+const name = Astro.props.item;
+// What it builds on comes first, so each file's imports already exist.
+const files = [...needs(name), name].flatMap((n) => item(n).files);
+const deps = Object.entries(packages(name))
+	.map(([pkg, version]) => `${pkg}@${version}`)
+	.join(" ");
+const alias = `{
+  "compilerOptions": {
+    "paths": { "@/*": ["./src/*"] }
+  }
+}`;
+const styles = `---
+import "@/styles/raybel.css";
+---`;
+const steps = [
+	["tailwind", "Set up Tailwind, if the project does not have it."],
+	["packages", "Install the packages."],
+	["alias", "Point @/* at src/ in tsconfig.json."],
+	["files", "Copy these files into src/."],
+	["styles", "Import the styles once, in your layout."],
+] as const;
+---
+
+<Tabs defaultValue="command" class="w-full" data-pagefind-ignore>
+	<TabsList aria-label="How to install">
+		<TabsTab value="command" defaultSelected>Command</TabsTab>
+		<TabsTab value="manual">Manual</TabsTab>
+		<TabsIndicator />
+	</TabsList>
+	<TabsPanel value="command" defaultSelected>
+		<PackageCommand run={`raybel@latest add ${name}`} />
+	</TabsPanel>
+	<TabsPanel value="manual">
+		<Timeline aria-label="Manual installation" class="mt-4">
+			{steps.map(([step, title], index) => (
+				<TimelineItem>
+					<TimelineMarker>{index + 1}</TimelineMarker>
+					<TimelineConnector />
+					<TimelineTitle>{title}</TimelineTitle>
+					<div class="mt-3 flex min-w-0 flex-col gap-3">
+						{step === "tailwind" && <PackageCommand run="astro add tailwind" />}
+						{step === "packages" && <PackageCommand add={deps} />}
+						{step === "alias" && (
+							<CodeBlock>
+								<CodeBlockContent code={alias} lang="json" />
+								<CodeBlockActions>
+									<CodeBlockCopyButton value={alias} />
+								</CodeBlockActions>
+							</CodeBlock>
+						)}
+						{step === "files" &&
+							files.map((file) => (
+								<CodeBlock>
+									<CodeBlockHeader>
+										<CodeBlockTitle>
+											<Icon name="file" slot="icon" />
+											src/{file.path}
+										</CodeBlockTitle>
+										<CodeBlockActions>
+											<CodeBlockCopyButton value={file.content} />
+										</CodeBlockActions>
+									</CodeBlockHeader>
+									<CodeBlockContent
+										code={file.content}
+										lang={file.path.split(".").pop() as "astro" | "css" | "ts"}
+										collapsible
+										class="max-h-40"
+									/>
+									<CodeBlockFooter>
+										<CodeBlockExpand />
+									</CodeBlockFooter>
+								</CodeBlock>
+							))}
+						{step === "styles" && (
+							<CodeBlock>
+								<CodeBlockContent code={styles} />
+								<CodeBlockActions>
+									<CodeBlockCopyButton value={styles} />
+								</CodeBlockActions>
+							</CodeBlock>
+						)}
+					</div>
+				</TimelineItem>
+			))}
+		</Timeline>
+	</TabsPanel>
+</Tabs>

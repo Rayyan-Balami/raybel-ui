@@ -1,0 +1,117 @@
+@import "../../../../packages/components/src/styles/raybel.css";
+
+/* The kit lives outside this app, so Tailwind is told to read its classes too. */
+@source "../../../../packages/components/src";
+
+/* Page text. Only direct children are styled, so nothing reaches into a preview or a table. */
+.prose > h2 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-block: 3.5rem 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 6rem;
+}
+/* The rule that runs from a section title to the edge of the column. */
+.prose > h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.prose > h3 {
+  margin-block: 2rem 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  scroll-margin-top: 6rem;
+}
+.prose > p,
+.prose > ul,
+.prose > ol {
+  margin-block: 1rem 0;
+  color: color-mix(in oklab, var(--foreground) 72%, var(--background));
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+.prose > ul {
+  list-style: disc;
+  padding-inline-start: 1.25rem;
+}
+.prose > ol {
+  list-style: decimal;
+  padding-inline-start: 1.25rem;
+}
+.prose > :is(p, ul, ol) code:not(pre code),
+.docs-chip {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  padding: 0.1rem 0.3rem;
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  box-decoration-break: clone;
+}
+.prose > :is(p, ul, ol) a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* One rhythm: a block sits as far under what is above it as a paragraph does. */
+.prose > :is([data-ui="code-block"], ui-tabs, .docs-block) {
+  margin-block: 1rem 0;
+}
+
+/* Reference tables: no box and no rules, only space between rows. */
+.docs-table tr {
+  border: 0;
+  background: none;
+}
+.docs-table :is(th, td) {
+  padding: 0.625rem 1rem 0.625rem 0;
+  vertical-align: top;
+}
+/* A chip that wraps stays one box. */
+.docs-table .docs-chip {
+  display: inline-block;
+}
+.docs-table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+/* The type column, with the description under it, takes the room that is left. */
+.docs-props :is(th, td):nth-child(2) {
+  width: 100%;
+}
+.docs-props td:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+@media (width >= 40rem) {
+  /* The last column is the prose, so it keeps room to be read. */
+  .docs-table:not(.docs-props) :is(th, td):last-child {
+    min-width: 11rem;
+  }
+}
+/* On a phone there is no room for columns, so each prop stacks. */
+@media (width < 40rem) {
+  .docs-props thead {
+    display: none;
+  }
+  .docs-props :is(tbody, tr, td) {
+    display: block;
+  }
+  .docs-props tr {
+    padding-block: 0.625rem;
+  }
+  .docs-props td {
+    padding: 0.1875rem 0;
+  }
+  .docs-props td:nth-child(3):has(code)::before {
+    content: "Default ";
+    color: var(--muted-foreground);
+  }
+  .docs-props td:nth-child(3):not(:has(code)) {
+    display: none;
+  }
+}

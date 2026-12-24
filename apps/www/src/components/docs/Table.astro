@@ -1,0 +1,38 @@
+---
+import Table from "@/components/ui/table/Table.astro";
+import TableBody from "@/components/ui/table/TableBody.astro";
+import TableCell from "@/components/ui/table/TableCell.astro";
+import TableHead from "@/components/ui/table/TableHead.astro";
+import TableHeader from "@/components/ui/table/TableHeader.astro";
+import TableRow from "@/components/ui/table/TableRow.astro";
+
+type Props = {
+	/** Column headings. */
+	head: string[];
+	/** One array of cells per row. The first cell is shown as code. */
+	rows: string[][];
+};
+const { head, rows } = Astro.props;
+---
+
+<div class="docs-table docs-block">
+	<Table>
+		<TableHeader>
+			<TableRow>
+				{head.map((cell) => <TableHead>{cell}</TableHead>)}
+			</TableRow>
+		</TableHeader>
+		<TableBody>
+			{rows.map(([first, ...rest]) => (
+				<TableRow>
+					<TableCell class="whitespace-nowrap">
+						<code class="docs-chip">{first}</code>
+					</TableCell>
+					{rest.map((cell) => (
+						<TableCell>{cell}</TableCell>
+					))}
+				</TableRow>
+			))}
+		</TableBody>
+	</Table>
+</div>

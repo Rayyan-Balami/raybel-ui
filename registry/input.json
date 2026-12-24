@@ -1,0 +1,23 @@
+{
+  "name": "input",
+  "registryDependencies": [
+    "field",
+    "icon",
+    "input-group",
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/input/Input.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport {\n\ttype FieldSize,\n\tfieldControlClass,\n\tfieldFocusClass,\n\tfieldSizeClass,\n} from \"@/components/ui/field/variants\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = Omit<HTMLAttributes<\"input\">, \"class\" | \"readonly\" | \"size\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Text in the field when the page loads. */\n\tdefaultValue?: string;\n\t/** Current text for a controlled field. */\n\tvalue?: string;\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n\t/** Focusable and sent with the form, but cannot be changed. */\n\treadOnly?: boolean;\n\t/** Height and padding of the field. Defaults to \"default\". */\n\tsize?: FieldSize;\n\t/** Classes for the outer input. Every other attribute goes on the native control. */\n\tclass?: string;\n};\n\nconst {\n\tdefaultValue,\n\tvalue,\n\tdebug = false,\n\treadOnly = false,\n\tsize = \"default\",\n\tclass: className,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-input\n\tfor={htmlFor}\n\tdefault-value={defaultValue}\n\tvalue={value}\n\tdebug={debug || undefined}\n\tclass=\"contents\"\n>\n\t<input\n\t\treadonly={readOnly}\n\t\tvalue={value ?? defaultValue}\n\t\tclass={cn(\n\t\t\tfieldControlClass,\n\t\t\tfieldFocusClass,\n\t\t\tfieldSizeClass[size],\n\t\t\tclassName,\n\t\t)}\n\t\t{...rest}\n\t>\n</ui-input>\n\n<script>\nimport \"@ui-sdk/web/input\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/input/InputClear.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { inputGroupIconButtonVariants } from \"@/components/ui/input-group/variants\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"button\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n};\n\nconst {\n\tclass: className,\n\ttype = \"button\",\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-input-clear for={htmlFor} class=\"contents\">\n\t<button\n\t\ttype={type}\n\t\taria-label=\"Clear value\"\n\t\tclass={cn(inputGroupIconButtonVariants(), className)}\n\t\t{...rest}\n\t>\n\t\t<slot>\n\t\t\t<Icon name=\"close\" />\n\t\t</slot>\n\t</button>\n</ui-input-clear>\n"
+    }
+  ]
+}

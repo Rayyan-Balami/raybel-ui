@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Binds the part to its first child, such as a heading. */
+	asChild?: boolean;
+};
+
+const { asChild, class: className, ...rest } = Astro.props;
+---
+
+<ui-timeline-title
+	data-slot={asChild ? undefined : "timeline-title"}
+	as-child={asChild || undefined}
+	class={cn(
+		"flex min-h-7 min-w-0 flex-col justify-center font-medium group-data-[orientation=horizontal]/timeline:mt-2",
+		className,
+	)}
+	{...rest}
+>
+	<slot />
+</ui-timeline-title>

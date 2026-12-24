@@ -1,0 +1,477 @@
+{
+  "items": [
+    {
+      "name": "accordion",
+      "registryDependencies": [
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "alert",
+      "registryDependencies": [
+        "define",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "avatar",
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "badge",
+      "registryDependencies": [
+        "define",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "browser-frame",
+      "registryDependencies": [
+        "define",
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "description": "Runs an action, shows that it is working, and can stay focusable while disabled.",
+      "registryDependencies": [
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "button-group",
+      "registryDependencies": [
+        "define",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "card",
+      "registryDependencies": [
+        "define",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "checkbox",
+      "registryDependencies": [
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "code-block",
+      "registryDependencies": [
+        "button",
+        "copy-button",
+        "define",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "combobox",
+      "registryDependencies": [
+        "button",
+        "field",
+        "icon",
+        "input-group",
+        "popup",
+        "theme",
+        "use-each",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "copy-button",
+      "registryDependencies": [
+        "button",
+        "define",
+        "icon",
+        "theme"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "date-picker",
+      "registryDependencies": [
+        "button",
+        "combobox",
+        "field",
+        "icon",
+        "input-group",
+        "popup",
+        "theme",
+        "use-breakpoint",
+        "use-each",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "define",
+      "registryDependencies": [],
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "dialog",
+      "registryDependencies": [
+        "button",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "empty",
+      "registryDependencies": [
+        "define",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "field",
+      "registryDependencies": [
+        "theme"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "heatmap",
+      "registryDependencies": [
+        "define",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "icon",
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "remixicon": "^4.9.1"
+      }
+    },
+    {
+      "name": "image",
+      "registryDependencies": [
+        "define",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "input",
+      "registryDependencies": [
+        "field",
+        "icon",
+        "input-group",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "input-group",
+      "registryDependencies": [
+        "button",
+        "field",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "kbd",
+      "registryDependencies": [
+        "define",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "label",
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "lightbox",
+      "registryDependencies": [
+        "button",
+        "define",
+        "dialog",
+        "icon",
+        "panel-button",
+        "theme",
+        "use-breakpoint",
+        "utils"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "menu",
+      "registryDependencies": [
+        "button",
+        "icon",
+        "popup",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "panel-button",
+      "registryDependencies": [
+        "button",
+        "icon",
+        "theme"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "popover",
+      "registryDependencies": [
+        "button",
+        "popup",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "popup",
+      "registryDependencies": [
+        "utils"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "radio-group",
+      "registryDependencies": [
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "select",
+      "registryDependencies": [
+        "button",
+        "field",
+        "icon",
+        "input-group",
+        "popup",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "separator",
+      "registryDependencies": [
+        "theme"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "skeleton",
+      "registryDependencies": [
+        "define",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "spinner",
+      "registryDependencies": [
+        "define",
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "switch",
+      "registryDependencies": [
+        "field",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "table",
+      "registryDependencies": [
+        "define",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "tabs",
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "textarea",
+      "registryDependencies": [
+        "field",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "theme",
+      "registryDependencies": [],
+      "dependencies": {
+        "@ui-sdk/core": "0.1.0-beta.26",
+        "tailwindcss": "^4.3.5"
+      }
+    },
+    {
+      "name": "theme-toggle",
+      "registryDependencies": [
+        "define",
+        "icon",
+        "menu",
+        "theme"
+      ],
+      "dependencies": {}
+    },
+    {
+      "name": "timeline",
+      "registryDependencies": [
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "toast",
+      "registryDependencies": [
+        "icon",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "tooltip",
+      "registryDependencies": [
+        "popup",
+        "theme",
+        "utils"
+      ],
+      "dependencies": {
+        "@ui-sdk/web": "0.1.0-beta.26"
+      }
+    },
+    {
+      "name": "use-breakpoint",
+      "registryDependencies": [],
+      "dependencies": {}
+    },
+    {
+      "name": "use-each",
+      "registryDependencies": [],
+      "dependencies": {}
+    },
+    {
+      "name": "utils",
+      "registryDependencies": [],
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "tailwind-merge": "^3.7.3"
+      }
+    }
+  ]
+}

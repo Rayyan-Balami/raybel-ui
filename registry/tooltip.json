@@ -1,0 +1,33 @@
+{
+  "name": "tooltip",
+  "registryDependencies": [
+    "popup",
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/tooltip/Tooltip.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Milliseconds the pointer rests on the trigger before the hint opens. */\n\tdelay?: number;\n\t/** Milliseconds the hint stays after the pointer leaves. */\n\tcloseDelay?: number;\n\t/** Never open the hint. */\n\tdisabled?: boolean;\n\t/** Keys shown by TooltipShortcut, like \"mod+s\". */\n\tshortcut?: string;\n\t/** CSS selector of the element to render the tooltip into, instead of in place. */\n\tcontainer?: string;\n\t/** Whether the tooltip is open. Set it to control the tooltip. */\n\topen?: boolean;\n\t/** Start with the tooltip open. */\n\tdefaultOpen?: boolean;\n\t/** Open and close on press, so touch screens can show the tooltip too. */\n\ttoggleable?: boolean;\n\t/** Whether the tooltip names its trigger (\"label\") or describes it (\"description\"). */\n\ttype?: \"label\" | \"description\";\n\t/** Close the tooltip when the trigger is pressed. Set false to keep it open. */\n\tcloseOnPress?: boolean | string | number;\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\tdelay,\n\tcloseDelay,\n\tdisabled = false,\n\tshortcut,\n\tclass: className,\n\topen,\n\tdefaultOpen,\n\ttoggleable,\n\tcloseOnPress,\n\tdebug,\n\t...rest\n} = Astro.props;\n---\n\n<ui-tooltip\n\tdelay={delay}\n\tclose-delay={closeDelay}\n\tdisabled={disabled || undefined}\n\tshortcut={shortcut}\n\tclass={cn(\"contents\", className)}\n\topen={open === false ? \"false\" : open}\n\tdefault-open={defaultOpen === false ? \"false\" : defaultOpen}\n\ttoggleable={toggleable === false ? \"false\" : toggleable}\n\tclose-on-press={closeOnPress === false ? \"false\" : closeOnPress}\n\tdebug={debug}\n\t{...rest}\n>\n\t<slot />\n</ui-tooltip>\n\n<script>\nimport \"@ui-sdk/web/tooltip\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/tooltip/TooltipArrow.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { popupArrowClass } from \"@/lib/ui/popup\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-tooltip-arrow\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(popupArrowClass, \"border-foreground bg-foreground\", className)}\n\t{...rest}\n>\n\t<slot />\n</ui-tooltip-arrow>\n"
+    },
+    {
+      "path": "components/ui/tooltip/TooltipContent.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Side of the trigger the hint opens on. Defaults to \"top\". */\n\tside?:\n\t\t| \"top\"\n\t\t| \"bottom\"\n\t\t| \"left\"\n\t\t| \"right\"\n\t\t| \"start\"\n\t\t| \"end\"\n\t\t| \"inline-start\"\n\t\t| \"inline-end\";\n\t/** Alignment along that side. Defaults to \"center\". */\n\talign?: \"start\" | \"center\" | \"end\";\n\t/** Gap between the trigger and the hint, in pixels. */\n\tsideOffset?: number;\n\t/** Shift along the anchor, in pixels. */\n\talignOffset?: number;\n\t/** Space kept from the viewport edges, in pixels. */\n\tcollisionPadding?: number;\n\t/** CSS selector of the element to render the tooltip into, instead of in place. */\n\tcontainer?: string;\n\t/** Space kept between the arrow and the tooltip's corners, in pixels. */\n\tarrowPadding?: number;\n\t/** CSS selector of the element to place the tooltip against, instead of the trigger. */\n\tanchor?: string;\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tside = \"top\",\n\talign = \"center\",\n\tsideOffset,\n\tclass: className,\n\talignOffset,\n\tcollisionPadding,\n\tarrowPadding,\n\tasChild,\n\t...rest\n} = Astro.props;\n---\n\n<ui-tooltip-content\n\tdata-slot={asChild ? undefined : \"tooltip-content\"}\n\thidden\n\tside={side}\n\talign={align}\n\tside-offset={sideOffset}\n\tclass={cn(\n\t\t\"w-max max-w-64 rounded-md\",\n\t\t\"origin-(--transform-origin) pointer-events-none\",\n\t\t\"data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0\",\n\t\t\"transition-[opacity,scale] duration-(--duration-in) ease-[var(--ease-in)] data-instant:transition-none motion-reduce:transition-none\",\n\t\tclassName,\n\t)}\n\talign-offset={alignOffset}\n\tcollision-padding={collisionPadding}\n\tarrow-padding={arrowPadding}\n\tas-child={asChild || undefined}\n\t{...rest}\n>\n\t<slot />\n</ui-tooltip-content>\n"
+    },
+    {
+      "path": "components/ui/tooltip/TooltipShortcut.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n\t/** Keys shown beside the hint, like \"mod+s\". */\n\tshortcut?: string;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\tshortcut,\n\t...rest\n} = Astro.props;\n---\n\n<ui-tooltip-shortcut\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(\"ms-1.5 opacity-70\", className)}\n\tshortcut={shortcut}\n\t{...rest}\n>\n\t<slot />\n</ui-tooltip-shortcut>\n"
+    },
+    {
+      "path": "components/ui/tooltip/TooltipTrigger.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the tooltip when this trigger sits outside it. */\n\tfor?: string;\n};\n\nconst { class: className, for: htmlFor, ...rest } = Astro.props;\n---\n\n<ui-tooltip-trigger for={htmlFor} class={cn(\"contents\", className)} {...rest}>\n\t<slot />\n</ui-tooltip-trigger>\n"
+    }
+  ]
+}

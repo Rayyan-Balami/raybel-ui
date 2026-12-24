@@ -1,6 +1,6 @@
 ## Development
 
-When starting the dev server, use background mode:
+The site is in `apps/www`; run `astro` from there. When starting the dev server, use background mode:
 
 ```
 astro dev --background
@@ -23,6 +23,6 @@ Consult these guides before working on related tasks:
 
 ## UI kit conventions
 
-Before adding or changing anything in `src/components/ui` or `src/lib/ui`, read [CONVENTIONS.md](CONVENTIONS.md) and follow it. Every component must match it.
+Before adding or changing anything in `packages/components/src`, read [CONVENTIONS.md](CONVENTIONS.md) and follow it. Every component must match it.
 
-Before using UI-SDK, read `node_modules/@ui-sdk/web/docs/llms.txt` and the page for the component you are changing.
+Before using UI-SDK, read `packages/components/node_modules/@ui-sdk/web/docs/llms.txt` and the page for the component you are changing.

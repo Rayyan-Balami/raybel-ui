@@ -1,0 +1,19 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"span">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<span
+	data-slot="button-group-text"
+	class={cn(
+		"inline-flex items-center gap-2 rounded-md border border-input bg-muted px-3 text-sm font-medium [&_svg]:size-4",
+		className,
+	)}
+	{...rest}
+>
+	<slot />
+</span>

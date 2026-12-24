@@ -1,0 +1,65 @@
+---
+import { getCollection, render } from "astro:content";
+import Demo from "../../components/docs/Demo.astro";
+import Dependencies from "../../components/docs/Dependencies.astro";
+import Install from "../../components/docs/Install.astro";
+import PackageCommand from "../../components/docs/PackageCommand.astro";
+import PageActions from "../../components/docs/PageActions.astro";
+import PageHeader from "../../components/docs/PageHeader.astro";
+import Pre from "../../components/docs/Pre.astro";
+import PropsTable from "../../components/docs/PropsTable.astro";
+import Table from "../../components/docs/Table.astro";
+import Toc from "../../components/site/Toc.astro";
+import Docs from "../../layouts/Docs.astro";
+import { href, navigation, type Page } from "../../lib/nav";
+
+export async function getStaticPaths() {
+	const pages = await getCollection("docs");
+	return pages.map((page) => ({
+		params: { slug: page.id === "introduction" ? undefined : page.id },
+		props: { page },
+	}));
+}
+
+type Props = { page: Page };
+const { page } = Astro.props;
+const { Content, headings } = await render(page);
+const all = (await navigation()).flatMap((group) => group.pages);
+const at = all.findIndex((other) => other.id === page.id);
+const previous = all[at - 1];
+const next = all[at + 1];
+const pager = "flex flex-col gap-1 font-medium text-foreground no-underline";
+const components = {
+	Demo,
+	Dependencies,
+	Install,
+	PackageCommand,
+	PropsTable,
+	Table,
+	pre: Pre,
+};
+---
+
+<Docs title={page.data.title} description={page.data.description}>
+	<article class="prose" data-pagefind-body>
+		<PageHeader title={page.data.title} description={page.data.description}>
+			<PageActions slot="actions" page={page} previous={previous} next={next} />
+		</PageHeader>
+		<Content components={components} />
+	</article>
+	<nav aria-label="Pages" class="mt-20 flex justify-between gap-4 text-sm">
+		{previous && (
+			<a href={href(previous)} class={pager}>
+				<span class="text-xs text-muted-foreground">Previous</span>
+				{previous.data.title}
+			</a>
+		)}
+		{next && (
+			<a href={href(next)} class={`${pager} ms-auto items-end`}>
+				<span class="text-xs text-muted-foreground">Next</span>
+				{next.data.title}
+			</a>
+		)}
+	</nav>
+	<Toc slot="aside" headings={headings} />
+</Docs>

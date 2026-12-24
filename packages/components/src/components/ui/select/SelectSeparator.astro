@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { listSeparatorClass } from "@/lib/ui/popup";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const { class: className, asChild, ...rest } = Astro.props;
+---
+
+<ui-select-separator
+	class={cn(listSeparatorClass, className)}
+	as-child={asChild || undefined}
+	{...rest}
+></ui-select-separator>

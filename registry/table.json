@@ -1,0 +1,47 @@
+{
+  "name": "table",
+  "registryDependencies": [
+    "define",
+    "theme",
+    "utils"
+  ],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "components/ui/table/Table.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"table\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* `class` and the other attributes go on the <table>. */}\n<rb-table class=\"contents\">\n\t<div data-slot=\"table-scroller\" class=\"w-full overflow-x-auto scrollbar-thin\">\n\t\t<table\n\t\t\tdata-ui=\"table\"\n\t\t\tclass={cn(\"w-full caption-bottom border-collapse text-sm\", className)}\n\t\t\t{...rest}\n\t\t>\n\t\t\t<slot />\n\t\t</table>\n\t</div>\n</rb-table>\n\n<script>\nimport \"./table\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/table/TableBody.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"tbody\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<tbody\n\tdata-slot=\"table-body\"\n\tclass={cn(\"[&_tr:last-child]:border-0\", className)}\n\t{...rest}\n>\n\t<slot />\n</tbody>\n"
+    },
+    {
+      "path": "components/ui/table/TableCaption.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"caption\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<caption\n\tdata-slot=\"table-caption\"\n\tclass={cn(\"mt-3 text-sm text-muted-foreground\", className)}\n\t{...rest}\n>\n\t<slot />\n</caption>\n"
+    },
+    {
+      "path": "components/ui/table/TableCell.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"td\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<td\n\tdata-slot=\"table-cell\"\n\tclass={cn(\"px-3 py-2.5 align-middle\", className)}\n\t{...rest}\n>\n\t<slot />\n</td>\n"
+    },
+    {
+      "path": "components/ui/table/TableFooter.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"tfoot\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<tfoot\n\tdata-slot=\"table-footer\"\n\tclass={cn(\"border-t border-border bg-muted/50 font-medium\", className)}\n\t{...rest}\n>\n\t<slot />\n</tfoot>\n"
+    },
+    {
+      "path": "components/ui/table/TableHead.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"th\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<th\n\tdata-slot=\"table-head\"\n\tclass={cn(\n\t\t\"h-10 px-3 text-start align-middle font-medium whitespace-nowrap text-muted-foreground\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</th>\n"
+    },
+    {
+      "path": "components/ui/table/TableHeader.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"thead\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<thead\n\tdata-slot=\"table-header\"\n\tclass={cn(\"[&_tr]:border-b\", className)}\n\t{...rest}\n>\n\t<slot />\n</thead>\n"
+    },
+    {
+      "path": "components/ui/table/TableRow.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"tr\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<tr\n\tdata-slot=\"table-row\"\n\tclass={cn(\n\t\t\"border-b border-border transition-colors duration-(--duration-ui) hover:bg-muted/50 data-selected:bg-muted motion-reduce:transition-none\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</tr>\n"
+    },
+    {
+      "path": "components/ui/table/table.ts",
+      "content": "import { defineElement } from \"@/lib/ui/define\";\n\n// A table that scrolls sideways when it is wider than its place. The primitive binds to the <table>.\ndefineElement(\"table\", { child: \"table\" });\n"
+    }
+  ]
+}

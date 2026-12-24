@@ -1,0 +1,61 @@
+---
+import "../styles/site.css";
+import Toaster from "@/components/ui/toast/Toaster.astro";
+import Footer from "../components/site/Footer.astro";
+import Head from "../components/site/Head.astro";
+import Header from "../components/site/Header.astro";
+
+type Props = {
+	/** Page name. The site name is added. */
+	title: string;
+	/** For search engines and link previews. */
+	description: string;
+};
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<Head title={`${title} · raybel/ui`} description={description} />
+	<body class="min-h-dvh font-sans antialiased">
+		<a
+			href="#content"
+			class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-card focus:px-3 focus:py-2"
+		>
+			Skip to content
+		</a>
+		<Header />
+		<slot />
+		<Footer />
+		<Toaster />
+	</body>
+</html>
+
+<script>
+// The chosen package manager is remembered and applied to every command.
+const KEY = "package-manager";
+const tabs = (name: string) =>
+	[
+		...document.querySelectorAll<HTMLElement>(
+			"[data-package-manager] [role=tab]",
+		),
+	].filter((tab) => tab.textContent?.trim() === name);
+let applying = false;
+const apply = (name: string) => {
+	applying = true;
+	for (const tab of tabs(name))
+		if (tab.getAttribute("aria-selected") !== "true") tab.click();
+	applying = false;
+};
+const saved = localStorage.getItem(KEY);
+if (saved) customElements.whenDefined("ui-tabs").then(() => apply(saved));
+document.addEventListener("click", (event) => {
+	const tab = (event.target as Element).closest(
+		"[data-package-manager] [role=tab]",
+	);
+	const name = tab?.textContent?.trim();
+	if (!name || applying) return;
+	localStorage.setItem(KEY, name);
+	apply(name);
+});
+</script>

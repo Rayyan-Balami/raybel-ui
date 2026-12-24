@@ -1,0 +1,34 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Which way the line runs. A vertical one divides items in a row. */
+	orientation?: "horizontal" | "vertical";
+	/** Hide the line from screen readers, when it divides nothing they need to know about. */
+	decorative?: boolean;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	orientation = "horizontal",
+	class: className,
+	decorative,
+	debug,
+	...rest
+} = Astro.props;
+---
+
+<ui-separator
+	data-slot="separator"
+	orientation={orientation}
+	data-orientation={orientation}
+	class={className}
+	decorative={decorative === false ? "false" : decorative}
+	debug={debug}
+	{...rest}
+></ui-separator>
+
+<script>
+import "@ui-sdk/web/separator";
+</script>

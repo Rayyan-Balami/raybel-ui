@@ -1,0 +1,40 @@
+---
+title: Installation
+description: Set up an Astro project and add components to it.
+group: Getting started
+order: 2
+---
+
+## Requirements
+
+An Astro project and Node 22.23.4 or newer. To start a new project:
+
+```bash
+npm create astro@latest
+```
+
+## Set up
+
+Run this once, in the project folder:
+
+<PackageCommand run="raybel@latest init" />
+
+It adds Tailwind if you do not have it, points `@/*` at `src/`, and copies the theme into `src/styles`.
+
+## Import the styles
+
+Import the theme once, in your layout. It already imports Tailwind, so do not import Tailwind a second time.
+
+```astro
+---
+import "@/styles/raybel.css";
+---
+```
+
+The theme uses Geist, and JetBrains Mono for code. Load both in your layout, or set `--font-sans` and `--font-mono` (and their `--ui-` twins) in `src/styles/theme.css` to fonts of your own.
+
+## Add components
+
+<PackageCommand run="raybel@latest add button" />
+
+The command also copies what the component builds on and installs the packages it needs. A file you have changed is kept. Pass `--overwrite` to replace your copy of the components you name. What they build on, such as your theme, is left alone.

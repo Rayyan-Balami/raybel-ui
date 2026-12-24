@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"table">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+{/* `class` and the other attributes go on the <table>. */}
+<rb-table class="contents">
+	<div data-slot="table-scroller" class="w-full overflow-x-auto scrollbar-thin">
+		<table
+			data-ui="table"
+			class={cn("w-full caption-bottom border-collapse text-sm", className)}
+			{...rest}
+		>
+			<slot />
+		</table>
+	</div>
+</rb-table>
+
+<script>
+import "./table";
+</script>

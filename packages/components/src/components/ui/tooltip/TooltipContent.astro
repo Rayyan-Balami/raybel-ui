@@ -1,0 +1,69 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Side of the trigger the hint opens on. Defaults to "top". */
+	side?:
+		| "top"
+		| "bottom"
+		| "left"
+		| "right"
+		| "start"
+		| "end"
+		| "inline-start"
+		| "inline-end";
+	/** Alignment along that side. Defaults to "center". */
+	align?: "start" | "center" | "end";
+	/** Gap between the trigger and the hint, in pixels. */
+	sideOffset?: number;
+	/** Shift along the anchor, in pixels. */
+	alignOffset?: number;
+	/** Space kept from the viewport edges, in pixels. */
+	collisionPadding?: number;
+	/** CSS selector of the element to render the tooltip into, instead of in place. */
+	container?: string;
+	/** Space kept between the arrow and the tooltip's corners, in pixels. */
+	arrowPadding?: number;
+	/** CSS selector of the element to place the tooltip against, instead of the trigger. */
+	anchor?: string;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	side = "top",
+	align = "center",
+	sideOffset,
+	class: className,
+	alignOffset,
+	collisionPadding,
+	arrowPadding,
+	asChild,
+	...rest
+} = Astro.props;
+---
+
+<ui-tooltip-content
+	data-slot={asChild ? undefined : "tooltip-content"}
+	hidden
+	side={side}
+	align={align}
+	side-offset={sideOffset}
+	class={cn(
+		"w-max max-w-64 rounded-md",
+		"origin-(--transform-origin) pointer-events-none",
+		"data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0",
+		"transition-[opacity,scale] duration-(--duration-in) ease-[var(--ease-in)] data-instant:transition-none motion-reduce:transition-none",
+		className,
+	)}
+	align-offset={alignOffset}
+	collision-padding={collisionPadding}
+	arrow-padding={arrowPadding}
+	as-child={asChild || undefined}
+	{...rest}
+>
+	<slot />
+</ui-tooltip-content>

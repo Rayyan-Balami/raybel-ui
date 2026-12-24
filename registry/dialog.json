@@ -1,0 +1,61 @@
+{
+  "name": "dialog",
+  "registryDependencies": [
+    "button",
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/dialog/Dialog.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Open when the page loads. */\n\tdefaultOpen?: boolean;\n\t/** Whether Escape, an outside press and Back can close the dialog. Defaults to true. */\n\tdismissible?: boolean;\n\t/** Close when pressing outside. Defaults to true. */\n\tcloseOnOutsidePress?: boolean;\n\t/** CSS selector of the element to render the dialog into, instead of in place. */\n\tcontainer?: string;\n\t/** Whether the dialog is open. Set it to control the dialog. */\n\topen?: boolean;\n\t/** CSS selector of elements that stay usable while the dialog makes the page inert. */\n\tpersistentElements?: string;\n\t/** What screen readers hear once an action has been pending for a second. */\n\tpendingAnnouncement?: string;\n\t/** true (default) makes the page inert. \"trap-focus\" traps focus and leaves the page usable. */\n\tmodal?: boolean | \"trap-focus\";\n\t/** \"sheet\" slides it up from the bottom of the screen, and \"auto\" does that on small touch screens. */\n\tpresentation?: \"dialog\" | \"sheet\" | \"auto\";\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\tdefaultOpen = false,\n\tdismissible = true,\n\tcloseOnOutsidePress = true,\n\tclass: className,\n\topen,\n\tpersistentElements,\n\tpendingAnnouncement,\n\tmodal,\n\tdebug,\n\t...rest\n} = Astro.props;\n---\n\n<ui-dialog\n\tdefault-open={defaultOpen || undefined}\n\tdismissible={dismissible ? undefined : \"false\"}\n\tclose-on-outside-press={closeOnOutsidePress ? undefined : \"false\"}\n\tclass={cn(\"contents\", className)}\n\topen={open === false ? \"false\" : open}\n\tpersistent-elements={persistentElements}\n\tpending-announcement={pendingAnnouncement}\n\tmodal={modal === false ? \"false\" : modal}\n\tdebug={debug}\n\t{...rest}\n>\n\t<slot />\n</ui-dialog>\n\n<script>\nimport \"@ui-sdk/web/dialog\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/dialog/DialogBackdrop.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { dialogBackdropClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst { class: className, asChild, ...rest } = Astro.props;\n---\n\n<ui-dialog-backdrop\n\tdata-slot={asChild ? undefined : \"dialog-backdrop\"}\n\thidden\n\tclass={cn(dialogBackdropClass, className)}\n\tas-child={asChild || undefined}\n\t{...rest}\n></ui-dialog-backdrop>\n"
+    },
+    {
+      "path": "components/ui/dialog/DialogClose.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport type {\n\tButtonSize,\n\tButtonVariant,\n} from \"@/components/ui/button/variants\";\nimport { buttonVariants } from \"@/components/ui/button/variants\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"button\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Visual style. Defaults to \"ghost\". */\n\tvariant?: ButtonVariant;\n\t/** Height and padding. Defaults to \"default\". */\n\tsize?: ButtonSize;\n\t/** The value. Set it to control it. */\n\tvalue?: string;\n};\n\nconst {\n\tvariant = \"ghost\",\n\tsize,\n\tclass: className,\n\ttype = \"button\",\n\tvalue,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-dialog-close for={htmlFor} class=\"contents\" value={value}>\n\t<button\n\t\ttype={type}\n\t\tclass={cn(buttonVariants({ variant, size }), className)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</button>\n</ui-dialog-close>\n"
+    },
+    {
+      "path": "components/ui/dialog/DialogContent.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { dialogContentClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** CSS selector of the element to render the dialog into, instead of in place. */\n\tcontainer?: string;\n\t/** Where focus goes when the dialog opens: \"auto\", \"content\", \"none\" or a CSS selector. */\n\tinitialFocus?: \"none\" | string | \"auto\" | \"content\";\n\t/** Where focus goes when the dialog closes: \"trigger\", \"none\" or a CSS selector. */\n\tfinalFocus?: \"none\" | string | \"trigger\";\n\t/** Keep the dialog in the page, hidden, while closed. */\n\tkeepMounted?: boolean;\n\t/** Render the dialog where it is in the page instead of above it. */\n\tinline?: boolean;\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tinitialFocus,\n\tfinalFocus,\n\tkeepMounted,\n\tinline,\n\tasChild,\n\t...rest\n} = Astro.props;\n---\n\n<ui-dialog-content\n\tdata-slot={asChild ? undefined : \"dialog-content\"}\n\thidden\n\tclass={cn(dialogContentClass, className)}\n\tinitial-focus={initialFocus}\n\tfinal-focus={finalFocus}\n\tkeep-mounted={keepMounted === false ? \"false\" : keepMounted}\n\tinline={inline}\n\tas-child={asChild || undefined}\n\t{...rest}\n>\n\t<slot />\n</ui-dialog-content>\n"
+    },
+    {
+      "path": "components/ui/dialog/DialogDescription.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"p\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst { class: className, asChild, ...rest } = Astro.props;\n---\n\n<ui-dialog-description\n\tdata-slot={asChild ? undefined : \"dialog-description\"}\n\tclass={className}\n\tas-child={asChild || undefined}\n\t{...rest}\n>\n\t<slot />\n</ui-dialog-description>\n"
+    },
+    {
+      "path": "components/ui/dialog/DialogFooter.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Holds the dialog's buttons, the main one last. */}\n<div\n\tdata-slot=\"dialog-footer\"\n\tclass={cn(\n\t\t\"flex flex-col-reverse gap-2 sm:flex-row sm:justify-end\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+    },
+    {
+      "path": "components/ui/dialog/DialogHeader.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Holds DialogTitle and DialogDescription. */}\n<div\n\tdata-slot=\"dialog-header\"\n\tclass={cn(\"flex flex-col gap-1.5 text-start\", className)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+    },
+    {
+      "path": "components/ui/dialog/DialogShortcut.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n\t/** Keys that press the trigger, like \"mod+k\". */\n\tshortcut?: string;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\tshortcut,\n\t...rest\n} = Astro.props;\n---\n\n<ui-dialog-shortcut\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(\"text-xs tracking-widest text-muted-foreground\", className)}\n\tshortcut={shortcut}\n\t{...rest}\n>\n\t<slot />\n</ui-dialog-shortcut>\n"
+    },
+    {
+      "path": "components/ui/dialog/DialogTitle.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"h2\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst { class: className, asChild, ...rest } = Astro.props;\n---\n\n<ui-dialog-title\n\tdata-slot={asChild ? undefined : \"dialog-title\"}\n\tclass={className}\n\tas-child={asChild || undefined}\n\t{...rest}\n>\n\t<slot />\n</ui-dialog-title>\n"
+    },
+    {
+      "path": "components/ui/dialog/DialogTrigger.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport type {\n\tButtonSize,\n\tButtonVariant,\n} from \"@/components/ui/button/variants\";\nimport { buttonVariants } from \"@/components/ui/button/variants\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"button\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Visual style. Defaults to \"secondary\". */\n\tvariant?: ButtonVariant;\n\t/** Height and padding. Defaults to \"default\". */\n\tsize?: ButtonSize;\n\t/** Keys that open the dialog, like \"mod+j\". */\n\tshortcut?: string;\n\t/** Stop the trigger from opening or closing anything. */\n\tdisabled?: boolean;\n\t/** Keep it in the tab order while disabled, so it can hold focus or show a tooltip. */\n\tfocusableWhenDisabled?: boolean;\n};\n\nconst {\n\tvariant = \"secondary\",\n\tsize,\n\tshortcut,\n\tclass: className,\n\ttype = \"button\",\n\tdisabled = false,\n\tfocusableWhenDisabled,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-dialog-trigger\n\tfor={htmlFor}\n\tshortcut={shortcut}\n\tdisabled={disabled || undefined}\n\tclass=\"contents\"\n\tfocusable-when-disabled={focusableWhenDisabled || undefined}\n>\n\t<button\n\t\ttype={type}\n\t\tclass={cn(buttonVariants({ variant, size }), className)}\n\t\t{...rest}\n\t>\n\t\t<slot />\n\t</button>\n</ui-dialog-trigger>\n"
+    },
+    {
+      "path": "components/ui/dialog/DialogViewport.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n\t/** Keep the viewport in the page, hidden, while the dialog is closed. */\n\tkeepMounted?: boolean;\n};\n\nconst {\n\tclass: className,\n\tasChild = false,\n\tfor: htmlFor,\n\tkeepMounted = false,\n\t...rest\n} = Astro.props;\n---\n\n<ui-dialog-viewport\n\thidden\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(\n\t\t\"fixed inset-0 z-50 flex overflow-y-auto overscroll-contain p-4\",\n\t\tclassName,\n\t)}\n\tkeep-mounted={keepMounted || undefined}\n\t{...rest}\n>\n\t<slot />\n</ui-dialog-viewport>\n"
+    },
+    {
+      "path": "components/ui/dialog/variants.ts",
+      "content": "import { cn } from \"@/lib/ui/utils\";\n\n/** Open and close motion of the dialog panel. web.css draws and places it. */\nexport const dialogContentClass = cn(\n  \"rounded-lg wrap-break-word data-[presentation=sheet]:rounded-b-none origin-(--transform-origin) data-starting-style:scale-96 data-starting-style:opacity-0 data-ending-style:scale-96 data-ending-style:opacity-0\",\n  \"transition-[opacity,scale] duration-(--duration-in) ease-[var(--ease-in)] motion-reduce:transition-none\",\n);\n\n/** Blur and fade of the dim layer under `DialogContent`. */\nexport const dialogBackdropClass = cn(\n  \"bg-black/50 backdrop-blur-xs data-starting-style:opacity-0 data-ending-style:opacity-0\",\n  \"transition-opacity duration-(--duration-in) ease-[var(--ease-in)] motion-reduce:transition-none\",\n);\n"
+    }
+  ]
+}

@@ -1,13 +1,17 @@
 /**
- * Checks src/components/ui against CONVENTIONS.md. Run by `pnpm check`.
+ * Checks the kit's components against CONVENTIONS.md. Run by `pnpm check`.
  * Every rule here is one written in CONVENTIONS.md; a failure names the file, the line and the rule.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ROOT = new URL("..", import.meta.url).pathname;
-const UI = join(ROOT, "src/components/ui");
-const LIBS = [join(ROOT, "src/lib/ui"), join(ROOT, "src/hooks/ui")];
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
+const UI = join(ROOT, "packages/components/src/components/ui");
+const LIBS = [
+  join(ROOT, "packages/components/src/lib/ui"),
+  join(ROOT, "packages/components/src/hooks/ui"),
+];
 
 const problems = [];
 const report = (file, index, text, rule) => {
@@ -41,14 +45,6 @@ function tagEnd(text, start) {
 }
 
 const SIZES = new Set(["xs", "sm", "default", "lg"]);
-/** Tokens every theme has: components may use them without saying so. */
-const CORE_TOKENS = new Set([
-  "--duration-ui",
-  "--duration-in",
-  "--duration-out",
-  "--ease-in",
-  "--ease-out",
-]);
 const DASHES = /[\u2013\u2014]/;
 
 const folders = readdirSync(UI).filter((name) =>
@@ -121,29 +117,6 @@ for (const folder of folders) {
   } else if (files.includes(scriptName)) {
     const path = join(dir, scriptName);
     const text = readFileSync(path, "utf8");
-    // Imports show a registry which components and helpers a component needs. Theme tokens and
-    // custom CSS utilities are not imports, so the script's comment must name them.
-    const folderText = files
-      .filter((f) => /\.(astro|ts)$/.test(f))
-      .map((f) => readFileSync(join(dir, f), "utf8"))
-      .join("\n");
-    const outside = new Set(
-      [
-        ...folderText.matchAll(
-          /--(?:duration|ease|breakpoint)-[a-z-]+|scroll-fade-[xy]|scrollbar-thin/g,
-        ),
-      ]
-        .map((m) => m[0])
-        .filter((name) => !CORE_TOKENS.has(name)),
-    );
-    for (const name of outside)
-      if (!text.includes(name))
-        report(
-          path,
-          -1,
-          "",
-          `Registry: the script's comment must name "${name}", which this component needs from the theme`,
-        );
     const name = path.split("/").at(-2);
     if (!text.includes(`defineElement("${name}"`))
       report(path, -1, text, `Scripts: call defineElement("${name}", ...)`);
@@ -157,6 +130,10 @@ for (const path of walk(UI)) {
   // ---------- Comments: no en or em dashes
   const dash = text.search(DASHES);
   if (dash >= 0) report(path, dash, text, "Comments: no en or em dashes");
+
+  // ---------- Comments: a prop's comment says what it does, not where it comes from
+  for (const m of text.matchAll(/\/\*\*\s*UI-SDK `/g))
+    report(path, m.index, text, "Comments: say what the prop does");
 
   // ---------- Imports: relative inside the folder, alias everywhere else
   for (const m of text.matchAll(/from "(\.\.\/[^"]*)"/g))
@@ -258,6 +235,18 @@ function checkAstro(path, text) {
       );
   });
 
+  // ---------- A part that hands over to its child leaves data-slot to the SDK, or both get styled
+  for (const m of body.matchAll(/<ui-[\w-]+/g)) {
+    const tag = body.slice(m.index, tagEnd(body, m.index));
+    if (/as-child=\{/.test(tag) && /data-slot="/.test(tag))
+      report(
+        path,
+        bodyAt + m.index,
+        text,
+        'Props: write data-slot={asChild ? undefined : "..."} on a part that takes asChild',
+      );
+  }
+
   // ---------- {...rest}: last on a native element, first on a component
   for (const m of body.matchAll(/\{\.\.\.rest\}/g)) {
     const start = body.lastIndexOf("<", m.index);
@@ -306,7 +295,9 @@ function checkAstro(path, text) {
       const prelude = rule[1].trim();
       if (prelude.startsWith("@") || /^(from|to|[\d.]+%)$/.test(prelude))
         continue;
-      for (const selector of prelude.split(",").map((x) => x.trim())) {
+      for (const selector of prelude
+        .split(/,(?![^()]*\))/)
+        .map((x) => x.trim())) {
         if (!/^(:where\(\s*)?\[data-ui="/.test(selector))
           report(
             path,

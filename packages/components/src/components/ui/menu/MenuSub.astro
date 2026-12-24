@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Whether the submenu is open. Set it to control the submenu. */
+	open?: boolean;
+	/** Start with the submenu open. */
+	defaultOpen?: boolean;
+	/** What screen readers hear once an action has been pending for a second. */
+	pendingAnnouncement?: string;
+	/** Milliseconds the pointer rests on the submenu's trigger before it opens. */
+	delay?: number;
+	/** Wrap arrow keys from the last to the first. */
+	loop?: boolean | string | number;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	class: className,
+	open,
+	defaultOpen,
+	pendingAnnouncement,
+	loop,
+	debug,
+	...rest
+} = Astro.props;
+---
+
+<ui-menu-sub
+	class={cn("contents", className)}
+	open={open === false ? "false" : open}
+	default-open={defaultOpen === false ? "false" : defaultOpen}
+	pending-announcement={pendingAnnouncement}
+	loop={loop === false ? "false" : loop}
+	debug={debug}
+	{...rest}
+>
+	<slot />
+</ui-menu-sub>

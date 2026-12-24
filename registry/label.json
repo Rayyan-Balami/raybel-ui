@@ -1,0 +1,16 @@
+{
+  "name": "label",
+  "registryDependencies": [
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/label/Label.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"label\"> & {\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst { class: className, for: htmlFor, debug, ...rest } = Astro.props;\n---\n\n<ui-label\n\tdata-slot=\"label\"\n\tfor={htmlFor}\n\tclass={cn(\n\t\t\"text-sm font-medium text-foreground\",\n\t\t\"peer-disabled:cursor-default peer-disabled:opacity-40\",\n\t\tclassName,\n\t)}\n\tdebug={debug}\n\t{...rest}\n>\n\t<slot />\n</ui-label>\n\n<script>\nimport \"@ui-sdk/web/label\";\n</script>\n"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import DatePickerHeaderCombobox from "./DatePickerHeaderCombobox.astro";
+
+type Props = HTMLAttributes<"div">;
+
+const { ...rest } = Astro.props;
+---
+
+<DatePickerHeaderCombobox
+	{...rest}
+	control="year"
+	triggerLabel="Year"
+	searchPlaceholder="Search year"
+	emptyLabel="No year found."
+/>

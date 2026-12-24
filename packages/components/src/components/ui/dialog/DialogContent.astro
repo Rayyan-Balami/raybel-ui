@@ -1,0 +1,46 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import { dialogContentClass } from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+	/** CSS selector of the element to render the dialog into, instead of in place. */
+	container?: string;
+	/** Where focus goes when the dialog opens: "auto", "content", "none" or a CSS selector. */
+	initialFocus?: "none" | string | "auto" | "content";
+	/** Where focus goes when the dialog closes: "trigger", "none" or a CSS selector. */
+	finalFocus?: "none" | string | "trigger";
+	/** Keep the dialog in the page, hidden, while closed. */
+	keepMounted?: boolean;
+	/** Render the dialog where it is in the page instead of above it. */
+	inline?: boolean;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	class: className,
+	initialFocus,
+	finalFocus,
+	keepMounted,
+	inline,
+	asChild,
+	...rest
+} = Astro.props;
+---
+
+<ui-dialog-content
+	data-slot={asChild ? undefined : "dialog-content"}
+	hidden
+	class={cn(dialogContentClass, className)}
+	initial-focus={initialFocus}
+	final-focus={finalFocus}
+	keep-mounted={keepMounted === false ? "false" : keepMounted}
+	inline={inline}
+	as-child={asChild || undefined}
+	{...rest}
+>
+	<slot />
+</ui-dialog-content>

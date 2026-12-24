@@ -1,0 +1,15 @@
+{
+  "name": "separator",
+  "registryDependencies": [
+    "theme"
+  ],
+  "dependencies": {
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/separator/Separator.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Which way the line runs. A vertical one divides items in a row. */\n\torientation?: \"horizontal\" | \"vertical\";\n\t/** Hide the line from screen readers, when it divides nothing they need to know about. */\n\tdecorative?: boolean;\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\torientation = \"horizontal\",\n\tclass: className,\n\tdecorative,\n\tdebug,\n\t...rest\n} = Astro.props;\n---\n\n<ui-separator\n\tdata-slot=\"separator\"\n\torientation={orientation}\n\tdata-orientation={orientation}\n\tclass={className}\n\tdecorative={decorative === false ? \"false\" : decorative}\n\tdebug={debug}\n\t{...rest}\n></ui-separator>\n\n<script>\nimport \"@ui-sdk/web/separator\";\n</script>\n"
+    }
+  ]
+}

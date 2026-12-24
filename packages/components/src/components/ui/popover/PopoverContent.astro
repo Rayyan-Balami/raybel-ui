@@ -1,0 +1,88 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { popupClass } from "@/lib/ui/popup";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Names the panel when it has no PopoverTitle. */
+	"aria-label"?: string;
+	/** Side of the trigger the panel opens on. Defaults to "bottom". */
+	side?:
+		| "top"
+		| "bottom"
+		| "left"
+		| "right"
+		| "start"
+		| "end"
+		| "inline-start"
+		| "inline-end";
+	/** Alignment along that side. Defaults to "center". */
+	align?: "start" | "center" | "end";
+	/** Gap between the trigger and the panel, in pixels. */
+	sideOffset?: number;
+	/** Shift along the anchor, in pixels. */
+	alignOffset?: number;
+	/** Space kept from the viewport edges, in pixels. */
+	collisionPadding?: number;
+	/** CSS selector of the element to render the panel into, instead of in place. */
+	container?: string;
+	/** Space kept between the arrow and the panel's corners, in pixels. */
+	arrowPadding?: number;
+	/** CSS selector of the element to place the panel against, instead of the trigger. */
+	anchor?: string;
+	/** Where focus goes when the popover opens: "auto", "content", "none" or a CSS selector. */
+	initialFocus?: "none" | string | "auto" | "content";
+	/** Where focus goes when the popover closes: "trigger", "none" or a CSS selector. */
+	finalFocus?: "none" | string | "trigger";
+	/** Keep the panel in the page, hidden, while closed. */
+	keepMounted?: boolean;
+	/** Render the popover where it is in the page instead of above it. */
+	inline?: boolean;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	"aria-label": ariaLabel,
+	side = "bottom",
+	align = "center",
+	sideOffset,
+	class: className,
+	alignOffset,
+	collisionPadding,
+	arrowPadding,
+	initialFocus,
+	finalFocus,
+	keepMounted,
+	inline,
+	asChild,
+	...rest
+} = Astro.props;
+---
+
+<ui-popover-content
+	data-slot={asChild ? undefined : "popover-content"}
+	hidden
+	aria-label={ariaLabel}
+	side={side}
+	align={align}
+	side-offset={sideOffset}
+	class={cn(
+		"z-50 flex w-72 max-w-[calc(100vw-2rem)] origin-(--transform-origin) rounded-md flex-col gap-3 overflow-y-auto overscroll-contain scrollbar-thin has-[>ui-popover-arrow]:overflow-visible",
+		popupClass,
+		className,
+	)}
+	align-offset={alignOffset}
+	collision-padding={collisionPadding}
+	arrow-padding={arrowPadding}
+	initial-focus={initialFocus}
+	final-focus={finalFocus}
+	keep-mounted={keepMounted === false ? "false" : keepMounted}
+	inline={inline}
+	as-child={asChild || undefined}
+	{...rest}
+>
+	<slot />
+</ui-popover-content>

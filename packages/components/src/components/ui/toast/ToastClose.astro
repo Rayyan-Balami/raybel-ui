@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "@/components/ui/icon/Icon.astro";
+
+type Props = HTMLAttributes<"button"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+};
+
+const {
+	class: className,
+	type = "button",
+	"aria-label": ariaLabel = "Dismiss notification",
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-toast-close for={htmlFor} class="contents">
+	<button type={type} aria-label={ariaLabel} class={className} {...rest}>
+		<slot>
+			<Icon name="close" />
+		</slot>
+	</button>
+</ui-toast-close>

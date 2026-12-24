@@ -1,0 +1,78 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { fieldFocusClass } from "@/components/ui/field/variants";
+import { cn } from "@/lib/ui/utils";
+import SwitchThumb from "./SwitchThumb.astro";
+
+type Props = Omit<
+	HTMLAttributes<"input">,
+	"class" | "type" | "role" | "checked" | "readonly"
+> & {
+	/** On when the page loads. */
+	defaultChecked?: boolean;
+	/** Focusable and sent with the form, but cannot be changed. */
+	readOnly?: boolean;
+	/** Classes for the switch. */
+	class?: string;
+	/** Whether it is on. Set it to control the switch. */
+	checked?: boolean;
+	/** Turn the switch off: it cannot be used and is not sent with the form. */
+	disabled?: boolean;
+	/** A value must be chosen before the form can be sent. */
+	required?: boolean;
+	/** Name the value is sent under with the form. */
+	name?: string;
+	/** What it sends while on. */
+	value?: string;
+	/** Id of a form elsewhere on the page that this switch belongs to. */
+	form?: string;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	defaultChecked = false,
+	readOnly = false,
+	class: className,
+	checked,
+	disabled,
+	required,
+	debug,
+	...rest
+} = Astro.props;
+// The state as the script will write it, so the first paint is already right.
+const on = checked ?? defaultChecked;
+---
+
+<ui-switch
+	data-slot="switch"
+	default-checked={defaultChecked || undefined}
+	data-checked={on || undefined}
+	data-unchecked={!on || undefined}
+	data-disabled={disabled || undefined}
+	read-only={readOnly || undefined}
+	class={cn(
+		"relative inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full border border-input bg-muted p-0 mt-0!",
+		"transition-[background-color,border-color] duration-(--duration-ui) ease-[var(--ease-in)] motion-reduce:transition-none",
+		"not-data-disabled:not-data-checked:not-aria-invalid:not-focus:hover:border-border-hover",
+		// Focus reads as on a field: a stronger border, no outline.
+		"outline-none",
+		fieldFocusClass,
+		"data-checked:border-foreground data-checked:bg-foreground",
+		"aria-invalid:border-destructive data-disabled:cursor-default data-disabled:opacity-40 data-readonly:cursor-default",
+		className,
+	)}
+	checked={checked === false ? "false" : checked}
+	disabled={disabled || undefined}
+	required={required || undefined}
+	debug={debug}
+	{...rest}
+>
+	<slot>
+		<SwitchThumb />
+	</slot>
+</ui-switch>
+
+<script>
+import "@ui-sdk/web/switch";
+</script>

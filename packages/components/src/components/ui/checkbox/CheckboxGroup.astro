@@ -1,0 +1,54 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Checked values when the page loads, comma-separated. */
+	defaultValue?: string;
+	/** Every value the group can hold, comma-separated, so a parent checkbox knows its state on first render. */
+	allValues?: string;
+	/** Turns every checkbox in the group off. */
+	disabled?: boolean;
+	/** Values of the checked boxes, separated by commas. Set it to control the group. */
+	value?: string;
+	/** Focusable and sent with the form, but cannot be changed. */
+	readOnly?: boolean;
+	/** A value must be chosen before the form can be sent. */
+	required?: boolean;
+	/** Name the value is sent under with the form. */
+	name?: string;
+	/** Id of a form elsewhere on the page that this checkbox belongs to. */
+	form?: string;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	defaultValue,
+	allValues,
+	disabled = false,
+	class: className,
+	readOnly,
+	required,
+	debug,
+	...rest
+} = Astro.props;
+---
+
+<ui-checkbox-group
+	data-slot="checkbox-group"
+	default-value={defaultValue}
+	all-values={allValues}
+	disabled={disabled || undefined}
+	class={cn("flex flex-col items-start gap-3", className)}
+	read-only={readOnly || undefined}
+	required={required || undefined}
+	debug={debug}
+	{...rest}
+>
+	<slot />
+</ui-checkbox-group>
+
+<script>
+import "@ui-sdk/web/checkbox";
+</script>

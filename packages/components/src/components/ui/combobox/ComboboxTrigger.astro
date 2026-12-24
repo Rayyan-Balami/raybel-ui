@@ -1,0 +1,59 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { ButtonVariant } from "@/components/ui/button/variants";
+import { buttonVariants } from "@/components/ui/button/variants";
+import { type FieldSize, fieldSizeClass } from "@/components/ui/field/variants";
+import Icon from "@/components/ui/icon/Icon.astro";
+import { cn } from "@/lib/ui/utils";
+
+type Props = Omit<HTMLAttributes<"button">, "size"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Button style. Defaults to "outline". */
+	variant?: ButtonVariant;
+	/** Height and text size, matching the other form fields. Defaults to "default". */
+	size?: FieldSize;
+	/** Stop the trigger from opening or closing anything. */
+	disabled?: boolean;
+};
+
+const {
+	variant = "outline",
+	size = "default",
+	class: className,
+	type = "button",
+	disabled = false,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-combobox-trigger
+	for={htmlFor}
+	class="contents"
+	disabled={disabled || undefined}
+>
+	<button
+		type={type}
+		class={cn(
+			buttonVariants({ variant, size }),
+			fieldSizeClass[size],
+			"w-full justify-between text-start font-normal",
+			"aria-invalid:border-destructive",
+			className,
+		)}
+		{...rest}
+	>
+		<span
+			data-combobox-label
+			class="truncate data-placeholder:text-muted-foreground"
+		>
+			<slot />
+		</span>
+		<Icon
+			name="caret-down"
+			class="text-muted-foreground"
+			data-icon="inline-end"
+		/>
+	</button>
+</ui-combobox-trigger>

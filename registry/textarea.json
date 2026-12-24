@@ -1,0 +1,17 @@
+{
+  "name": "textarea",
+  "registryDependencies": [
+    "field",
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/textarea/Textarea.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport {\n\ttype FieldSize,\n\tfieldAreaSizeClass,\n\tfieldControlClass,\n\tfieldFocusClass,\n} from \"@/components/ui/field/variants\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = Omit<HTMLAttributes<\"textarea\">, \"class\" | \"readonly\"> & {\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Focusable and sent with the form, but cannot be changed. */\n\treadOnly?: boolean;\n\t/** Text in the field when the page loads. */\n\tdefaultValue?: string;\n\t/** Current text on the native textarea. */\n\tvalue?: string;\n\t/** Padding and text size of the field. Defaults to \"default\". */\n\tsize?: FieldSize;\n\t/** Classes for the outer textarea. Every other attribute goes on the native control. */\n\tclass?: string;\n\t/** Grow and shrink with the text, within the CSS min and max height. */\n\tautoResize?: boolean | string | number;\n\t/** Which keys submit the form. Without it, Enter starts a new line. */\n\tsubmitShortcut?: \"enter\" | \"mod+enter\";\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\tdefaultValue,\n\tautoResize,\n\tsubmitShortcut,\n\treadOnly = false,\n\tvalue,\n\tdebug = false,\n\tsize = \"default\",\n\tclass: className,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-textarea\n\tfor={htmlFor}\n\tdefault-value={defaultValue}\n\tvalue={value}\n\tdebug={debug || undefined}\n\tauto-resize={autoResize || undefined}\n\tsubmit-shortcut={submitShortcut}\n\tclass=\"contents\"\n>\n\t<textarea\n\t\treadonly={readOnly}\n\t\tclass={cn(\n\t\t\tfieldControlClass,\n\t\t\tfieldFocusClass,\n\t\t\t\"resize-none\",\n\t\t\tfieldAreaSizeClass[size],\n\t\t\tclassName,\n\t\t)}\n\t\t{...rest}\n\t>{value ?? defaultValue}</textarea>\n</ui-textarea>\n\n<script>\nimport \"@ui-sdk/web/textarea\";\n</script>\n"
+    }
+  ]
+}

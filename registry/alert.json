@@ -1,0 +1,35 @@
+{
+  "name": "alert",
+  "registryDependencies": [
+    "define",
+    "theme",
+    "utils"
+  ],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "components/ui/alert/Alert.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport { type AlertVariant, alertClass } from \"./variants\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Visual style. Defaults to \"default\". */\n\tvariant?: AlertVariant;\n};\n\nconst { variant = \"default\", class: className, ...rest } = Astro.props;\n---\n\n<rb-alert\n\tdata-ui=\"alert\"\n\trole=\"alert\"\n\tclass={cn(\n\t\t\"grid w-full grid-cols-[minmax(0,1fr)] items-start gap-y-1 rounded-lg border border-border bg-card px-4 py-3 text-sm\",\n\t\t\"has-[>svg]:grid-cols-[1rem_minmax(0,1fr)] has-[>svg]:gap-x-3 [&>svg]:row-span-2 [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg~*]:col-start-2\",\n\t\talertClass[variant],\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</rb-alert>\n\n<script>\nimport \"./alert\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/alert/AlertAction.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"alert-action\"\n\tclass={cn(\"mt-2 flex gap-2\", className)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+    },
+    {
+      "path": "components/ui/alert/AlertDescription.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"alert-description\"\n\tclass={cn(\"text-muted-foreground [&_p]:leading-relaxed\", className)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+    },
+    {
+      "path": "components/ui/alert/AlertTitle.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"div\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n<div\n\tdata-slot=\"alert-title\"\n\tclass={cn(\"font-medium leading-snug\", className)}\n\t{...rest}\n>\n\t<slot />\n</div>\n"
+    },
+    {
+      "path": "components/ui/alert/alert.ts",
+      "content": "import { defineElement } from \"@/lib/ui/define\";\n\n// A message that stands out on the page. It has no behaviour.\ndefineElement(\"alert\");\n"
+    },
+    {
+      "path": "components/ui/alert/variants.ts",
+      "content": "/** Visual style of an alert. */\nexport type AlertVariant = \"default\" | \"destructive\";\n\n/** Colours by variant. An <Icon> placed first gets a column of its own. */\nexport const alertClass: Record<AlertVariant, string> = {\n  default: \"text-card-foreground\",\n  destructive:\n    \"text-destructive [&_[data-slot=alert-description]]:text-destructive/90\",\n};\n"
+    }
+  ]
+}

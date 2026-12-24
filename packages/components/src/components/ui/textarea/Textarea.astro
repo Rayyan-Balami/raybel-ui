@@ -1,0 +1,70 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import {
+	type FieldSize,
+	fieldAreaSizeClass,
+	fieldControlClass,
+	fieldFocusClass,
+} from "@/components/ui/field/variants";
+import { cn } from "@/lib/ui/utils";
+
+type Props = Omit<HTMLAttributes<"textarea">, "class" | "readonly"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Focusable and sent with the form, but cannot be changed. */
+	readOnly?: boolean;
+	/** Text in the field when the page loads. */
+	defaultValue?: string;
+	/** Current text on the native textarea. */
+	value?: string;
+	/** Padding and text size of the field. Defaults to "default". */
+	size?: FieldSize;
+	/** Classes for the outer textarea. Every other attribute goes on the native control. */
+	class?: string;
+	/** Grow and shrink with the text, within the CSS min and max height. */
+	autoResize?: boolean | string | number;
+	/** Which keys submit the form. Without it, Enter starts a new line. */
+	submitShortcut?: "enter" | "mod+enter";
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	defaultValue,
+	autoResize,
+	submitShortcut,
+	readOnly = false,
+	value,
+	debug = false,
+	size = "default",
+	class: className,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-textarea
+	for={htmlFor}
+	default-value={defaultValue}
+	value={value}
+	debug={debug || undefined}
+	auto-resize={autoResize || undefined}
+	submit-shortcut={submitShortcut}
+	class="contents"
+>
+	<textarea
+		readonly={readOnly}
+		class={cn(
+			fieldControlClass,
+			fieldFocusClass,
+			"resize-none",
+			fieldAreaSizeClass[size],
+			className,
+		)}
+		{...rest}
+	>{value ?? defaultValue}</textarea>
+</ui-textarea>
+
+<script>
+import "@ui-sdk/web/textarea";
+</script>

@@ -1,0 +1,11 @@
+{
+  "name": "use-breakpoint",
+  "registryDependencies": [],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "hooks/ui/use-breakpoint.ts",
+      "content": "/** Turns a Tailwind breakpoint name into the media condition Tailwind itself uses. */\nfunction condition(token: string) {\n  const max = token.startsWith(\"max-\");\n  const name = max ? token.slice(4) : token;\n  const width = getComputedStyle(document.documentElement)\n    .getPropertyValue(`--breakpoint-${name}`)\n    .trim();\n  if (!width) throw new Error(`useBreakpoint: no breakpoint named \"${name}\"`);\n  return max ? `(width < ${width})` : `(width >= ${width})`;\n}\n\n/**\n * Watch the screen width with the same words as Tailwind: \"md\" (md and wider), \"max-lg\"\n * (narrower than lg), \"md:max-lg\" (md up to, not including, lg). The widths are read from\n * the theme's --breakpoint-* values, the ones Tailwind uses, so a `max-lg:` class\n * and `useBreakpoint(\"max-lg\")` always agree. `matches` is always current; `onChange` runs\n * when it flips. Call `stop` to stop listening.\n */\nexport function useBreakpoint(\n  spec: string,\n  onChange?: (matches: boolean) => void,\n): { readonly matches: boolean; stop: () => void } {\n  const query = matchMedia(spec.split(\":\").map(condition).join(\" and \"));\n  const listener = () => onChange?.(query.matches);\n  query.addEventListener(\"change\", listener);\n  return {\n    get matches() {\n      return query.matches;\n    },\n    stop: () => query.removeEventListener(\"change\", listener),\n  };\n}\n"
+    }
+  ]
+}

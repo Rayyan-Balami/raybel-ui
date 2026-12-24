@@ -1,0 +1,87 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { listPanelClass, popupClass } from "@/lib/ui/popup";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Side of the trigger the list opens on. Defaults to "bottom". */
+	side?:
+		| "top"
+		| "bottom"
+		| "left"
+		| "right"
+		| "start"
+		| "end"
+		| "inline-start"
+		| "inline-end";
+	/** Alignment along that side. Defaults to "start". */
+	align?: "start" | "center" | "end";
+	/** Gap between the trigger and the list, in pixels. */
+	sideOffset?: number;
+	/** Shift along the anchor, in pixels. */
+	alignOffset?: number;
+	/** Space kept from the viewport edges, in pixels. */
+	collisionPadding?: number;
+	/** Space kept between the arrow and the list's corners, in pixels. */
+	arrowPadding?: number;
+	/** CSS selector of the element to render the list into, instead of in place. */
+	container?: string;
+	/** CSS selector of the element to place the list against, instead of the trigger. */
+	anchor?: string;
+	/** Overlap the trigger so the selected item sits on it. Falls back to opening below when there is no room, and for touch. */
+	alignItemWithTrigger?: boolean;
+	/** Where focus goes when the list opens: "auto", "content", "none" or a CSS selector. */
+	initialFocus?: "none" | string | "auto" | "content";
+	/** Where focus goes when the list closes: "trigger", "none" or a CSS selector. */
+	finalFocus?: "none" | string | "trigger";
+	/** Keep the list in the page, hidden, while closed. */
+	keepMounted?: boolean;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	side = "bottom",
+	align = "start",
+	sideOffset,
+	class: className,
+	alignOffset,
+	collisionPadding,
+	arrowPadding,
+	alignItemWithTrigger,
+	initialFocus,
+	finalFocus,
+	keepMounted,
+	asChild,
+	...rest
+} = Astro.props;
+---
+
+<ui-select-content
+	data-slot={asChild ? undefined : "select-content"}
+	hidden
+	side={side}
+	align={align}
+	side-offset={sideOffset}
+	class={cn(
+		"z-50 flex origin-(--transform-origin) rounded-md flex-col overflow-hidden has-[>ui-select-arrow]:overflow-visible",
+		popupClass,
+		listPanelClass,
+		className,
+	)}
+	align-offset={alignOffset}
+	collision-padding={collisionPadding}
+	arrow-padding={arrowPadding}
+	align-item-with-trigger={alignItemWithTrigger === false
+		? "false"
+		: alignItemWithTrigger}
+	initial-focus={initialFocus}
+	final-focus={finalFocus}
+	keep-mounted={keepMounted === false ? "false" : keepMounted}
+	as-child={asChild || undefined}
+	{...rest}
+>
+	<slot />
+</ui-select-content>

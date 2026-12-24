@@ -1,0 +1,216 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Pick one date or a start and end date. Defaults to "single". */
+	mode?: "single" | "range";
+	/** Starting date, or a range as "start,end". */
+	defaultValue?: string;
+	/** Name the date is sent under. */
+	name?: string;
+	/** Name the start of a range is sent under. */
+	startName?: string;
+	/** Name the end of a range is sent under. */
+	endName?: string;
+	/** Id of a form elsewhere on the page that this picker belongs to. */
+	form?: string;
+	/** Cannot be opened, and the value is not sent with the form. */
+	disabled?: boolean;
+	/** A date must be chosen before the form can be sent. */
+	required?: boolean;
+	/** Earliest date that can be picked, as YYYY-MM-DD. */
+	min?: string;
+	/** Latest date that can be picked, as YYYY-MM-DD. */
+	max?: string;
+	/** How many months the calendar shows. Defaults to 1. */
+	months?: number;
+	/** First month shown, like "2026-10". Set it to control the calendar. */
+	month?: string;
+	/** First month shown, like "2026-10". Defaults to the selected date's month, else today's. */
+	defaultMonth?: string;
+	/** Dates that cannot be picked, such as booked days. */
+	unavailable?: string;
+	/** Dates can be focused but not picked. */
+	readOnly?: boolean;
+	/** Whether previous and next move one month, or all the months shown. */
+	pageBy?: "month" | "page";
+	/** Language of the names and labels. Defaults to the page's lang. */
+	locale?: string;
+	/** First day of the week, 0 for Sunday. Defaults to the locale's. */
+	weekStartsOn?: number;
+	/** How the weekday headers are written. */
+	weekdayFormat?: "narrow" | "short" | "long" | "two-letter";
+	/** How month names are written. */
+	monthFormat?: "narrow" | "short" | "long";
+	/** Show six weeks every month, so the calendar keeps its height. */
+	fixedWeeks?: boolean;
+	/** Today's date, as YYYY-MM-DD. Defaults to today in the time zone. */
+	today?: string;
+	/** Time zone that decides what day today is. Defaults to the browser's. */
+	timeZone?: string;
+	/** Fewest days a range can span, counting both ends. */
+	minDays?: number;
+	/** Most days a range can span, counting both ends. */
+	maxDays?: number;
+	/** Let a range hold unavailable dates, like a stay over a booked night. */
+	allowUnavailable?: boolean;
+	/** CSS selector of the element to render the popup into, instead of in place. */
+	container?: string;
+	/** The chosen date, or "start,end" for a range. Set it to control the date picker. */
+	value?: string;
+	/** Whether the popup is open. Set it to control the popup. */
+	open?: boolean;
+	/** Start with the popup open. */
+	defaultOpen?: boolean;
+	/** "sheet" slides it up from the bottom of the screen, and "auto" does that on small touch screens. */
+	presentation?: "popover" | "sheet" | "auto";
+	/** Show the days of the neighbouring months at the edges. */
+	showOutsideDays?: boolean | string | number;
+	/** Close the popup once a date, a range's end or a preset is picked. */
+	closeOnSelect?: boolean | string | number;
+	/** Let Escape, an outside press or a swipe close the popup. Defaults to true. */
+	dismissible?: boolean | string | number;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	mode = "single",
+	defaultValue,
+	name,
+	startName,
+	endName,
+	form,
+	disabled = false,
+	required = false,
+	min,
+	max,
+	months,
+	class: className,
+	defaultMonth,
+	readOnly,
+	pageBy,
+	weekStartsOn,
+	weekdayFormat,
+	monthFormat,
+	fixedWeeks,
+	timeZone,
+	minDays,
+	maxDays,
+	allowUnavailable,
+	open,
+	defaultOpen,
+	showOutsideDays,
+	closeOnSelect,
+	dismissible,
+	debug,
+	...rest
+} = Astro.props;
+---
+
+<ui-date-picker
+	data-slot="date-picker"
+	mode={mode}
+	default-value={defaultValue}
+	name={name}
+	start-name={startName}
+	end-name={endName}
+	form={form}
+	disabled={disabled || undefined}
+	required={required || undefined}
+	min={min}
+	max={max}
+	months={months}
+	class={cn("flex flex-col gap-2", className)}
+	default-month={defaultMonth}
+	read-only={readOnly || undefined}
+	page-by={pageBy}
+	week-starts-on={weekStartsOn}
+	weekday-format={weekdayFormat}
+	month-format={monthFormat}
+	fixed-weeks={fixedWeeks === false ? "false" : fixedWeeks}
+	time-zone={timeZone}
+	min-days={minDays}
+	max-days={maxDays}
+	allow-unavailable={allowUnavailable === false ? "false" : allowUnavailable}
+	open={open === false ? "false" : open}
+	default-open={defaultOpen === false ? "false" : defaultOpen}
+	show-outside-days={showOutsideDays === false ? "false" : showOutsideDays}
+	close-on-select={closeOnSelect === false ? "false" : closeOnSelect}
+	dismissible={dismissible === false ? "false" : dismissible}
+	debug={debug}
+	{...rest}
+>
+	<slot />
+</ui-date-picker>
+
+<script>
+import "@ui-sdk/web/date-picker";
+import { useBreakpoint } from "@/hooks/ui/use-breakpoint";
+import { useEach } from "@/hooks/ui/use-each";
+import { onPropertySet } from "@/lib/ui/utils";
+
+type DatePickerRoot = HTMLElement & {
+	value?: string | [string, string] | null;
+	mode?: "single" | "range";
+	locale?: string;
+	months?: number;
+};
+
+const formatIso = (iso: string, locale: string) => {
+	const [year, month, day] = iso.split("-").map(Number);
+	if (!year || !month || !day) return iso;
+	return new Date(year, month - 1, day).toLocaleDateString(locale);
+};
+
+const labelForValue = (root: DatePickerRoot, value: unknown) => {
+	const locale = root.locale || document.documentElement.lang || undefined;
+	if (value == null) return "";
+	if (root.mode === "range" && Array.isArray(value)) {
+		const [start, end] = value;
+		if (!start && !end) return "";
+		if (start && end) {
+			return `${formatIso(start, locale ?? "en")} - ${formatIso(end, locale ?? "en")}`;
+		}
+		return start
+			? formatIso(start, locale ?? "en")
+			: formatIso(end, locale ?? "en");
+	}
+	if (typeof value === "string") return formatIso(value, locale ?? "en");
+	return String(value);
+};
+
+useEach<DatePickerRoot>("ui-date-picker", (root) => {
+	// A narrow screen has room for one month. The second grid is hidden with max-sm:hidden.
+	const months = Number(root.getAttribute("months"));
+	if (months > 1) {
+		const compact = useBreakpoint("max-sm", () => fitMonths());
+		const fitMonths = () => {
+			root.months = compact.matches ? 1 : months;
+		};
+		void customElements.whenDefined("ui-date-picker").then(fitMonths);
+	}
+
+	const button = root.querySelector<HTMLButtonElement>(
+		":scope > ui-date-picker-trigger button, :scope ui-date-picker-trigger button",
+	);
+	const label = button?.querySelector<HTMLElement>("[data-date-picker-label]");
+	if (!button || !label) return;
+	const placeholder = label.textContent?.trim() ?? "";
+	// A trigger with a name of its own keeps it, followed by the date it would otherwise hide.
+	const name = button.getAttribute("aria-label");
+	const paint = (value: unknown = root.value) => {
+		const text = labelForValue(root, value);
+		label.textContent = text || placeholder;
+		label.toggleAttribute("data-placeholder", !text);
+		if (name)
+			button.setAttribute("aria-label", text ? `${name}: ${text}` : name);
+	};
+	paint();
+	root.addEventListener("valuechange", (event) => {
+		paint((event as CustomEvent<{ value: unknown }>).detail.value);
+	});
+	onPropertySet(root, "value", () => paint());
+});
+</script>

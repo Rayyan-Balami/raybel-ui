@@ -1,0 +1,54 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Value of the tab selected on load. Defaults to the first enabled tab. */
+	defaultValue?: string;
+	/** Direction of the tab list and its arrow keys. Defaults to "horizontal". */
+	orientation?: "horizontal" | "vertical";
+	/** "manual" moves focus with the arrow keys but waits for Enter or Space to select. */
+	activation?: "automatic" | "manual";
+	/** The selected tab's value. Set it to control the tabs. */
+	value?: string;
+	/** Let the browser's find in page search closed panels and open them. */
+	hiddenUntilFound?: boolean;
+	/** Wrap arrow keys from the last to the first. */
+	loop?: boolean | string | number;
+	/** Logs every state change with its reason to the console, in development builds. */
+	debug?: boolean;
+};
+
+const {
+	defaultValue,
+	orientation = "horizontal",
+	activation = "automatic",
+	class: className,
+	hiddenUntilFound,
+	loop,
+	debug,
+	...rest
+} = Astro.props;
+---
+
+<ui-tabs
+	data-slot="tabs"
+	default-value={defaultValue}
+	orientation={orientation}
+	data-orientation={orientation}
+	activation={activation === "automatic" ? undefined : activation}
+	class={cn(
+		"group/tabs flex min-w-0 gap-3 data-[orientation=horizontal]:flex-col",
+		className,
+	)}
+	hidden-until-found={hiddenUntilFound === false ? "false" : hiddenUntilFound}
+	loop={loop === false ? "false" : loop}
+	debug={debug}
+	{...rest}
+>
+	<slot />
+</ui-tabs>
+
+<script>
+import "@ui-sdk/web/tabs";
+</script>

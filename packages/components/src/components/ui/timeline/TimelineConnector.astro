@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<ui-timeline-connector
+	data-slot="timeline-connector"
+	class={cn(
+		"absolute start-3.5 top-8 bottom-1 col-start-1! block w-px bg-border data-complete:bg-foreground",
+		"group-data-[orientation=horizontal]/timeline:start-8 group-data-[orientation=horizontal]/timeline:end-1 group-data-[orientation=horizontal]/timeline:top-3.5 group-data-[orientation=horizontal]/timeline:bottom-auto group-data-[orientation=horizontal]/timeline:h-px group-data-[orientation=horizontal]/timeline:w-auto",
+		// The SDK marks the last event only once it is defined, so CSS finds it.
+		"in-[ui-timeline-item:last-child]:hidden",
+		className,
+	)}
+	{...rest}
+>
+	<slot />
+</ui-timeline-connector>

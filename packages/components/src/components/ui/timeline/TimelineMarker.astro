@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<ui-timeline-marker
+	data-slot="timeline-marker"
+	class={cn(
+		"col-start-1! row-start-1 flex size-7 items-center justify-center rounded-full corner-round border border-transparent bg-muted text-xs font-medium text-foreground [&_svg]:size-3.5",
+		"data-complete:bg-primary data-complete:text-primary-foreground data-current:border-foreground data-upcoming:text-muted-foreground",
+		className,
+	)}
+	{...rest}
+>
+	<slot />
+</ui-timeline-marker>

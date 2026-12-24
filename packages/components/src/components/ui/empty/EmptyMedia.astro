@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import { type EmptyMediaVariant, emptyMediaClass } from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Visual style. Defaults to "default". */
+	variant?: EmptyMediaVariant;
+};
+
+const { variant = "default", class: className, ...rest } = Astro.props;
+---
+
+<div
+	data-slot="empty-media"
+	class={cn(
+		"mb-1 flex shrink-0 items-center justify-center",
+		emptyMediaClass[variant],
+		className,
+	)}
+	{...rest}
+>
+	<slot />
+</div>

@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!!**/dist", "!!**/.astro"]
+    "includes": ["**", "!!**/dist", "!!**/.astro", "!!registry"]
   },
   "formatter": {
     "enabled": true,
@@ -20,7 +20,7 @@
     }
   },
   "tailwind": {
-    "stylesheet": "./src/styles/global.css"
+    "stylesheet": "./packages/components/src/styles/raybel.css"
   },
   "linter": {
     "enabled": true,
@@ -50,7 +50,7 @@
       }
     },
     {
-      "includes": ["src/pages/index.astro"],
+      "includes": ["apps/www/src/pages/playground.astro"],
       "linter": {
         "rules": {
           "a11y": {

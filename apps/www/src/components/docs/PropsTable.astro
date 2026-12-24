@@ -1,0 +1,82 @@
+---
+import Table from "@/components/ui/table/Table.astro";
+import TableBody from "@/components/ui/table/TableBody.astro";
+import TableCell from "@/components/ui/table/TableCell.astro";
+import TableHead from "@/components/ui/table/TableHead.astro";
+import TableHeader from "@/components/ui/table/TableHeader.astro";
+import TableRow from "@/components/ui/table/TableRow.astro";
+import { parts } from "../../lib/props";
+
+type Props = {
+	/** Component folder name. */
+	component: string;
+};
+---
+
+{parts(Astro.props.component).map((part) => (
+	<section class="docs-block">
+		<h3
+			id={part.name.toLowerCase()}
+			class="scroll-mt-20 font-mono text-sm font-semibold"
+		>
+			{part.name}
+		</h3>
+		{part.inherits.length > 0 && (
+			<p class="mt-1 text-sm text-muted-foreground">
+				Also accepts{" "}
+				<span class="font-mono text-xs">
+					{[...new Set(part.inherits)].join(", ")}
+				</span>
+				.
+			</p>
+		)}
+		{part.props.length > 0 && (
+			<div class="docs-table docs-props mt-4">
+				<Table>
+					<TableHeader>
+						<TableRow>
+							<TableHead>Prop</TableHead>
+							<TableHead>Type</TableHead>
+							<TableHead>Default</TableHead>
+						</TableRow>
+					</TableHeader>
+					<TableBody>
+						{part.props.map((prop) => (
+							<TableRow>
+								<TableCell class="font-mono text-xs whitespace-nowrap">
+									<code class="docs-chip">{prop.name}</code>
+									{prop.required && (
+										<span class="text-destructive" title="Required">
+											*
+										</span>
+									)}
+								</TableCell>
+								<TableCell>
+									<code class="docs-chip">{prop.type}</code>
+									{prop.description && (
+										<p class="mt-1.5">
+											{prop.description
+												.split("`")
+												.map((text, i) =>
+													i % 2 ? (
+														<span class="font-mono text-xs">{text}</span>
+													) : (
+														text
+													),
+												)}
+										</p>
+									)}
+								</TableCell>
+								<TableCell class="font-mono text-xs">
+									{prop.default && (
+										<code class="docs-chip">{prop.default}</code>
+									)}
+								</TableCell>
+							</TableRow>
+						))}
+					</TableBody>
+				</Table>
+			</div>
+		)}
+	</section>
+))}

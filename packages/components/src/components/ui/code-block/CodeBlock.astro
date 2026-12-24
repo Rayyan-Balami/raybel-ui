@@ -1,0 +1,35 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+
+type Props = HTMLAttributes<"div"> & {
+	/** "destructive" marks a failed command or wrong code. Defaults to "default". */
+	variant?: "default" | "destructive";
+	/** "sm" has tighter padding and smaller code. Defaults to "default". */
+	size?: "default" | "sm";
+};
+
+const {
+	variant = "default",
+	size = "default",
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<rb-code-block
+	data-ui="code-block"
+	data-variant={variant}
+	data-size={size}
+	class={cn(
+		"group/code-block relative flex min-w-0 flex-col overflow-hidden rounded-lg border bg-card text-card-foreground text-sm data-[variant=destructive]:border-destructive/50",
+		className,
+	)}
+	{...rest}
+>
+	<slot />
+</rb-code-block>
+
+<script>
+import "./code-block";
+</script>

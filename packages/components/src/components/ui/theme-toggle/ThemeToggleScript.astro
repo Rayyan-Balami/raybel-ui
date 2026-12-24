@@ -1,0 +1,22 @@
+---
+// Put this in <head>. It runs before the page is painted, so a dark page never flashes light.
+---
+
+<script is:inline>
+(() => {
+	const system = matchMedia("(prefers-color-scheme: dark)");
+	const apply = () => {
+		const theme = localStorage.getItem("theme");
+		document.documentElement.classList.toggle(
+			"dark",
+			theme === "dark" || (theme !== "light" && system.matches),
+		);
+	};
+	system.addEventListener("change", apply);
+	// Another tab chose a theme.
+	addEventListener("storage", apply);
+	// ThemeToggle chose one in this tab.
+	addEventListener("theme-change", apply);
+	apply();
+})();
+</script>

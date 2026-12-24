@@ -1,0 +1,25 @@
+{
+  "name": "radio-group",
+  "registryDependencies": [
+    "icon",
+    "theme",
+    "utils"
+  ],
+  "dependencies": {
+    "@ui-sdk/web": "0.1.0-beta.26"
+  },
+  "files": [
+    {
+      "path": "components/ui/radio-group/RadioGroup.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Field name sent with the form. */\n\tname?: string;\n\t/** Value of the RadioGroupItem checked when the page loads. */\n\tdefaultValue?: string;\n\t/** Turns the group off. */\n\tdisabled?: boolean;\n\t/** A value must be chosen before the form can be sent. */\n\trequired?: boolean;\n\t/** Focusable and sent with the form, but cannot be changed. */\n\treadOnly?: boolean;\n\t/** Id of a form elsewhere on the page that this group belongs to. */\n\tform?: string;\n\t/** The checked item's value. Set it to control the group. */\n\tvalue?: string;\n\t/** Wrap arrow keys from the last to the first. */\n\tloop?: boolean | string | number;\n\t/** Logs every state change with its reason to the console, in development builds. */\n\tdebug?: boolean;\n};\n\nconst {\n\tname,\n\tdefaultValue,\n\tdisabled = false,\n\trequired = false,\n\treadOnly = false,\n\tform,\n\tclass: className,\n\tloop,\n\tdebug,\n\t...rest\n} = Astro.props;\n---\n\n<ui-radio-group\n\tdata-slot=\"radio-group\"\n\tname={name}\n\tdefault-value={defaultValue}\n\tdisabled={disabled || undefined}\n\trequired={required || undefined}\n\tread-only={readOnly || undefined}\n\tform={form}\n\tclass={className}\n\tloop={loop === false ? \"false\" : loop}\n\tdebug={debug}\n\t{...rest}\n>\n\t<slot />\n</ui-radio-group>\n\n<script>\nimport \"@ui-sdk/web/radio\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/radio-group/RadioGroupItem.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\nimport RadioGroupItemIndicator from \"./RadioGroupItemIndicator.astro\";\n\ntype Props = HTMLAttributes<\"div\"> & {\n\t/** Sent with the form while this option is checked. Must be unique in the group. */\n\tvalue: string;\n\t/** Disables this option only. */\n\tdisabled?: boolean;\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the part to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tvalue,\n\tdisabled = false,\n\tasChild = false,\n\tclass: className,\n\t...rest\n} = Astro.props;\n---\n\n<ui-radio\n\tdata-slot={asChild ? undefined : \"radio\"}\n\tvalue={value}\n\tdisabled={disabled || undefined}\n\tas-child={asChild || undefined}\n\tclass={cn(\n\t\t\"group/radio relative inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-input bg-card\",\n\t\t\"transition-[color,background-color,border-color] duration-(--duration-ui) ease-[var(--ease-in)] motion-reduce:transition-none\",\n\t\t\"not-data-disabled:not-data-checked:not-aria-invalid:hover:border-border-hover\",\n\t\t\"data-checked:border-foreground data-checked:bg-foreground\",\n\t\t\"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring\",\n\t\t\"aria-invalid:border-destructive data-disabled:cursor-default data-disabled:opacity-40\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t{asChild ? (\n\t\t<slot />\n\t) : (\n\t\t<slot>\n\t\t\t<RadioGroupItemIndicator />\n\t\t</slot>\n\t)}\n</ui-radio>\n\n<script>\nimport \"@ui-sdk/web/radio\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/radio-group/RadioGroupItemIndicator.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport Icon from \"@/components/ui/icon/Icon.astro\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"span\"> & {\n\t/** Keep the indicator in the page while unchecked, so it can animate in both states. Defaults to true in this kit. */\n\tkeepMounted?: boolean;\n\t/** Names the root when this part sits outside it. */\n\tfor?: string;\n\t/** Binds the indicator to its first child. */\n\tasChild?: boolean;\n};\n\nconst {\n\tclass: className,\n\tkeepMounted = true,\n\tasChild = false,\n\tfor: htmlFor,\n\t...rest\n} = Astro.props;\n---\n\n<ui-radio-indicator\n\tdata-slot={asChild ? undefined : \"radio-indicator\"}\n\tkeep-mounted={keepMounted || undefined}\n\tfor={htmlFor}\n\tas-child={asChild || undefined}\n\tclass={cn(\"contents\", className)}\n\t{...rest}\n>\n\t<slot>\n\t\t<Icon\n\t\t\tname=\"dot\"\n\t\t\tclass={cn(\n\t\t\t\t\"size-2.5 scale-75 text-background opacity-0\",\n\t\t\t\t\"transition-[scale,opacity] duration-(--duration-ui) ease-[var(--ease-in)] motion-reduce:scale-100 motion-reduce:transition-opacity\",\n\t\t\t\t\"group-data-checked/radio:scale-100 group-data-checked/radio:opacity-100\",\n\t\t\t)}\n\t\t/>\n\t</slot>\n</ui-radio-indicator>\n"
+    }
+  ]
+}

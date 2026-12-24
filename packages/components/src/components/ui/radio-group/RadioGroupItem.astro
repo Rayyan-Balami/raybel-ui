@@ -1,0 +1,53 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@/lib/ui/utils";
+import RadioGroupItemIndicator from "./RadioGroupItemIndicator.astro";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Sent with the form while this option is checked. Must be unique in the group. */
+	value: string;
+	/** Disables this option only. */
+	disabled?: boolean;
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	value,
+	disabled = false,
+	asChild = false,
+	class: className,
+	...rest
+} = Astro.props;
+---
+
+<ui-radio
+	data-slot={asChild ? undefined : "radio"}
+	value={value}
+	disabled={disabled || undefined}
+	as-child={asChild || undefined}
+	class={cn(
+		"group/radio relative inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-input bg-card",
+		"transition-[color,background-color,border-color] duration-(--duration-ui) ease-[var(--ease-in)] motion-reduce:transition-none",
+		"not-data-disabled:not-data-checked:not-aria-invalid:hover:border-border-hover",
+		"data-checked:border-foreground data-checked:bg-foreground",
+		"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+		"aria-invalid:border-destructive data-disabled:cursor-default data-disabled:opacity-40",
+		className,
+	)}
+	{...rest}
+>
+	{asChild ? (
+		<slot />
+	) : (
+		<slot>
+			<RadioGroupItemIndicator />
+		</slot>
+	)}
+</ui-radio>
+
+<script>
+import "@ui-sdk/web/radio";
+</script>

@@ -1,0 +1,27 @@
+{
+  "name": "kbd",
+  "registryDependencies": [
+    "define",
+    "theme",
+    "utils"
+  ],
+  "dependencies": {},
+  "files": [
+    {
+      "path": "components/ui/kbd/Kbd.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { type KbdSize, kbdVariants } from \"./variants\";\n\ntype Props = HTMLAttributes<\"kbd\"> & {\n\t/** Height and text size. Defaults to \"default\". */\n\tsize?: KbdSize;\n\t/** What a screen reader says instead of the symbol, such as \"Command\" for ⌘. */\n\t\"aria-label\"?: string;\n};\n\nconst {\n\tsize = \"default\",\n\t\"aria-label\": ariaLabel,\n\tclass: className,\n\t...rest\n} = Astro.props;\nconst classes = kbdVariants({ size, class: className });\n---\n\n<rb-kbd>\n\t<kbd class={classes} {...rest}>\n\t\t{ariaLabel ? (\n\t\t\t<>\n\t\t\t\t<span aria-hidden=\"true\">\n\t\t\t\t\t<slot />\n\t\t\t\t</span>\n\t\t\t\t<span class=\"sr-only\">{ariaLabel}</span>\n\t\t\t</>\n\t\t) : (\n\t\t\t<slot />\n\t\t)}\n\t</kbd>\n</rb-kbd>\n\n<script>\nimport \"./kbd\";\n</script>\n"
+    },
+    {
+      "path": "components/ui/kbd/KbdGroup.astro",
+      "content": "---\nimport type { HTMLAttributes } from \"astro/types\";\nimport { cn } from \"@/lib/ui/utils\";\n\ntype Props = HTMLAttributes<\"kbd\">;\n\nconst { class: className, ...rest } = Astro.props;\n---\n\n{/* Keys pressed together. Outer <kbd> keeps the shortcut on one line. */}\n<kbd\n\tclass={cn(\n\t\t\"inline-flex flex-wrap items-center gap-1 border-0 p-0 font-normal\",\n\t\tclassName,\n\t)}\n\t{...rest}\n>\n\t<slot />\n</kbd>\n"
+    },
+    {
+      "path": "components/ui/kbd/kbd.ts",
+      "content": "import { defineElement } from \"@/lib/ui/define\";\n\n// A key cap. The primitive binds to the native <kbd> inside <rb-kbd>.\ndefineElement(\"kbd\", { child: \"kbd\" });\n"
+    },
+    {
+      "path": "components/ui/kbd/variants.ts",
+      "content": "import { cn } from \"@/lib/ui/utils\";\n\n/** Height and text size of a key. */\nexport type KbdSize = \"sm\" | \"default\";\n\n// Keycap: raised face with a thicker bottom edge. min-h so larger text grows the cap.\nconst base =\n  \"inline-flex items-center justify-center whitespace-nowrap rounded-sm border border-b-[1.5px] border-b-border-strong/60 bg-muted px-1.5 font-sans font-normal leading-none text-foreground\";\n\nconst sizes: Record<KbdSize, string> = {\n  sm: \"min-h-4.75 min-w-5 text-[10.5px]\",\n  default: \"min-h-5.5 min-w-6 text-[11px]\",\n};\n\n/** Classes for a keycap. */\nexport function kbdVariants(\n  opts: { size?: KbdSize; class?: Parameters<typeof cn>[0] } = {},\n) {\n  const { size = \"default\" } = opts;\n  return cn(base, sizes[size], opts.class);\n}\n"
+    }
+  ]
+}

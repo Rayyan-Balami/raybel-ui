@@ -1,0 +1,46 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "@/components/ui/icon/Icon.astro";
+import { listItemVariants } from "@/lib/ui/popup";
+import { cn } from "@/lib/ui/utils";
+import { menuItemClass } from "./variants";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Names the menu when this part sits outside it. */
+	for?: string;
+	/** Binds the trigger to its first child. */
+	asChild?: boolean;
+	/** Shown dimmed, skipped by the keyboard, and does not open the submenu. */
+	disabled?: boolean;
+	/** Keep it in the tab order while disabled, so it can hold focus or show a tooltip. */
+	focusableWhenDisabled?: boolean;
+	/** Keys that press the trigger, such as "mod+k". */
+	shortcut?: string;
+};
+
+const {
+	disabled = false,
+	class: className,
+	asChild = false,
+	for: htmlFor,
+	focusableWhenDisabled,
+	...rest
+} = Astro.props;
+---
+
+<ui-menu-sub-trigger
+	data-slot={asChild ? undefined : "menu-trigger"}
+	for={htmlFor}
+	as-child={asChild || undefined}
+	disabled={disabled || undefined}
+	class={listItemVariants({
+		class: cn(menuItemClass, "justify-between", className),
+	})}
+	focusable-when-disabled={focusableWhenDisabled === false
+		? "false"
+		: focusableWhenDisabled}
+	{...rest}
+>
+	<slot />
+	<Icon name="caret-right" class="text-muted-foreground" />
+</ui-menu-sub-trigger>

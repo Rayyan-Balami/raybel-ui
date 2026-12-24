@@ -1,0 +1,42 @@
+---
+import { getCollection } from "astro:content";
+import { needs, packages } from "../../lib/registry";
+
+type Props = {
+	/** Registry item name. */
+	item: string;
+};
+const name = Astro.props.item;
+const documented = new Set(
+	(await getCollection("docs")).map((page) => page.id),
+);
+const uses = needs(name);
+const deps = Object.entries(packages(name));
+---
+
+<div class="docs-block flex flex-col gap-2 text-sm" data-pagefind-ignore>
+	<p>
+		<span class="font-medium">Builds on:</span>{" "}
+		{uses.map((other, i) => (
+			<>
+				{documented.has(`components/${other}`) ? (
+					<a
+						class="underline underline-offset-4"
+						href={`/docs/components/${other}`}
+					>
+						{other}
+					</a>
+				) : (
+					<span>{other}</span>
+				)}
+				{i < uses.length - 1 && ", "}
+			</>
+		))}
+	</p>
+	<p>
+		<span class="font-medium">Packages:</span>{" "}
+		<span class="font-mono text-xs"
+			>{deps.map(([pkg, v]) => `${pkg}@${v}`).join(", ")}</span
+		>
+	</p>
+</div>

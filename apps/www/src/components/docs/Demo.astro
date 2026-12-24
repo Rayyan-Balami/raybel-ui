@@ -1,0 +1,55 @@
+---
+import CodeBlock from "@/components/ui/code-block/CodeBlock.astro";
+import CodeBlockActions from "@/components/ui/code-block/CodeBlockActions.astro";
+import CodeBlockContent from "@/components/ui/code-block/CodeBlockContent.astro";
+import CodeBlockCopyButton from "@/components/ui/code-block/CodeBlockCopyButton.astro";
+import CodeBlockExpand from "@/components/ui/code-block/CodeBlockExpand.astro";
+import CodeBlockFooter from "@/components/ui/code-block/CodeBlockFooter.astro";
+import Tabs from "@/components/ui/tabs/Tabs.astro";
+import TabsIndicator from "@/components/ui/tabs/TabsIndicator.astro";
+import TabsList from "@/components/ui/tabs/TabsList.astro";
+import TabsPanel from "@/components/ui/tabs/TabsPanel.astro";
+import TabsTab from "@/components/ui/tabs/TabsTab.astro";
+
+type Props = {
+	/** Which file in src/demos to show, such as "button/Variants". */
+	name: string;
+};
+const { name } = Astro.props;
+const file = `../../demos/${name}.astro`;
+const components = import.meta.glob<{ default: (props: object) => unknown }>(
+	"../../demos/*/*.astro",
+);
+const sources = import.meta.glob<string>("../../demos/*/*.astro", {
+	query: "?raw",
+	import: "default",
+});
+if (!components[file]) throw new Error(`No demo "${name}"`);
+const { default: Example } = await components[file]();
+const source = await sources[file]();
+---
+
+<Tabs defaultValue="preview" class="w-full">
+	<TabsList aria-label="Example">
+		<TabsTab value="preview" defaultSelected>Preview</TabsTab>
+		<TabsTab value="code">Code</TabsTab>
+		<TabsIndicator />
+	</TabsList>
+	<TabsPanel value="preview" defaultSelected>
+		<div
+			class="flex min-h-56 flex-wrap content-center items-center justify-center gap-3 rounded-lg border bg-card p-8"
+			data-pagefind-ignore
+		>
+			<Example />
+		</div>
+	</TabsPanel>
+	<TabsPanel value="code">
+		<CodeBlock>
+			<CodeBlockContent code={source} lineNumbers collapsible />
+			<CodeBlockActions>
+				<CodeBlockCopyButton value={source} />
+			</CodeBlockActions>
+			<CodeBlockFooter><CodeBlockExpand /></CodeBlockFooter>
+		</CodeBlock>
+	</TabsPanel>
+</Tabs>

@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"p"> & {
+	/** Which validation problem this error is for. "true" is an error from your own code. */
+	match?: string | boolean;
+	/** Names the field when this part sits outside it. */
+	for?: string;
+	/** Binds the error to its first child. */
+	asChild?: boolean;
+};
+
+const {
+	match,
+	class: className,
+	asChild = false,
+	for: htmlFor,
+	...rest
+} = Astro.props;
+---
+
+<ui-field-error
+	data-slot={asChild ? undefined : "field-error"}
+	for={htmlFor}
+	as-child={asChild || undefined}
+	match={match === true ? "true" : match === false ? undefined : match}
+	hidden={match !== true}
+	class={className}
+	{...rest}
+>
+	<slot />
+</ui-field-error>
+
+<script>
+import "@ui-sdk/web/field";
+</script>

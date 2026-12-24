@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div"> & {
+	/** Names the root when this part sits outside it. */
+	for?: string;
+	/** Binds the part to its first child. */
+	asChild?: boolean;
+	/** Month offset from the first visible month. */
+	offset?: number;
+};
+
+const {
+	class: className,
+	asChild = false,
+	for: htmlFor,
+	offset,
+	...rest
+} = Astro.props;
+---
+
+<ui-calendar-grid
+	data-slot={asChild ? undefined : "calendar-grid"}
+	for={htmlFor}
+	as-child={asChild || undefined}
+	class={className}
+	offset={offset}
+	{...rest}
+>
+	<slot />
+</ui-calendar-grid>
